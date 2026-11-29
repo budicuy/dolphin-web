@@ -2,448 +2,488 @@ import type { SiteDictionary } from "./types";
 
 export const id: SiteDictionary = {
   nav: {
-    showcase: "Tampilan",
-    features: "Fitur",
+    overview: "Ringkasan",
+    interface: "Antarmuka",
+    engine: "Mesin",
     games: "Game",
+    proton: "Proton",
     install: "Pasang",
     github: "GitHub",
-    openMenu: "Buka menu",
-    closeMenu: "Tutup menu",
+    openMenu: "Buka menu navigasi",
+    closeMenu: "Tutup menu navigasi",
+  },
+  ruler: {
+    chapters: [
+      { id: "hero", code: "01", label: "Ringkasan" },
+      { id: "interface", code: "02", label: "Antarmuka" },
+      { id: "engine", code: "03", label: "Mesin" },
+      { id: "games", code: "04", label: "Game" },
+      { id: "proton", code: "05", label: "Proton" },
+      { id: "install", code: "06", label: "Pasang" },
+    ],
   },
   hero: {
-    eyebrow: "Rust GPUI Native · Tanpa Electron",
-    titleLine1: "Action RPG Anime di Linux,",
-    titleLine2: "Serasa Konsol Native.",
+    statusRolling: "KANAL ROLLING AKTIF",
+    statusStable: "RILIS STABLE AKTIF",
+    statusProtonPrefix: "PROTON",
+    statusRuntime: "RUST + GPUI · 0 MIB VRAM SAAT IDLE",
+    title: "Launcher game native Linux.",
     subtitle:
-      "Dolphin Launcher menghadirkan Genshin Impact, Honkai: Star Rail, Wuthering Waves, dan Zenless Zone Zero di distro Linux mana pun—lengkap dengan Dolphin Proton kustom, unduhan CDN multi-worker, dan Gamepad Mode 60fps.",
-    primaryCta: "Jelajahi UI",
+      "Dibangun dengan Rust di atas 31 crate GPUI untuk Genshin Impact, Honkai: Star Rail, Wuthering Waves, dan Zenless Zone Zero. Dipasang ke ruang pengguna XDG tanpa sudo dan mengelola Dolphin Proton secara otomatis.",
+    primaryCta: "Salin Perintah Pasang",
+    primaryCtaCopied: "Perintah Tersalin",
     secondaryCta: "Lihat di GitHub",
-    switchGameHint: "Pratinjau panggung launcher:",
-    activeGameLabel: "Pratinjau aktif",
+    allInstallOptions: "Semua opsi pemasangan",
+    frameTechBar: "GPUI 1600×900 · DLVID001 · WAYLAND & X11",
   },
   installBar: {
-    rollingLabel: "Rolling",
-    stableLabel: "Stable",
-    stableComingSoon: "Segera hadir — pakai Rolling",
-    copy: "Salin",
-    copied: "Tersalin!",
+    rollingLabel: "ROLLING",
+    stableLabel: "STABLE",
+    stableComingSoon: "SEGERA HADIR",
+    copy: "SALIN",
+    copied: "TERSALIN",
     rollingHint:
-      "Build rolling terbaru dengan pembaruan otomatis lewat Dynamic Island & verifikasi SHA-256.",
+      "Mengikuti build rolling terbaru dengan pembaruan lewat Dynamic Island dan pertukaran biner atomik SHA-256.",
     stableHint:
-      "Rilis stabil bertag untuk instalasi tenang di berbagai distro Linux.",
+      "Mengikuti rilis bertag v* untuk pemasangan tetap di berbagai distro Linux.",
     disabledHint:
-      "Tag stabil v* pertama sedang disiapkan. Pilih Rolling untuk memasang sekarang.",
-  },
-  releaseBadges: {
-    launcherLabel: "Dolphin Launcher",
-    protonLabel: "Dolphin Proton",
-    rollingTag: "Rolling",
-    stableTag: "Stable",
-    viewReleases: "Rilis",
+      "Tag stabil v* pertama masih disiapkan. Pilih Rolling untuk memasang sekarang.",
   },
   tour: {
-    eyebrow: "Tur UI Interaktif",
-    title: "Setiap Piksel Dirancang Cepat & Jelas",
+    chapterCode: "02",
+    chapterTitle: "ANTARMUKA",
+    chapterMeta: "CLASSIC DESKTOP + GAMEPAD 60FPS",
+    titleLead: "Dua mode.",
+    titleAccent: "Satu mesin.",
     subtitle:
-      "Beralih antara mode Classic Desktop dan Gamepad Console layar penuh. Klik pin bernomor pada gambar untuk melihat fungsi tiap elemen UI.",
+      "Periksa delapan layar di mode Classic Desktop dan Gamepad Console 60fps. Klik pin bernomor untuk membaca fungsi tiap kontrol.",
     classicMode: "Classic Desktop",
     gamepadMode: "Gamepad Console",
-    zoomHint: "Perbesar 1600×900",
+    zoomButton: "Perbesar 1600×900",
     closeLightbox: "Tutup pratinjau",
     prevSlide: "Layar sebelumnya",
     nextSlide: "Layar berikutnya",
-    inspectorTitle: "Bedah Elemen UI",
+    slideLabel: "Layar",
     slides: {
       "classic-home": {
         tabLabel: "Layar Utama",
-        title: "Artwork Penuh dengan Perpindahan Game Instan",
+        title: "Artwork penuh dengan perpindahan game instan",
         description:
-          "Panggung desktop bersih bertenaga GPUI akselerasi GPU. Pindah judul game lewat rail kiri 56px sementara key art, versi, dan ukuran disk langsung berganti tanpa jeda.",
+          "GPUI merender game aktif dalam skala penuh. Klik ikon di rail kiri 56px untuk mengganti artwork, status versi, dan pemakaian disk tanpa memuat ulang jendela.",
         pins: [
           {
-            title: "Rail Game Cepat 56px",
+            title: "Rail Game Kiri 56px",
             description:
-              "Pindah antara Genshin Impact, Wuthering Waves, Honkai: Star Rail, dan Zenless Zone Zero dalam satu klik tanpa reload jendela.",
+              "Berpindah antara Genshin Impact, Honkai: Star Rail, Wuthering Waves, dan Zenless Zone Zero dalam satu klik.",
           },
           {
             title: "Kapsul Dynamic Island",
             description:
-              "Jam live, progres unduhan, notifikasi update, dan menu cepat tersusun rapi di bagian tengah atas.",
+              "Menampilkan jam, progres unduhan aktif, dan status pembaruan launcher di bagian tengah atas.",
           },
           {
-            title: "Bar Aksi Satu Klik",
+            title: "Bar Luncur dan Patch",
             description:
-              "Langsung main, cek patch CDN resmi, atau buka pengaturan kompatibilitas & shader khusus game tersebut.",
+              "Jalankan game, periksa patch CDN resmi, atau buka pengaturan prefix Wine dan shader tiap game.",
           },
         ],
       },
       "classic-island": {
         tabLabel: "Dynamic Island",
-        title: "Pusat Kontrol Dynamic Island yang Mengembang",
+        title: "Laci telemetri dan pembaruan yang mengembang",
         description:
-          "Klik kapsul atas untuk membukanya secara mulus menjadi laci telemetri live—tanpa popup modal yang menutupi artwork game.",
+          "Klik kapsul atas untuk membuka panel kontrol antrean unduhan, verifikasi pembaruan, dan pengaturan global.",
         pins: [
           {
-            title: "Tab Downloads & Settings",
+            title: "Tab Antrean dan Pengaturan",
             description:
-              "Berpindah antara antrean unduhan live dan konfigurasi global launcher di dalam kapsul mengambang yang sama.",
+              "Berpindah antara daftar unduhan CDN aktif dan konfigurasi global di dalam kapsul yang sama.",
           },
           {
-            title: "Penghitung Antrean Real-Time",
+            title: "Penghitung Status Antrean",
             description:
-              "Pantau status Active, Queued, Paused, dan Done sekilas dengan kontrol jeda/lanjut instan.",
+              "Menampilkan jumlah tugas Active, Queued, Paused, dan Done beserta tombol jeda dan lanjut.",
           },
           {
-            title: "Throughput Jaringan & Disk Live",
+            title: "Kecepatan Jaringan dan Disk",
             description:
-              "Lihat kecepatan unduh CDN dan kecepatan tulis SSD secara bersamaan agar langsung tahu jika ada bottleneck.",
+              "Melaporkan kecepatan unduh CDN bersama kecepatan tulis SSD agar hambatan penyimpanan langsung terlihat.",
           },
         ],
       },
       "classic-download": {
         tabLabel: "Wizard Unduh",
-        title: "Installer Cerdas & Impor Folder Eksisting",
+        title: "Unduh CDN baru atau impor folder yang sudah ada",
         description:
-          "Unduh langsung dari CDN resmi game atau arahkan Dolphin Launcher ke folder yang sudah ada tanpa mengunduh ulang 100+ GB.",
+          "Unduh langsung dari CDN resmi game atau daftarkan folder yang sudah ada di disk tanpa mengunduh ulang lebih dari 100 GB.",
         pins: [
           {
             title: "Impor Instalasi Eksisting",
             description:
-              "Sudah punya file game di partisi lain atau prefix Wine lama? Aktifkan toggle ini untuk verifikasi dan daftarkan folder langsung.",
+              "Arahkan wizard ke folder Windows, Lutris, atau Heroic yang sudah ada untuk memverifikasi file dan mengikat prefix.",
           },
           {
-            title: "Pengikatan Path & Prefix Rapi",
+            title: "Path Target dan Pengikatan Prefix",
             description:
-              "Tentukan folder target game dan akses direktori prefix Wine/Proton dengan satu tombol Open Folder.",
+              "Pilih direktori instalasi dan buka folder prefix Dolphin Proton terkelola secara langsung.",
           },
           {
-            title: "Pilih Paket Suara Secara Selektif",
+            title: "Paket Suara Selektif",
             description:
-              "Unduh hanya bahasa audio yang kamu pakai (Inggris, Jepang, Korea, Mandarin) untuk menghemat puluhan gigabyte SSD.",
+              "Pilih hanya bahasa audio yang dipakai agar paket suara lain tidak memenuhi SSD.",
           },
         ],
       },
       "classic-settings": {
         tabLabel: "Pengaturan Global",
-        title: "Manajer Dolphin Proton & Prefix Bawaan",
+        title: "Runner Proton, kanal pembaruan, dan batas unduhan",
         description:
-          "Kelola runner, prefix Wine terpisah atau bersama, serta pembaruan Proton satu klik tanpa alat eksternal.",
+          "Kelola versi Dolphin Proton, pilih kanal Rolling atau Stable, dan batasi kecepatan unduh CDN.",
         pins: [
           {
-            title: "Direktori Prefix Sesuai Standar XDG",
+            title: "Pengelola Dolphin Proton",
             description:
-              "Menyimpan seluruh prefix Wine secara rapi di ~/.local/share/dolphin-launcher/prefixes atau lokasi drive pilihanmu.",
+              "Periksa build Proton terpasang, ambil pembaruan, atau jalankan perbaikan dari satu panel.",
           },
           {
-            title: "Runner Dolphin Proton Terkelola",
+            title: "Kanal Rolling vs Stable",
             description:
-              "Menampilkan versi Proton aktif, mengecek rilis GitHub terbaru, serta memperbaiki file runner rusak dengan satu klik.",
+              "Pilih kanal pembaruan mandiri dengan verifikasi SHA-256 dan restart atomik kode keluar 43.",
           },
           {
-            title: "Pembersihan Prefix Per-Game",
+            title: "Batas Bandwidth Global",
             description:
-              "Lihat ukuran disk tiap prefix dan hapus data prefix game tertentu secara aman tanpa menyentuh file instalasi game.",
+              "Batasi kecepatan worker CDN dalam MB/s agar unduhan latar belakang tidak mengganggu koneksi lain.",
           },
         ],
       },
       "classic-game-settings": {
-        tabLabel: "Pengaturan Game",
-        title: "Kompatibilitas Per-Game & Batas Shader Cache",
+        tabLabel: "Konfigurasi Game",
+        title: "Prefix terisolasi dan sakelar alat GPU",
         description:
-          "Atur opsi peluncuran, override Proton, dan batas ukuran shader cache GPU secara independen untuk setiap game.",
+          "Atur argumen peluncuran, batas cache shader, MangoHud, GameMode, dan Gamescope secara terpisah untuk tiap game.",
         pins: [
           {
-            title: "Konfigurasi Per-Game 5 Tab",
+            title: "Prefix Wine Terisolasi",
             description:
-              "Tab Launch, Compatibility, Shader, Manage, dan Uninstall memisahkan pengaturan lanjutan agar tetap rapi dan aman diubah.",
+              "Tiap game memakai prefix sendiri di ~/.local/share/dolphin-launcher/prefixes agar DLL tidak saling bentrok.",
           },
           {
-            title: "Shader Cache Terisolasi",
+            title: "Batas Cache Shader Vendor",
             description:
-              "Setiap game menyimpan shader terkompilasi di folder terpisah untuk GPU NVIDIA, AMD (Mesa), maupun Intel—bebas konflik antar game.",
+              "Tetapkan batas cache shader per game untuk GPU NVIDIA, AMD Mesa, dan Intel.",
           },
           {
-            title: "Batas Ukuran & Hapus Instan",
+            title: "MangoHud, GameMode, Gamescope",
             description:
-              "Tetapkan batas shader cache (default 2 GB), pantau pemakaian saat ini, atau bersihkan cache lama setelah update driver.",
+              "Aktifkan wrapper performa Linux dan variabel lingkungan khusus untuk masing-masing game.",
           },
         ],
       },
       "gamepad-home": {
         tabLabel: "Beranda Konsol",
-        title: "Karusel Gamepad 60fps Siap Ruang Tamu",
+        title: "Karosel D-pad dan stik analog 60fps",
         description:
-          "Dirancang untuk SteamOS, Bazzite, HTPC ruang tamu, dan handheld. Jelajahi seluruh koleksi game dengan D-pad, analog, atau keyboard.",
+          "Beralih ke mode Gamepad layar penuh untuk SteamOS, Bazzite, atau TV ruang keluarga dengan navigasi kontroler penuh.",
         pins: [
           {
-            title: "HUD Status Konsol Minimalis",
+            title: "Bar Navigasi Kontroler",
             description:
-              "Indikator unduhan, notifikasi, dan jam di pojok kanan atas tetap bersih tanpa mengganggu artwork.",
+              "Geser antar game dengan D-pad atau stik kiri dan konfirmasi aksi memakai tombol A/B standar.",
           },
           {
-            title: "Karusel Fokus Controller",
+            title: "Video Latar DLVID001",
             description:
-              "Perpindahan kartu horizontal yang halus dengan transisi key art instan tanpa perlu menyentuh mouse.",
+              "Memutar latar belakang animasi game yang didekode lewat pipeline DLVID001 pada 60fps.",
           },
           {
-            title: "Panduan Tombol Selalu Terlihat",
+            title: "Sembunyi ke Tray saat Main",
             description:
-              "Petunjuk tombol di bar bawah untuk Settings, Browse, Open Game, Downloads, dan Notifications.",
+              "Menyembunyikan jendela launcher ke system tray saat game berjalan sehingga pemakaian VRAM turun ke 0 MiB.",
           },
         ],
       },
       "gamepad-detail": {
-        tabLabel: "Detail Game",
-        title: "Hub Game Layar Penuh dengan Metadata Lengkap",
+        tabLabel: "Detail Konsol",
+        title: "Tampilan luncur dan perbaikan ramah kontroler",
         description:
-          "Semua info penting game—versi, ukuran instalasi, status siap main, dan paket suara—tertata jelas untuk layar besar.",
+          "Periksa status versi, ukuran disk, dan tombol main tanpa menyentuh mouse atau keyboard.",
         pins: [
           {
-            title: "Bar Play & Status Live",
+            title: "Luncur Satu Tombol",
             description:
-              "Tombol Play besar yang mudah difokus, lengkap dengan Check Update, versi terpasang, ukuran disk, dan status Ready to Play.",
+              "Jalankan game terpilih atau periksa patch CDN resmi dengan satu tekanan tombol.",
           },
           {
-            title: "Tab Navigasi Controller",
+            title: "Pembacaan Disk dan Versi",
             description:
-              "Berpindah antar tab Overview, Launch, Compatibility, Shader, Manage, dan Uninstall cukup dengan tombol arah atau bumper.",
+              "Menampilkan versi game terpasang, versi runner Proton, dan ruang penyimpanan yang terpakai.",
           },
           {
-            title: "Daftar Bahasa & Paket Suara",
+            title: "Opsi Game Cepat",
             description:
-              "Cek dukungan bahasa antarmuka dan paket audio voice-over yang terpasang sebelum langsung masuk ke game.",
+              "Buka pengaturan Proton, shader, dan wrapper per game langsung dari tampilan konsol.",
           },
         ],
       },
       "gamepad-settings": {
-        tabLabel: "Setelan Konsol",
-        title: "Mode System Tray 0 MiB VRAM & Tema",
+        tabLabel: "Pengaturan Konsol",
+        title: "Seluruh pengaturan tersedia lewat kontroler",
         description:
-          "Atur efek suara navigasi, palet warna aksen, dan perilaku setelah game berjalan demi FPS maksimal.",
+          "Semua opsi global, pemeriksaan pembaruan, dan pengaturan Proton dapat diakses dari gamepad.",
         pins: [
           {
-            title: "Sidebar Kategori Konsol",
+            title: "Navigasi Focus-Ring",
             description:
-              "Navigasi 5 kategori rapi: General & UI, Downloads, Paths & Storage, Proton, dan Prefix Management.",
+              "Penanda fokus yang jelas menjaga pemilihan kontroler tetap akurat di daftar opsi panjang.",
           },
           {
-            title: "Toggle Gamepad UI & Audio",
+            title: "Cek Runner dan Pembaruan",
             description:
-              "Aktifkan mode konsol, efek suara navigasi, animasi pembuka, dan pilih tema warna aksen favoritmu.",
+              "Picu pemeriksaan Dolphin Proton atau pembaruan launcher tanpa kembali ke mode desktop.",
           },
           {
-            title: "Penghemat Resource Saat Bermain",
+            title: "Pindah Mode Instan",
             description:
-              "Sembunyikan Dolphin Launcher ke system tray saat game berjalan agar 100% VRAM dan CPU bebas, lalu muncul lagi saat keluar.",
+              "Kembali ke mode Classic Desktop kapan saja saat mouse dan keyboard terpasang.",
           },
         ],
       },
     },
   },
   bento: {
-    eyebrow: "Dirancang untuk Linux",
-    title: "Semua yang Dibutuhkan, Nol Bloat",
+    chapterCode: "03",
+    chapterTitle: "MESIN",
+    chapterMeta: "31 CRATE RUST · TANPA ELECTRON",
+    titleLead: "Dibangun secara ",
+    titleAccent: "native",
+    titleTail: ".",
     subtitle:
-      "Dibangun dari nol dengan Rust + GPUI agar launcher tidak pernah mencuri FPS atau RAM dari game kamu.",
+      "Setiap subsistem berjalan dalam Rust terkompilasi di atas GPUI. Tanpa proses Chromium, tanpa runtime Node, dan tanpa hak akses root.",
     cards: {
       proton: {
-        badge: "Kompatibilitas",
+        code: "01",
+        badge: "KOMPATIBILITAS",
         title: "Dolphin Proton Bawaan",
         description:
-          "Hadir dengan runner Proton racikan khusus berisi DXVK 3.1.1 dan VKD3D-Proton 3.1—bisa diperbarui dan diperbaiki dalam satu klik.",
-        highlights: ["DXVK 3.1.1", "VKD3D-Proton 3.1", "Repair 1 Klik"],
+          "Hadir dengan Wine 11.0-3, DXVK 3.1.1, dan VKD3D-Proton 3.1. Mengunduh, memverifikasi, dan memperbaiki dirinya dari dalam launcher.",
+        highlights: ["DXVK 3.1.1", "VKD3D-Proton 3.1", "Perbaikan 1 Klik"],
       },
       island: {
-        badge: "Pembaruan",
-        title: "Dynamic Island & Rolling Updates",
+        code: "02",
+        badge: "PEMBARUAN MANDIRI",
+        title: "Dynamic Island & Swap Atomik",
         description:
-          "Pantau unduhan dan update launcher dari kapsul atas yang bisa mengembang, lengkap dengan verifikasi SHA-256 dan restart atomik.",
+          "Mengunduh pembaruan di latar belakang, memverifikasi hash SHA-256, dan menukar biner secara atomik lewat EXIT_RESTART_FOR_UPDATE = 43.",
         highlights: [
-          "Stable / Rolling",
           "Verifikasi SHA-256",
-          "Restart Atomik",
+          "Tukar Biner Atomik",
+          "Kode Keluar 43",
         ],
       },
       downloads: {
-        badge: "Pengunduh",
-        title: "CDN Multi-Worker Berkecepatan Tinggi",
+        code: "03",
+        badge: "PIPELINE CDN",
+        title: "CDN Resmi Multi-Worker",
         description:
-          "Mengunduh langsung dari CDN resmi game dengan worker paralel, antrean jeda/lanjut, pilih paket suara, dan pembatas bandwidth.",
-        highlights: ["CDN Resmi Langsung", "Jeda & Lanjut", "Limit Bandwidth"],
+          "Mengambil arsip game langsung dari CDN penerbit resmi dengan worker paralel, antrean jeda dan lanjut, serta batas bandwidth.",
+        highlights: ["CDN Resmi", "Jeda & Lanjut", "Batas MB/s"],
       },
       prefix: {
-        badge: "Performa",
-        title: "Prefix Terisolasi & Shader Cache",
+        code: "04",
+        badge: "ISOLASI",
+        title: "Prefix & Shader per Game",
         description:
-          "Batas shader cache per-game untuk GPU NVIDIA, AMD Mesa, dan Intel, plus integrasi bawaan MangoHud, GameMode, dan Gamescope.",
-        highlights: ["MangoHud", "GameMode", "Gamescope"],
+          "Menempatkan tiap game di prefix Wine terpisah dengan batas cache shader per vendor serta sakelar MangoHud, GameMode, dan Gamescope.",
+        highlights: ["Prefix Terisolasi", "MangoHud & GameMode", "Gamescope"],
       },
       gamepad: {
-        badge: "Mode Konsol",
-        title: "Gamepad Mode 60fps & 0 MiB VRAM",
+        code: "05",
+        badge: "UI KONSOL",
+        title: "Gamepad 60fps & 0 MiB VRAM",
         description:
-          "Navigasi penuh D-pad dan analog di atas GPUI native. Otomatis bersembunyi ke system tray saat main agar VRAM lega 100%.",
-        highlights: [
-          "GPUI Native 60fps",
-          "Full Controller",
-          "0 MiB VRAM di Tray",
-        ],
+          "Merender antarmuka kontroler 60fps dengan latar video DLVID001, lalu bersembunyi ke system tray saat game berjalan agar VRAM bebas total.",
+        highlights: ["Video DLVID001", "Kontroler Penuh", "Tray 0 MiB VRAM"],
       },
       distros: {
-        badge: "Universal",
-        title: "Jalan di Semua Distro Linux",
+        code: "06",
+        badge: "RUANG PENGGUNA",
+        title: "Pasang XDG Tanpa Sudo",
         description:
-          "Binary ringkas tanpa ketergantungan Electron. Teruji mulus di kompositor Wayland maupun X11 langsung setelah dipasang.",
-        highlights: [
-          "Arch",
-          "Ubuntu",
-          "Fedora",
-          "Debian",
-          "SteamOS",
-          "Bazzite",
-          "GNOME",
-          "KDE",
-          "Hyprland",
-          "Niri",
-        ],
+          "Dipasang ke ~/.local/bin dan ~/.local/share di Wayland maupun X11 tanpa menyentuh paket sistem atau meminta akses root.",
+        highlights: ["Tanpa Sudo", "Wayland & X11", "glibc 2.35+"],
       },
     },
   },
   games: {
-    eyebrow: "Koleksi Didukung",
-    title: "Empat Judul Unggulan, Langsung Siap Main",
+    chapterCode: "04",
+    chapterTitle: "GAME DIDUKUNG",
+    chapterMeta: "4 JUDUL + IMPOR DISK",
+    title: "Empat dunia. Satu klik.",
     subtitle:
-      "Pipeline CDN resmi, profil Dolphin Proton yang sudah disetel, dan dukungan controller siap pakai.",
-    badges: {
-      cdn: "CDN Resmi Langsung",
-      proton: "Dolphin Proton Otomatis",
-      controller: "Siap Controller",
-    },
+      "Pipeline CDN resmi siap pakai, prefix Proton terisolasi, dan konfigurasi kontroler bawaan untuk empat judul utama.",
     importCard: {
-      badge: "Tanpa Unduh Ulang",
-      title: "File Game Sudah Ada di Disk? Impor Instalasi Eksisting.",
+      code: "IMPOR",
+      title: "Sudah punya file game di disk?",
       description:
-        "Arahkan Download Wizard ke folder game dari Windows, Lutris, atau Heroic. Dolphin Launcher memverifikasi file dan menautkan prefix Proton bersih dalam hitungan detik.",
+        "Arahkan Wizard Unduh ke folder game Windows, Lutris, atau Heroic yang sudah ada. Dolphin Launcher memverifikasi file dan menautkan prefix Proton bersih tanpa mengunduh ulang.",
     },
     items: {
       genshin: {
         genre: "Action RPG Dunia Terbuka",
         description:
-          "Jelajahi tujuh bangsa Teyvat dengan frame pacing DXVK yang halus, unduhan paket suara selektif, dan shader cache terisolasi.",
-        tags: ["DXVK 3.1.1", "CDN Resmi", "Controller"],
+          "Menjalankan Teyvat dengan pacing frame DXVK 3.1.1, unduhan paket suara selektif, dan cache shader terisolasi.",
+        tags: ["DXVK 3.1.1", "CDN Langsung", "Kontroler"],
       },
       hsr: {
         genre: "RPG Giliran Fantasi Luar Angkasa",
         description:
-          "Naiki Astral Express dengan verifikasi patch otomatis, setelan Proton bebas stutter, dan dukungan penuh Wayland fullscreen.",
+          "Menangani pemeriksaan patch Astral Express dari CDN resmi, prefix Proton terpisah, dan layar penuh Wayland yang rapi.",
         tags: ["Dolphin Proton", "Paket Suara", "Wayland"],
       },
       wuwa: {
-        genre: "Aksi Resonance Dunia Terbuka",
+        genre: "Action RPG Dunia Terbuka",
         description:
-          "Nikmati pertarungan Resonance cepat di Solaris-3 dengan prioritas GameMode, telemetri MangoHud, dan kontrol batas shader.",
-        tags: ["Shader Cache", "GameMode", "60fps+"],
+          "Memadukan pertarungan Solaris-3 dengan prioritas CPU GameMode, telemetri MangoHud, dan batas cache shader terukur.",
+        tags: ["Cache Shader", "GameMode", "60fps+"],
       },
       zzz: {
-        genre: "Aksi Skuad Fantasi Urban",
+        genre: "Action RPG Urban",
         description:
-          "Masuki Hollow di New Eridu dengan rendering VKD3D-Proton tajam, Gamepad Mode serasa konsol, dan impor folder instan.",
-        tags: ["VKD3D-Proton", "Impor Disk", "Gamepad UI"],
+          "Menjalankan pertarungan New Eridu di atas VKD3D-Proton 3.1, mode Gamepad 60fps, dan impor folder disk yang sudah ada.",
+        tags: ["VKD3D-Proton 3.1", "Impor Disk", "UI Gamepad"],
       },
     },
   },
+  protonSpotlight: {
+    chapterCode: "05",
+    chapterTitle: "KOMPATIBILITAS",
+    chapterMeta: "RUNTIME DOLPHIN PROTON",
+    eyebrowPrefix: "RUNTIME KUSTOM",
+    titleLead: "Lapisan kompatibilitas,",
+    titleAccent: "diracik untuk Linux.",
+    description:
+      "Dolphin Proton memadukan Wine 11.0-3 dengan DXVK 3.1.1, VKD3D-Proton 3.1, dan sinkronisasi kernel NTSYNC/FSYNC. Launcher mengunduh, memverifikasi, dan memperbaiki runtime secara otomatis.",
+    metrics: [
+      {
+        label: "DXVK",
+        value: "3.1.1",
+        detail: "Direct3D 9/10/11 di atas Vulkan",
+      },
+      {
+        label: "VKD3D-PROTON",
+        value: "3.1",
+        detail: "Direct3D 12 di atas Vulkan",
+      },
+      {
+        label: "SINKRONISASI KERNEL",
+        value: "NTSYNC / FSYNC",
+        detail: "Sinkronisasi thread berlatensi rendah",
+      },
+      {
+        label: "BASIS RUNTIME",
+        value: "Wine 11.0-3 · glibc 2.38+",
+        detail: "Dikelola otomatis di ruang pengguna",
+      },
+    ],
+    repoCta: "Periksa budicuy/dolphin-proton",
+  },
   installFaq: {
-    eyebrow: "Mulai Cepat & Kompatibilitas",
-    title: "Siap Berjalan dalam 30 Detik",
+    chapterCode: "06",
+    chapterTitle: "PASANG & FAQ",
+    chapterMeta: "RUANG PENGGUNA XDG · GLIBC 2.35+",
+    titleLead: "Satu baris.",
+    titleAccent: "Semua distro.",
     subtitle:
-      "Satu skrip bersih memasang binary ke direktori user, mendaftarkan ikon aplikasi, dan tidak menyentuh paket sistem.",
-    stepsTitle: "Pasang dalam 3 Langkah",
+      "Dipasang ke direktori pengguna tanpa akses root. Paket sistem Anda tetap utuh.",
     steps: [
       {
         step: "01",
-        title: "Jalankan Perintah 1 Baris",
+        title: "Jalankan skrip pemasangan",
         description:
-          "Tempel perintah curl di atas ke terminal mana saja. Tidak butuh akses sudo untuk instalasi lokal user.",
+          "Tempel perintah curl di atas ke terminal. Skrip menaruh biner dan entri desktop ke ruang pengguna XDG tanpa sudo.",
       },
       {
         step: "02",
-        title: "Buka dari Menu Aplikasi",
+        title: "Buka dari menu aplikasi",
         description:
-          "Jalankan Dolphin Launcher dari GNOME, KDE, Rofi, atau terminal—Dolphin Proton akan otomatis disiapkan.",
+          "Jalankan Dolphin Launcher dari GNOME, KDE, Rofi, atau terminal. Dolphin Proton terpasang otomatis.",
       },
       {
         step: "03",
-        title: "Unduh atau Impor & Main",
+        title: "Impor atau unduh lalu main",
         description:
-          "Pilih game favoritmu, impor folder yang sudah ada atau unduh dari CDN resmi, lalu tekan Play.",
+          "Pilih salah satu dari empat judul, impor folder eksisting atau unduh dari CDN resmi, lalu tekan Main.",
       },
     ],
     uninstall: {
-      badge: "Transparan & Aman",
-      title: "Hapus Kapan Saja Tanpa Drama",
+      label: "HAPUS INSTALASI BERSIH",
+      title: "Hapus biner, simpan semua game Anda",
       description:
-        "Menghapus launcher hanya membuang binary aplikasi dan entri desktop—seluruh folder game dan prefix Wine kamu tetap aman di disk.",
-      command:
-        "curl -fsSL https://raw.githubusercontent.com/budicuy/dolphin-launcher/main/scripts/install.sh | sh -s -- --uninstall",
-      note: "Secara default mempertahankan ~/Games dan ~/.local/share/dolphin-launcher/prefixes.",
+        "Menghapus instalasi hanya membuang biner launcher, entri desktop, dan ikon. Direktori game dan prefix Wine tetap aman di disk.",
+      command: "dolphin-launcher --uninstall",
+      copy: "SALIN",
+      copied: "TERSALIN",
+      note: "Menjaga ~/Games dan ~/.local/share/dolphin-launcher/prefixes secara bawaan.",
     },
     matrix: {
       title: "Matriks Distro & Kompositor",
-      subtitle: "Teruji pada sesi Wayland maupun X11.",
-      distrosLabel: "Distribusi",
-      desktopsLabel: "Desktop & WM",
+      subtitle:
+        "Launcher: glibc 2.35+ · Dolphin Proton: glibc 2.38+ · Wayland & X11",
+      distrosLabel: "DISTRIBUSI",
+      desktopsLabel: "DESKTOP & WM",
       distros: [
         "Arch Linux",
-        "Ubuntu",
+        "Ubuntu 24.04+",
         "Fedora",
-        "Debian",
+        "Debian Testing/13",
         "SteamOS",
         "Bazzite",
+        "NixOS",
       ],
-      desktops: ["GNOME", "KDE Plasma", "Hyprland", "Niri", "Sway", "X11"],
+      desktops: ["GNOME", "KDE Plasma", "Hyprland", "Niri", "Sway", "XFCE"],
     },
-    faqTitle: "Pertanyaan yang Sering Diajukan",
+    faqTitle: "Pertanyaan Teknis",
     faqs: [
       {
         q: "Apakah Dolphin Launcher memakai Electron atau WebView?",
-        a: "Tidak. Dolphin Launcher ditulis murni dengan Rust dan GPUI—framework UI akselerasi GPU yang sama dengan editor Zed. Waktu bukanya instan dan pemakaian RAM sangat minim.",
+        a: "Tidak. Launcher ini dikompilasi dari Rust di atas 31 crate memakai GPUI, toolkit UI akselerasi GPU yang dipakai Zed. Waktu buka hanya hitungan milidetik dan pemakaian VRAM saat idle di tray turun ke 0 MiB.",
       },
       {
-        q: "Apa bedanya channel Rolling dan Stable?",
-        a: "Rolling menghadirkan fitur terbaru, penyempurnaan Proton, dan pembaruan UI lebih cepat. Stable mengikuti rilis bertag v* bagi yang ingin stabilitas jangka panjang. Keduanya memakai verifikasi SHA-256.",
+        q: "Apa bedanya kanal Rolling dan Stable?",
+        a: "Rolling mengikuti build terbaru begitu perbaikan masuk. Stable mengikuti rilis bertag v* bagi pengguna yang menginginkan pembaruan lebih jarang. Keduanya memverifikasi unduhan dengan SHA-256 sebelum menukar biner.",
       },
       {
-        q: "Bisakah mengimpor game yang sudah diunduh di Windows atau launcher lain?",
-        a: "Bisa. Aktifkan 'Import Existing Installation' di Download Wizard lalu pilih folder game kamu. Dolphin Launcher langsung melewati unduhan arsip dan menyiapkan prefix bersih.",
+        q: "Bisakah saya mengimpor game yang sudah diunduh di Windows atau Lutris?",
+        a: "Bisa. Aktifkan Impor Instalasi Eksisting di Wizard Unduh lalu pilih folder game yang ada. Dolphin Launcher melewati unduhan arsip dan langsung mengikat prefix Proton yang bersih.",
       },
       {
-        q: "Apakah uninstall Dolphin Launcher akan menghapus file game saya?",
-        a: "Tidak akan. Menjalankan installer dengan flag --uninstall hanya menghapus binary launcher dan shortcut desktop. Folder game serta prefix Wine/Proton tetap utuh.",
+        q: "Apakah menghapus Dolphin Launcher ikut menghapus game atau prefix saya?",
+        a: "Tidak. Baik dolphin-launcher --uninstall maupun install.sh --uninstall hanya menghapus biner launcher dan entri desktop, sehingga direktori games/ dan prefixes/ tetap utuh.",
       },
       {
-        q: "Apakah lancar di Steam Deck (SteamOS) dan Wayland tiling WM seperti Hyprland atau Niri?",
-        a: "Ya. Gunakan Gamepad Console mode untuk navigasi D-pad/analog penuh di SteamOS atau Bazzite, dan Classic Desktop mode tampil tajam di Hyprland, Niri, KDE Plasma, maupun GNOME.",
+        q: "Apakah berjalan di SteamOS, Bazzite, dan tiling WM seperti Hyprland atau Niri?",
+        a: "Ya. Mode Gamepad menyediakan navigasi D-pad dan stik analog 60fps untuk SteamOS dan Bazzite, sedangkan Classic Desktop berjalan native di Hyprland, Niri, Sway, KDE Plasma, GNOME, dan XFCE.",
       },
     ],
   },
-  finalCta: {
-    eyebrow: "Siap Meluncur",
-    title: "Tinggalkan Wrapper Berat. Main Native.",
-    subtitle:
-      "Pasang Dolphin Launcher dalam hitungan detik dan nikmati keempat judul unggulan tanpa beban Electron.",
-    githubButton: "Beri Bintang di GitHub",
-    releasesButton: "Lihat Semua Rilis",
-  },
   footer: {
     tagline:
-      "Launcher Rust GPUI native & ekosistem Dolphin Proton kustom untuk action RPG anime di Linux.",
-    linksTitle: "Repositori",
-    projectTitle: "Rilis & Informasi",
+      "Launcher game Rust GPUI native dan runtime Dolphin Proton kustom untuk Linux.",
+    navTitle: "BAGIAN",
+    reposTitle: "REPOSITORI",
+    specsTitle: "SPESIFIKASI",
     launcherRepo: "budicuy/dolphin-launcher",
     protonRepo: "budicuy/dolphin-proton",
-    releasesLink: "GitHub Releases",
-    license: "Open Source · Lisensi MIT",
+    releasesLink: "Rilis GitHub",
+    specs: [
+      "Rust + GPUI (31 crate)",
+      "Dolphin Proton (Wine 11.0-3)",
+      "Pembaruan Atomik SHA-256",
+      "Ruang Pengguna XDG (Tanpa Sudo)",
+    ],
     copyright:
-      "© 2026 Kontributor Dolphin Launcher. Tidak berafiliasi dengan HoYoverse maupun Kuro Games.",
+      "© 2026 Kontributor Dolphin Launcher. Tidak berafiliasi dengan HoYoverse atau Kuro Games.",
+    license: "Lisensi MIT",
   },
 };

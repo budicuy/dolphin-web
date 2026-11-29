@@ -13,11 +13,14 @@ export function getDictionary(locale: Locale): SiteDictionary {
 
 export type {
   BentoCardCopy,
+  ChapterId,
   FaqItemCopy,
   GameId,
   GameItemCopy,
   InstallStepCopy,
   Locale,
+  ProtonMetricCopy,
+  RulerChapterCopy,
   SiteDictionary,
   TourMode,
   TourPinCopy,

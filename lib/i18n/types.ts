@@ -14,6 +14,20 @@ export type TourSlideId =
 
 export type GameId = "genshin" | "hsr" | "wuwa" | "zzz";
 
+export type ChapterId =
+  | "hero"
+  | "interface"
+  | "engine"
+  | "games"
+  | "proton"
+  | "install";
+
+export interface RulerChapterCopy {
+  id: ChapterId;
+  code: string;
+  label: string;
+}
+
 export interface TourPinCopy {
   title: string;
   description: string;
@@ -27,16 +41,23 @@ export interface TourSlideCopy {
 }
 
 export interface BentoCardCopy {
+  code: string;
   badge: string;
   title: string;
   description: string;
-  highlights: string[];
+  highlights: [string, string, string];
 }
 
 export interface GameItemCopy {
   genre: string;
   description: string;
   tags: string[];
+}
+
+export interface ProtonMetricCopy {
+  label: string;
+  value: string;
+  detail: string;
 }
 
 export interface InstallStepCopy {
@@ -52,23 +73,38 @@ export interface FaqItemCopy {
 
 export interface SiteDictionary {
   nav: {
-    showcase: string;
-    features: string;
+    overview: string;
+    interface: string;
+    engine: string;
     games: string;
+    proton: string;
     install: string;
     github: string;
     openMenu: string;
     closeMenu: string;
   };
+  ruler: {
+    chapters: [
+      RulerChapterCopy,
+      RulerChapterCopy,
+      RulerChapterCopy,
+      RulerChapterCopy,
+      RulerChapterCopy,
+      RulerChapterCopy,
+    ];
+  };
   hero: {
-    eyebrow: string;
-    titleLine1: string;
-    titleLine2: string;
+    statusRolling: string;
+    statusStable: string;
+    statusProtonPrefix: string;
+    statusRuntime: string;
+    title: string;
     subtitle: string;
     primaryCta: string;
+    primaryCtaCopied: string;
     secondaryCta: string;
-    switchGameHint: string;
-    activeGameLabel: string;
+    allInstallOptions: string;
+    frameTechBar: string;
   };
   installBar: {
     rollingLabel: string;
@@ -80,29 +116,29 @@ export interface SiteDictionary {
     stableHint: string;
     disabledHint: string;
   };
-  releaseBadges: {
-    launcherLabel: string;
-    protonLabel: string;
-    rollingTag: string;
-    stableTag: string;
-    viewReleases: string;
-  };
   tour: {
-    eyebrow: string;
-    title: string;
+    chapterCode: string;
+    chapterTitle: string;
+    chapterMeta: string;
+    titleLead: string;
+    titleAccent: string;
     subtitle: string;
     classicMode: string;
     gamepadMode: string;
-    zoomHint: string;
+    zoomButton: string;
     closeLightbox: string;
     prevSlide: string;
     nextSlide: string;
-    inspectorTitle: string;
+    slideLabel: string;
     slides: Record<TourSlideId, TourSlideCopy>;
   };
   bento: {
-    eyebrow: string;
-    title: string;
+    chapterCode: string;
+    chapterTitle: string;
+    chapterMeta: string;
+    titleLead: string;
+    titleAccent: string;
+    titleTail: string;
     subtitle: string;
     cards: {
       proton: BentoCardCopy;
@@ -114,32 +150,49 @@ export interface SiteDictionary {
     };
   };
   games: {
-    eyebrow: string;
+    chapterCode: string;
+    chapterTitle: string;
+    chapterMeta: string;
     title: string;
     subtitle: string;
-    badges: {
-      cdn: string;
-      proton: string;
-      controller: string;
-    };
     importCard: {
-      badge: string;
+      code: string;
       title: string;
       description: string;
     };
     items: Record<GameId, GameItemCopy>;
   };
+  protonSpotlight: {
+    chapterCode: string;
+    chapterTitle: string;
+    chapterMeta: string;
+    eyebrowPrefix: string;
+    titleLead: string;
+    titleAccent: string;
+    description: string;
+    metrics: [
+      ProtonMetricCopy,
+      ProtonMetricCopy,
+      ProtonMetricCopy,
+      ProtonMetricCopy,
+    ];
+    repoCta: string;
+  };
   installFaq: {
-    eyebrow: string;
-    title: string;
+    chapterCode: string;
+    chapterTitle: string;
+    chapterMeta: string;
+    titleLead: string;
+    titleAccent: string;
     subtitle: string;
-    stepsTitle: string;
     steps: [InstallStepCopy, InstallStepCopy, InstallStepCopy];
     uninstall: {
-      badge: string;
+      label: string;
       title: string;
       description: string;
       command: string;
+      copy: string;
+      copied: string;
       note: string;
     };
     matrix: {
@@ -153,21 +206,16 @@ export interface SiteDictionary {
     faqTitle: string;
     faqs: [FaqItemCopy, FaqItemCopy, FaqItemCopy, FaqItemCopy, FaqItemCopy];
   };
-  finalCta: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    githubButton: string;
-    releasesButton: string;
-  };
   footer: {
     tagline: string;
-    linksTitle: string;
-    projectTitle: string;
+    navTitle: string;
+    reposTitle: string;
+    specsTitle: string;
     launcherRepo: string;
     protonRepo: string;
     releasesLink: string;
-    license: string;
+    specs: [string, string, string, string];
     copyright: string;
+    license: string;
   };
 }
