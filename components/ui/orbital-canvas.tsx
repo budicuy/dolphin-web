@@ -218,6 +218,8 @@ export function OrbitalCanvas() {
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
+      tabIndex={-1}
       className="pointer-events-none absolute inset-0 h-full w-full"
     />
   );

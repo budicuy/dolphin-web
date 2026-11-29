@@ -178,6 +178,37 @@ function assertTechnicalFacts(dict, lang) {
     EXPECTED_CHAPTER_IDS,
     `[${lang}] ruler.chapters IDs must match ${EXPECTED_CHAPTER_IDS.join(", ")}`,
   );
+  assert.deepEqual(
+    chapters.map((c) => c.code),
+    ["00", "01", "02", "03", "04", "05"],
+    `[${lang}] ruler.chapters codes must be 00..05`,
+  );
+
+  assert.equal(
+    dict.tour?.chapterCode,
+    "01",
+    `[${lang}] tour.chapterCode must be "01"`,
+  );
+  assert.equal(
+    dict.bento?.chapterCode,
+    "02",
+    `[${lang}] bento.chapterCode must be "02"`,
+  );
+  assert.equal(
+    dict.games?.chapterCode,
+    "03",
+    `[${lang}] games.chapterCode must be "03"`,
+  );
+  assert.equal(
+    dict.protonSpotlight?.chapterCode,
+    "04",
+    `[${lang}] protonSpotlight.chapterCode must be "04"`,
+  );
+  assert.equal(
+    dict.installFaq?.chapterCode,
+    "05",
+    `[${lang}] installFaq.chapterCode must be "05"`,
+  );
 
   const metrics = dict.protonSpotlight?.metrics ?? [];
   assert.equal(

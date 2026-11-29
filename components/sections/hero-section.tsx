@@ -111,7 +111,10 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
                 rel="noopener noreferrer"
                 className="text-ink-strong transition-colors hover:text-accent-ink"
               >
-                {launcherVersion}
+                {releases.hasStableRelease
+                  ? dict.hero.statusStable
+                  : dict.hero.statusRolling}{" "}
+                · {launcherVersion}
               </a>
               <span aria-hidden="true" className="text-faint">
                 ·
@@ -175,7 +178,7 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
                 onClick={() => scrollToSection("interface")}
                 className="invert-block inline-flex h-12 items-center gap-2.5 rounded-none border border-line-strong bg-bg/80 px-6 hud-label text-ink-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
               >
-                <span>EXPLORE INTERFACE</span>
+                <span>{dict.hero.secondaryCta}</span>
                 <ArrowRight size={15} weight="bold" aria-hidden="true" />
               </button>
             </div>
@@ -237,7 +240,7 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
 
           {/* 16:9 1600x900 WebP Stage */}
           <div className="relative aspect-video w-full overflow-hidden bg-bg-sunken">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeGame.id}
                 initial={{ opacity: 0 }}
@@ -248,7 +251,7 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
               >
                 <Image
                   src={activeGame.image}
-                  alt={`${activeGame.title} — Dolphin Launcher`}
+                  alt={`${activeGame.title} | Dolphin Launcher`}
                   width={1600}
                   height={900}
                   priority={activeIndex === 0}

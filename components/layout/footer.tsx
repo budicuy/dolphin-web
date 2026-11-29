@@ -19,8 +19,8 @@ export function Footer() {
 
   return (
     <footer className="mx-auto max-w-[1280px] border-x border-t border-line bg-bg">
-      <div className="grid grid-cols-1 divide-y divide-line md:grid-cols-2 md:divide-y-0 xl:grid-cols-4 xl:divide-x">
-        <div className="p-6 md:border-r md:border-b md:border-line md:p-8 xl:border-r-0 xl:border-b-0">
+      <div className="grid grid-cols-1 gap-px bg-line md:grid-cols-2 xl:grid-cols-4">
+        <div className="bg-bg p-6 md:p-8">
           <div className="flex items-center gap-3">
             <Image
               src="/images/brand/dolphin-icon-512.png"
@@ -38,7 +38,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="p-6 md:border-b md:border-line md:p-8 xl:border-b-0">
+        <div className="bg-bg p-6 md:p-8">
           <h3 className="hud-label text-faint">{dict.footer.navTitle}</h3>
           <ul className="mt-4 space-y-2">
             {sectionLinks.map((item) => (
@@ -55,7 +55,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="p-6 md:border-r md:border-line md:p-8 xl:border-r-0">
+        <div className="bg-bg p-6 md:p-8">
           <h3 className="hud-label text-faint">{dict.footer.reposTitle}</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li>
@@ -94,7 +94,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="p-6 md:p-8">
+        <div className="bg-bg p-6 md:p-8">
           <h3 className="hud-label text-faint">{dict.footer.specsTitle}</h3>
           <ul className="mt-4 space-y-2 font-mono text-xs text-muted">
             {dict.footer.specs.map((spec) => (

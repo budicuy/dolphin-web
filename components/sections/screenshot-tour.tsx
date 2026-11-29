@@ -214,7 +214,7 @@ export function ScreenshotTour() {
 
         {/* 16:9 1600x900 Screenshot Stage with 3 Crosshair Pins */}
         <div className="relative aspect-video w-full overflow-hidden bg-bg-sunken">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeSlide.id}
               initial={{ opacity: 0 }}
@@ -257,7 +257,7 @@ export function ScreenshotTour() {
                     : "border border-line-strong bg-bg-sunken/90 text-ink-strong hover:bg-invert-bg hover:text-invert-fg"
                 }`}
               >
-                {pin.number}
+                {String(pin.number).padStart(2, "0")}
               </button>
             );
           })}

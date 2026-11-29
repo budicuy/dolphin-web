@@ -14,12 +14,12 @@ export const en: SiteDictionary = {
   },
   ruler: {
     chapters: [
-      { id: "hero", code: "01", label: "Overview" },
-      { id: "interface", code: "02", label: "Interface" },
-      { id: "engine", code: "03", label: "Engine" },
-      { id: "games", code: "04", label: "Games" },
-      { id: "proton", code: "05", label: "Proton" },
-      { id: "install", code: "06", label: "Install" },
+      { id: "hero", code: "00", label: "Overview" },
+      { id: "interface", code: "01", label: "Interface" },
+      { id: "engine", code: "02", label: "Engine" },
+      { id: "games", code: "03", label: "Games" },
+      { id: "proton", code: "04", label: "Proton" },
+      { id: "install", code: "05", label: "Install" },
     ],
   },
   hero: {
@@ -32,7 +32,7 @@ export const en: SiteDictionary = {
       "Built in Rust across 31 GPUI crates for Genshin Impact, Honkai: Star Rail, Wuthering Waves, and Zenless Zone Zero. Installs into XDG user-space with zero sudo and manages Dolphin Proton automatically.",
     primaryCta: "Copy Install Command",
     primaryCtaCopied: "Command Copied",
-    secondaryCta: "View on GitHub",
+    secondaryCta: "Explore Interface",
     allInstallOptions: "All install options",
     frameTechBar: "GPUI 1600×900 · DLVID001 · WAYLAND & X11",
   },
@@ -50,7 +50,7 @@ export const en: SiteDictionary = {
       "The first v* stable tag is still being prepared. Switch to Rolling to install today.",
   },
   tour: {
-    chapterCode: "02",
+    chapterCode: "01",
     chapterTitle: "INTERFACE",
     chapterMeta: "CLASSIC DESKTOP + 60FPS GAMEPAD",
     titleLead: "Two modes.",
@@ -136,78 +136,78 @@ export const en: SiteDictionary = {
       },
       "classic-settings": {
         tabLabel: "Global Settings",
-        title: "Proton runner, update channel, and limits",
+        title: "Prefix directory, Proton runner, and prefix management",
         description:
-          "Manage Dolphin Proton versions, switch between Rolling and Stable update channels, and cap download bandwidth.",
+          "Set the default Wine prefix directory, manage the Dolphin Proton runner, and reset or open managed prefixes from one screen.",
         pins: [
           {
-            title: "Dolphin Proton Manager",
+            title: "Prefix Directory Path",
             description:
-              "Check installed Proton builds, fetch updates, or run a clean repair from one panel.",
+              "Choose the base directory under ~/.local/share/dolphin-launcher/prefixes where managed prefixes are stored.",
           },
           {
-            title: "Rolling vs Stable Channel",
+            title: "Dolphin Proton Runner",
             description:
-              "Choose your self-update channel with SHA-256 verification and atomic exit-code 43 restarts.",
+              "Select the active Dolphin Proton build, check for runtime updates, or trigger an automatic repair.",
           },
           {
-            title: "Global Bandwidth Cap",
+            title: "Wine Prefix Management",
             description:
-              "Limit CDN worker throughput in MB/s so background downloads leave room for other traffic.",
+              "Inspect prefix status, open the prefix folder in your file manager, or reset a prefix cleanly.",
           },
         ],
       },
       "classic-game-settings": {
         tabLabel: "Per-Game Config",
-        title: "Isolated prefixes and GPU tool toggles",
+        title: "Category tabs, shader isolation, and cache caps",
         description:
-          "Configure launch flags, shader cache caps, MangoHud, GameMode, and Gamescope independently for each title.",
+          "Switch per-game configuration tabs to isolate shader caches and cap GPU shader storage independently for each title.",
         pins: [
           {
-            title: "Isolated Wine Prefix",
+            title: "Per-Game Category Tabs",
             description:
-              "Each title keeps its own prefix under ~/.local/share/dolphin-launcher/prefixes to avoid DLL conflicts.",
+              "Switch between Compatibility, Shaders, Wrappers, and Environment tabs for the selected title.",
           },
           {
-            title: "Vendor Shader Cache Caps",
+            title: "Per-Game Shader Isolation",
             description:
-              "Set per-game shader cache limits for NVIDIA, AMD Mesa, and Intel GPUs.",
+              "Isolate compiled shaders per game so updates or driver changes in one title do not invalidate another.",
           },
           {
-            title: "MangoHud, GameMode, Gamescope",
+            title: "Shader Cache Size Cap",
             description:
-              "Toggle Linux performance wrappers and custom environment variables per game.",
+              "Set the maximum disk budget for NVIDIA, AMD Mesa, and Intel shader caches using the cap slider.",
           },
         ],
       },
       "gamepad-home": {
         tabLabel: "Console Home",
-        title: "60fps D-pad and analog stick carousel",
+        title: "60fps D-pad carousel and controller HUD",
         description:
           "Switch to full-screen Gamepad Mode for SteamOS, Bazzite, or living-room TVs with full controller navigation.",
         pins: [
           {
-            title: "Controller Navigation Bar",
+            title: "Top-Right Status HUD",
             description:
-              "Move across titles with D-pad or left stick and confirm actions with standard A/B prompts.",
+              "Shows connected controller status, system indicators, and the live clock in the top-right corner.",
           },
           {
-            title: "Custom DLVID001 Video",
+            title: "Horizontal Game Carousel",
             description:
-              "Plays animated game backgrounds decoded through the custom DLVID001 pipeline at 60fps.",
+              "Browse supported titles across the bottom card strip with D-pad or left analog stick.",
           },
           {
-            title: "Tray Hide on Launch",
+            title: "Bottom Button Legend",
             description:
-              "Hides the launcher window to the system tray on game start so GPU VRAM drops to 0 MiB.",
+              "Displays contextual controller button glyphs for launch, details, and settings actions.",
           },
         ],
       },
       "gamepad-detail": {
         tabLabel: "Console Detail",
-        title: "Controller-friendly launch and repair view",
+        title: "Controller-friendly launch and metadata view",
         description:
-          "Inspect version status, disk footprint, and launch actions without touching a mouse or keyboard.",
+          "Inspect version status, switch detail tabs, and review supported languages without touching a mouse or keyboard.",
         pins: [
           {
             title: "Single-Button Launch",
@@ -215,14 +215,14 @@ export const en: SiteDictionary = {
               "Start the selected title or trigger an official CDN patch check with one button press.",
           },
           {
-            title: "Disk and Version Readout",
+            title: "Controller Detail Tabs",
             description:
-              "Shows installed game version, Proton runner version, and occupied drive space.",
+              "Switch between Overview, Settings, and Media tabs using shoulder buttons or D-pad.",
           },
           {
-            title: "Quick Game Options",
+            title: "Metadata and Languages",
             description:
-              "Open per-game Proton, shader, and wrapper toggles directly from the console view.",
+              "Displays publisher metadata, disk footprint, and supported text and voice-over languages.",
           },
         ],
       },
@@ -230,29 +230,29 @@ export const en: SiteDictionary = {
         tabLabel: "Console Settings",
         title: "Full settings parity over controller",
         description:
-          "Every global option, update check, and Proton setting stays reachable from a gamepad.",
+          "Every global option, controller toggle, and after-launch tray behavior stays reachable from a gamepad.",
         pins: [
           {
-            title: "Focus-Ring Navigation",
+            title: "Left Settings Category Rail",
             description:
-              "Clear focus highlights keep controller selection predictable across long option lists.",
+              "Move through Global, Proton, Input, and Update categories along the left navigation rail.",
           },
           {
-            title: "Runner and Update Checks",
+            title: "Controller Toggle Switches",
             description:
-              "Trigger Dolphin Proton checks or launcher updates without switching back to desktop mode.",
+              "Toggle gamepad navigation, vibration feedback, and input bindings directly with the A button.",
           },
           {
-            title: "Instant Mode Switch",
+            title: "After-Launch Tray Behavior",
             description:
-              "Return to Classic Desktop mode whenever you plug in a mouse and keyboard.",
+              "Choose whether the launcher stays open, minimizes, or hides to the system tray to free all VRAM on launch.",
           },
         ],
       },
     },
   },
   bento: {
-    chapterCode: "03",
+    chapterCode: "02",
     chapterTitle: "ENGINE",
     chapterMeta: "31 RUST CRATES · ZERO ELECTRON",
     titleLead: "Built the ",
@@ -312,8 +312,8 @@ export const en: SiteDictionary = {
     },
   },
   games: {
-    chapterCode: "04",
-    chapterTitle: "SUPPORTED TITLES",
+    chapterCode: "03",
+    chapterTitle: "GAMES",
     chapterMeta: "4 TITLES + DISK IMPORT",
     title: "Four worlds. One click.",
     subtitle:
@@ -352,8 +352,8 @@ export const en: SiteDictionary = {
     },
   },
   protonSpotlight: {
-    chapterCode: "05",
-    chapterTitle: "COMPATIBILITY",
+    chapterCode: "04",
+    chapterTitle: "DOLPHIN PROTON",
     chapterMeta: "DOLPHIN PROTON RUNTIME",
     eyebrowPrefix: "CUSTOM RUNTIME",
     titleLead: "Compatibility layer,",
@@ -385,8 +385,8 @@ export const en: SiteDictionary = {
     repoCta: "Inspect budicuy/dolphin-proton",
   },
   installFaq: {
-    chapterCode: "06",
-    chapterTitle: "INSTALL & FAQ",
+    chapterCode: "05",
+    chapterTitle: "INSTALL",
     chapterMeta: "XDG USER-SPACE · GLIBC 2.35+",
     titleLead: "One line.",
     titleAccent: "Every distro.",

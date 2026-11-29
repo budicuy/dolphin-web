@@ -14,12 +14,12 @@ export const id: SiteDictionary = {
   },
   ruler: {
     chapters: [
-      { id: "hero", code: "01", label: "Ringkasan" },
-      { id: "interface", code: "02", label: "Antarmuka" },
-      { id: "engine", code: "03", label: "Mesin" },
-      { id: "games", code: "04", label: "Game" },
-      { id: "proton", code: "05", label: "Proton" },
-      { id: "install", code: "06", label: "Pasang" },
+      { id: "hero", code: "00", label: "Ringkasan" },
+      { id: "interface", code: "01", label: "Antarmuka" },
+      { id: "engine", code: "02", label: "Mesin" },
+      { id: "games", code: "03", label: "Game" },
+      { id: "proton", code: "04", label: "Proton" },
+      { id: "install", code: "05", label: "Pasang" },
     ],
   },
   hero: {
@@ -32,7 +32,7 @@ export const id: SiteDictionary = {
       "Dibangun dengan Rust di atas 31 crate GPUI untuk Genshin Impact, Honkai: Star Rail, Wuthering Waves, dan Zenless Zone Zero. Dipasang ke ruang pengguna XDG tanpa sudo dan mengelola Dolphin Proton secara otomatis.",
     primaryCta: "Salin Perintah Pasang",
     primaryCtaCopied: "Perintah Tersalin",
-    secondaryCta: "Lihat di GitHub",
+    secondaryCta: "Jelajahi Antarmuka",
     allInstallOptions: "Semua opsi pemasangan",
     frameTechBar: "GPUI 1600×900 · DLVID001 · WAYLAND & X11",
   },
@@ -50,7 +50,7 @@ export const id: SiteDictionary = {
       "Tag stabil v* pertama masih disiapkan. Pilih Rolling untuk memasang sekarang.",
   },
   tour: {
-    chapterCode: "02",
+    chapterCode: "01",
     chapterTitle: "ANTARMUKA",
     chapterMeta: "CLASSIC DESKTOP + GAMEPAD 60FPS",
     titleLead: "Dua mode.",
@@ -136,78 +136,78 @@ export const id: SiteDictionary = {
       },
       "classic-settings": {
         tabLabel: "Pengaturan Global",
-        title: "Runner Proton, kanal pembaruan, dan batas unduhan",
+        title: "Direktori prefix, runner Proton, dan manajemen prefix",
         description:
-          "Kelola versi Dolphin Proton, pilih kanal Rolling atau Stable, dan batasi kecepatan unduh CDN.",
+          "Atur direktori prefix Wine bawaan, kelola runner Dolphin Proton, dan reset atau buka folder prefix terkelola dari satu layar.",
         pins: [
           {
-            title: "Pengelola Dolphin Proton",
+            title: "Path Direktori Prefix",
             description:
-              "Periksa build Proton terpasang, ambil pembaruan, atau jalankan perbaikan dari satu panel.",
+              "Tentukan direktori dasar di bawah ~/.local/share/dolphin-launcher/prefixes tempat prefix terkelola disimpan.",
           },
           {
-            title: "Kanal Rolling vs Stable",
+            title: "Runner Dolphin Proton",
             description:
-              "Pilih kanal pembaruan mandiri dengan verifikasi SHA-256 dan restart atomik kode keluar 43.",
+              "Pilih build Dolphin Proton yang aktif, periksa pembaruan runtime, atau jalankan perbaikan otomatis.",
           },
           {
-            title: "Batas Bandwidth Global",
+            title: "Manajemen Prefix Wine",
             description:
-              "Batasi kecepatan worker CDN dalam MB/s agar unduhan latar belakang tidak mengganggu koneksi lain.",
+              "Periksa status prefix, buka folder prefix di file manager, atau reset prefix secara bersih.",
           },
         ],
       },
       "classic-game-settings": {
         tabLabel: "Konfigurasi Game",
-        title: "Prefix terisolasi dan sakelar alat GPU",
+        title: "Tab kategori, isolasi shader, dan batas cache",
         description:
-          "Atur argumen peluncuran, batas cache shader, MangoHud, GameMode, dan Gamescope secara terpisah untuk tiap game.",
+          "Berpindah antar tab konfigurasi tiap game untuk mengisolasi cache shader dan membatasi penyimpanan shader GPU secara terpisah.",
         pins: [
           {
-            title: "Prefix Wine Terisolasi",
+            title: "Tab Kategori per Game",
             description:
-              "Tiap game memakai prefix sendiri di ~/.local/share/dolphin-launcher/prefixes agar DLL tidak saling bentrok.",
+              "Berpindah antara tab Compatibility, Shaders, Wrappers, dan Environment untuk game yang dipilih.",
           },
           {
-            title: "Batas Cache Shader Vendor",
+            title: "Isolasi Shader per Game",
             description:
-              "Tetapkan batas cache shader per game untuk GPU NVIDIA, AMD Mesa, dan Intel.",
+              "Pisahkan shader terkompilasi per game agar pembaruan atau ganti driver di satu game tidak menghapus cache game lain.",
           },
           {
-            title: "MangoHud, GameMode, Gamescope",
+            title: "Batas Ukuran Cache Shader",
             description:
-              "Aktifkan wrapper performa Linux dan variabel lingkungan khusus untuk masing-masing game.",
+              "Tetapkan batas ruang disk maksimum untuk cache shader NVIDIA, AMD Mesa, dan Intel lewat slider batas.",
           },
         ],
       },
       "gamepad-home": {
         tabLabel: "Beranda Konsol",
-        title: "Karosel D-pad dan stik analog 60fps",
+        title: "Karosel D-pad 60fps dan HUD kontroler",
         description:
           "Beralih ke mode Gamepad layar penuh untuk SteamOS, Bazzite, atau TV ruang keluarga dengan navigasi kontroler penuh.",
         pins: [
           {
-            title: "Bar Navigasi Kontroler",
+            title: "HUD Status Kanan Atas",
             description:
-              "Geser antar game dengan D-pad atau stik kiri dan konfirmasi aksi memakai tombol A/B standar.",
+              "Menampilkan status kontroler terhubung, indikator sistem, dan jam langsung di pojok kanan atas.",
           },
           {
-            title: "Video Latar DLVID001",
+            title: "Karosel Game Horizontal",
             description:
-              "Memutar latar belakang animasi game yang didekode lewat pipeline DLVID001 pada 60fps.",
+              "Geser daftar game di baris kartu bawah memakai D-pad atau stik analog kiri.",
           },
           {
-            title: "Sembunyi ke Tray saat Main",
+            title: "Legenda Tombol Bawah",
             description:
-              "Menyembunyikan jendela launcher ke system tray saat game berjalan sehingga pemakaian VRAM turun ke 0 MiB.",
+              "Menampilkan ikon tombol kontroler kontekstual untuk aksi main, detail, dan pengaturan.",
           },
         ],
       },
       "gamepad-detail": {
         tabLabel: "Detail Konsol",
-        title: "Tampilan luncur dan perbaikan ramah kontroler",
+        title: "Tampilan luncur dan metadata ramah kontroler",
         description:
-          "Periksa status versi, ukuran disk, dan tombol main tanpa menyentuh mouse atau keyboard.",
+          "Periksa status versi, ganti tab detail, dan lihat daftar bahasa yang didukung tanpa menyentuh mouse atau keyboard.",
         pins: [
           {
             title: "Luncur Satu Tombol",
@@ -215,14 +215,14 @@ export const id: SiteDictionary = {
               "Jalankan game terpilih atau periksa patch CDN resmi dengan satu tekanan tombol.",
           },
           {
-            title: "Pembacaan Disk dan Versi",
+            title: "Tab Detail Kontroler",
             description:
-              "Menampilkan versi game terpasang, versi runner Proton, dan ruang penyimpanan yang terpakai.",
+              "Berpindah antara tab Overview, Settings, dan Media memakai tombol bahu atau D-pad.",
           },
           {
-            title: "Opsi Game Cepat",
+            title: "Metadata dan Bahasa",
             description:
-              "Buka pengaturan Proton, shader, dan wrapper per game langsung dari tampilan konsol.",
+              "Menampilkan metadata penerbit, ukuran penyimpanan, serta bahasa teks dan suara yang didukung.",
           },
         ],
       },
@@ -230,29 +230,29 @@ export const id: SiteDictionary = {
         tabLabel: "Pengaturan Konsol",
         title: "Seluruh pengaturan tersedia lewat kontroler",
         description:
-          "Semua opsi global, pemeriksaan pembaruan, dan pengaturan Proton dapat diakses dari gamepad.",
+          "Semua opsi global, sakelar kontroler, dan perilaku tray setelah main dapat diakses dari gamepad.",
         pins: [
           {
-            title: "Navigasi Focus-Ring",
+            title: "Rail Kategori Pengaturan Kiri",
             description:
-              "Penanda fokus yang jelas menjaga pemilihan kontroler tetap akurat di daftar opsi panjang.",
+              "Berpindah antar kategori Global, Proton, Input, dan Update lewat rail navigasi di sisi kiri.",
           },
           {
-            title: "Cek Runner dan Pembaruan",
+            title: "Sakelar Opsi Kontroler",
             description:
-              "Picu pemeriksaan Dolphin Proton atau pembaruan launcher tanpa kembali ke mode desktop.",
+              "Aktifkan atau nonaktifkan navigasi gamepad, getaran, dan pemetaan input langsung dengan tombol A.",
           },
           {
-            title: "Pindah Mode Instan",
+            title: "Perilaku Tray Setelah Main",
             description:
-              "Kembali ke mode Classic Desktop kapan saja saat mouse dan keyboard terpasang.",
+              "Pilih apakah launcher tetap terbuka, diminimalkan, atau bersembunyi ke system tray agar VRAM bebas saat game berjalan.",
           },
         ],
       },
     },
   },
   bento: {
-    chapterCode: "03",
+    chapterCode: "02",
     chapterTitle: "MESIN",
     chapterMeta: "31 CRATE RUST · TANPA ELECTRON",
     titleLead: "Dibangun secara ",
@@ -316,8 +316,8 @@ export const id: SiteDictionary = {
     },
   },
   games: {
-    chapterCode: "04",
-    chapterTitle: "GAME DIDUKUNG",
+    chapterCode: "03",
+    chapterTitle: "GAME",
     chapterMeta: "4 JUDUL + IMPOR DISK",
     title: "Empat dunia. Satu klik.",
     subtitle:
@@ -356,8 +356,8 @@ export const id: SiteDictionary = {
     },
   },
   protonSpotlight: {
-    chapterCode: "05",
-    chapterTitle: "KOMPATIBILITAS",
+    chapterCode: "04",
+    chapterTitle: "DOLPHIN PROTON",
     chapterMeta: "RUNTIME DOLPHIN PROTON",
     eyebrowPrefix: "RUNTIME KUSTOM",
     titleLead: "Lapisan kompatibilitas,",
@@ -389,8 +389,8 @@ export const id: SiteDictionary = {
     repoCta: "Periksa budicuy/dolphin-proton",
   },
   installFaq: {
-    chapterCode: "06",
-    chapterTitle: "PASANG & FAQ",
+    chapterCode: "05",
+    chapterTitle: "INSTALASI",
     chapterMeta: "RUANG PENGGUNA XDG · GLIBC 2.35+",
     titleLead: "Satu baris.",
     titleAccent: "Semua distro.",
