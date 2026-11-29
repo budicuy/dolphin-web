@@ -111,10 +111,14 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
                 rel="noopener noreferrer"
                 className="text-ink-strong transition-colors hover:text-accent-ink"
               >
-                {releases.hasStableRelease
-                  ? dict.hero.statusStable
-                  : dict.hero.statusRolling}{" "}
-                · {launcherVersion}
+                {!releases.hasStableRelease &&
+                launcherVersion.toLowerCase() === "rolling"
+                  ? dict.hero.statusRolling
+                  : `${
+                      releases.hasStableRelease
+                        ? dict.hero.statusStable
+                        : dict.hero.statusRolling
+                    } · ${launcherVersion}`}
               </a>
               <span aria-hidden="true" className="text-faint">
                 ·

@@ -23,10 +23,10 @@ export const id: SiteDictionary = {
     ],
   },
   hero: {
-    statusRolling: "KANAL ROLLING AKTIF",
-    statusStable: "RILIS STABLE AKTIF",
+    statusRolling: "Launcher Rolling",
+    statusStable: "Launcher Stabil",
     statusProtonPrefix: "PROTON",
-    statusRuntime: "RUST + GPUI · 0 MIB VRAM SAAT IDLE",
+    statusRuntime: "Rust + GPUI",
     title: "Launcher game native Linux.",
     subtitle:
       "Dibangun dengan Rust di atas 31 crate GPUI untuk Genshin Impact, Honkai: Star Rail, Wuthering Waves, dan Zenless Zone Zero. Dipasang ke ruang pengguna XDG tanpa sudo dan mengelola Dolphin Proton secara otomatis.",

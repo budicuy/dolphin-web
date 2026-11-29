@@ -23,10 +23,10 @@ export const en: SiteDictionary = {
     ],
   },
   hero: {
-    statusRolling: "ROLLING CHANNEL ACTIVE",
-    statusStable: "STABLE RELEASE ACTIVE",
+    statusRolling: "Launcher Rolling",
+    statusStable: "Launcher Stable",
     statusProtonPrefix: "PROTON",
-    statusRuntime: "RUST + GPUI · 0 MIB VRAM IDLE",
+    statusRuntime: "Rust + GPUI",
     title: "Native Linux game launcher.",
     subtitle:
       "Built in Rust across 31 GPUI crates for Genshin Impact, Honkai: Star Rail, Wuthering Waves, and Zenless Zone Zero. Installs into XDG user-space with zero sudo and manages Dolphin Proton automatically.",

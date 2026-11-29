@@ -4,11 +4,7 @@ import { ArrowUpRight } from "@phosphor-icons/react";
 import { motion } from "motion/react";
 import { useLocale } from "@/components/providers/app-providers";
 import { ChapterBar } from "@/components/ui/chapter-bar";
-import {
-  blurRevealVariant,
-  staggerContainer,
-  viewportOnce,
-} from "@/lib/motion";
+import { blurRevealVariant, viewportOnce } from "@/lib/motion";
 import type { ReleaseSummary } from "@/lib/releases";
 
 export function ProtonSpotlight({ releases }: { releases: ReleaseSummary }) {
@@ -54,18 +50,14 @@ export function ProtonSpotlight({ releases }: { releases: ReleaseSummary }) {
         </motion.div>
 
         <motion.div
-          variants={staggerContainer}
+          variants={blurRevealVariant}
           initial="hidden"
           whileInView="visible"
-          viewport={viewportOnce}
+          viewport={{ once: true, amount: 0.05 }}
           className="mt-12 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
         >
           {dict.protonSpotlight.metrics.map((metric) => (
-            <motion.div
-              key={metric.label}
-              variants={blurRevealVariant}
-              className="bg-bg p-5 md:p-6"
-            >
+            <div key={metric.label} className="bg-bg p-5 md:p-6">
               <div className="hud-label text-faint">{metric.label}</div>
               <div className="font-display mt-2 text-2xl text-ink-strong">
                 {metric.value}
@@ -73,7 +65,7 @@ export function ProtonSpotlight({ releases }: { releases: ReleaseSummary }) {
               <div className="mt-1 font-mono text-xs text-muted">
                 {metric.detail}
               </div>
-            </motion.div>
+            </div>
           ))}
         </motion.div>
 
