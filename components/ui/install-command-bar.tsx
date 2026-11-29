@@ -6,30 +6,17 @@ import {
   TerminalWindow,
   WarningCircle,
 } from "@phosphor-icons/react";
-import { motion } from "motion/react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/providers/app-providers";
-import { ISLAND_SPRING } from "@/lib/motion";
-
-type Channel = "rolling" | "stable";
-
-const INSTALL_COMMANDS: Record<Channel, string> = {
-  rolling:
-    "curl -fsSL https://raw.githubusercontent.com/budicuy/dolphin-launcher/main/scripts/install.sh | sh -s -- --channel rolling",
-  stable:
-    "curl -fsSL https://raw.githubusercontent.com/budicuy/dolphin-launcher/main/scripts/install.sh | sh",
-};
+import { INSTALL_COMMANDS, type InstallChannel } from "@/lib/install-commands";
 
 export function InstallCommandBar({
   hasStableRelease,
-  compact = false,
 }: {
   hasStableRelease: boolean;
-  compact?: boolean;
 }) {
   const { dict } = useLocale();
-  const pillId = useId();
-  const [channel, setChannel] = useState<Channel>("rolling");
+  const [channel, setChannel] = useState<InstallChannel>("rolling");
   const [copied, setCopied] = useState(false);
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -44,7 +31,7 @@ export function InstallCommandBar({
   const isStableDisabled = channel === "stable" && !hasStableRelease;
   const command = INSTALL_COMMANDS[channel];
 
-  const handleChannelChange = (nextChannel: Channel) => {
+  const handleChannelChange = (nextChannel: InstallChannel) => {
     setChannel(nextChannel);
     setCopied(false);
     if (resetTimerRef.current) {
@@ -66,7 +53,6 @@ export function InstallCommandBar({
         setCopied(false);
       }, 1800);
     } catch {
-      // Fallback if clipboard API is unavailable.
       setCopied(false);
     }
   };
@@ -79,16 +65,17 @@ export function InstallCommandBar({
 
   return (
     <div className="w-full">
-      <div
-        className={`glass-panel rounded-2xl border border-hairline-subtle ${
-          compact ? "p-2.5 sm:p-3" : "p-3 sm:p-3.5"
-        }`}
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5">
+      <div className="relative rounded-none border border-line-strong bg-bg-sunken">
+        <span aria-hidden="true" className="tick -top-[5px] -left-[5px]" />
+        <span aria-hidden="true" className="tick -top-[5px] -right-[5px]" />
+        <span aria-hidden="true" className="tick -bottom-[5px] -left-[5px]" />
+        <span aria-hidden="true" className="tick -bottom-[5px] -right-[5px]" />
+
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 sm:px-4">
           <div
             role="tablist"
             aria-label="Release channel"
-            className="inline-flex items-center rounded-full border border-hairline-subtle bg-obsidian-950/80 p-1"
+            className="inline-flex items-center border border-line bg-bg"
           >
             {(["rolling", "stable"] as const).map((item) => {
               const active = channel === item;
@@ -104,43 +91,38 @@ export function InstallCommandBar({
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleChannelChange(item)}
-                  className={`relative rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                    active ? "text-ink-50" : "text-ink-300 hover:text-ink-50"
+                  className={`hud-label rounded-none px-3.5 py-1.5 transition-colors ${
+                    active
+                      ? "bg-invert-bg text-invert-fg"
+                      : "text-muted hover:text-ink-strong"
                   }`}
                 >
-                  {active ? (
-                    <motion.span
-                      layoutId={`install-channel-${pillId}`}
-                      transition={ISLAND_SPRING}
-                      className="dolphin-gradient-bg absolute inset-0 rounded-full"
-                    />
-                  ) : null}
-                  <span className="relative z-10">{label}</span>
+                  {label}
                 </button>
               );
             })}
           </div>
 
           {isStableDisabled ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-300">
-              <WarningCircle size={14} weight="bold" aria-hidden="true" />
+            <span className="hud-label inline-flex items-center gap-1.5 rounded-none border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-amber-300">
+              <WarningCircle size={13} weight="bold" aria-hidden="true" />
               {dict.installBar.stableComingSoon}
             </span>
           ) : (
-            <span className="hidden items-center gap-1.5 font-mono text-[11px] text-ink-500 sm:inline-flex">
+            <span className="hud-label hidden items-center gap-1.5 text-faint sm:inline-flex">
               <TerminalWindow size={14} aria-hidden="true" />
-              sh · x86_64
+              SH · X86_64 · NO SUDO
             </span>
           )}
         </div>
 
-        <div className="flex flex-col gap-2 rounded-xl border border-hairline-subtle bg-obsidian-950/90 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+        <div className="flex flex-col gap-3 px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
           <code
             className={`min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-xs sm:text-[13px] ${
-              isStableDisabled ? "text-ink-500 line-through" : "text-ink-50"
+              isStableDisabled ? "text-faint line-through" : "text-ink-strong"
             }`}
           >
-            <span className="mr-2 select-none text-brand-purple">$</span>
+            <span className="mr-2 select-none text-accent-ink">$</span>
             {command}
           </code>
 
@@ -148,22 +130,22 @@ export function InstallCommandBar({
             type="button"
             disabled={isStableDisabled}
             onClick={handleCopy}
-            className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`hud-label inline-flex shrink-0 items-center justify-center gap-1.5 rounded-none border px-4 py-2 transition-colors ${
               isStableDisabled
-                ? "cursor-not-allowed border border-hairline-subtle bg-obsidian-850/60 text-ink-500 opacity-60"
+                ? "cursor-not-allowed border-line bg-bg text-faint opacity-50"
                 : copied
-                  ? "border border-semantic-green/40 bg-semantic-green/15 text-semantic-green"
-                  : "border border-hairline-strong bg-obsidian-850 text-ink-50 hover:border-brand-purple/60 hover:bg-obsidian-800"
+                  ? "border-semantic-green/50 bg-semantic-green/15 text-semantic-green"
+                  : "invert-block border-line-strong bg-bg text-ink-strong"
             }`}
           >
             {copied ? (
               <>
-                <Check size={15} weight="bold" aria-hidden="true" />
+                <Check size={14} weight="bold" aria-hidden="true" />
                 <span>{dict.installBar.copied}</span>
               </>
             ) : (
               <>
-                <Copy size={15} aria-hidden="true" />
+                <Copy size={14} aria-hidden="true" />
                 <span>{dict.installBar.copy}</span>
               </>
             )}
@@ -171,11 +153,9 @@ export function InstallCommandBar({
         </div>
       </div>
 
-      {!compact ? (
-        <p className="mt-2.5 px-1 text-xs leading-relaxed text-ink-500">
-          {hintText}
-        </p>
-      ) : null}
+      <p className="mt-2.5 font-mono text-xs leading-relaxed text-muted">
+        {hintText}
+      </p>
     </div>
   );
 }

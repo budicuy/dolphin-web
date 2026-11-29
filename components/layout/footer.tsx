@@ -1,109 +1,120 @@
 "use client";
 
-import { ArrowUpRight, GithubLogo, Scales } from "@phosphor-icons/react";
+import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useLocale } from "@/components/providers/app-providers";
+import { scrollToSection } from "@/components/providers/smooth-scroll";
 
 export function Footer() {
   const { dict } = useLocale();
 
+  const sectionLinks = [
+    { id: "hero", label: dict.nav.overview },
+    { id: "interface", label: dict.nav.interface },
+    { id: "engine", label: dict.nav.engine },
+    { id: "games", label: dict.nav.games },
+    { id: "proton", label: dict.nav.proton },
+    { id: "install", label: dict.nav.install },
+  ] as const;
+
   return (
-    <footer className="border-t border-hairline-subtle bg-obsidian-950/90">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-6">
-            <div className="flex items-center gap-3.5">
-              <div className="dolphin-glow relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-brand-purple/40 bg-obsidian-900/90 p-1.5">
-                <Image
-                  src="/images/brand/dolphin-icon-512.png"
-                  alt="Dolphin Launcher emblem"
-                  width={48}
-                  height={48}
-                  className="h-full w-full object-contain"
+    <footer className="mx-auto max-w-[1280px] border-x border-t border-line bg-bg">
+      <div className="grid grid-cols-1 divide-y divide-line md:grid-cols-2 md:divide-y-0 xl:grid-cols-4 xl:divide-x">
+        <div className="p-6 md:border-r md:border-b md:border-line md:p-8 xl:border-r-0 xl:border-b-0">
+          <div className="flex items-center gap-3">
+            <Image
+              src="/images/brand/dolphin-icon-512.png"
+              alt="Dolphin Launcher"
+              width={28}
+              height={28}
+              className="h-7 w-7 object-contain"
+            />
+            <span className="font-display text-sm tracking-[0.08em] text-ink-strong uppercase">
+              DOLPHIN
+            </span>
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-muted">
+            {dict.footer.tagline}
+          </p>
+        </div>
+
+        <div className="p-6 md:border-b md:border-line md:p-8 xl:border-b-0">
+          <h3 className="hud-label text-faint">{dict.footer.navTitle}</h3>
+          <ul className="mt-4 space-y-2">
+            {sectionLinks.map((item) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection(item.id)}
+                  className="text-sm text-muted transition-colors hover:text-ink-strong"
+                >
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="p-6 md:border-r md:border-line md:p-8 xl:border-r-0">
+          <h3 className="hud-label text-faint">{dict.footer.reposTitle}</h3>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            <li>
+              <a
+                href="https://github.com/budicuy/dolphin-launcher"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-muted transition-colors hover:text-ink-strong"
+              >
+                <GithubLogo size={15} weight="fill" aria-hidden="true" />
+                <span>{dict.footer.launcherRepo}</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/budicuy/dolphin-proton"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-muted transition-colors hover:text-ink-strong"
+              >
+                <GithubLogo size={15} weight="fill" aria-hidden="true" />
+                <span>{dict.footer.protonRepo}</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/budicuy/dolphin-launcher/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-ink-strong"
+              >
+                <span>{dict.footer.releasesLink}</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div className="p-6 md:p-8">
+          <h3 className="hud-label text-faint">{dict.footer.specsTitle}</h3>
+          <ul className="mt-4 space-y-2 font-mono text-xs text-muted">
+            {dict.footer.specs.map((spec) => (
+              <li key={spec} className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="h-1 w-1 shrink-0 bg-accent-ink"
                 />
-              </div>
-              <div>
-                <p className="text-base font-semibold tracking-tight text-ink-50">
-                  Dolphin Launcher
-                </p>
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-500">
-                  <Scales size={13} aria-hidden="true" />
-                  {dict.footer.license}
-                </span>
-              </div>
-            </div>
-
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-300">
-              {dict.footer.tagline}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-8 md:col-span-6">
-            <div>
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-500">
-                {dict.footer.linksTitle}
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <a
-                    href="https://github.com/budicuy/dolphin-launcher"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-ink-300 transition-colors hover:text-ink-50"
-                  >
-                    <GithubLogo size={15} weight="fill" aria-hidden="true" />
-                    <span>{dict.footer.launcherRepo}</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/budicuy/dolphin-proton"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-ink-300 transition-colors hover:text-ink-50"
-                  >
-                    <GithubLogo size={15} weight="fill" aria-hidden="true" />
-                    <span>{dict.footer.protonRepo}</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-500">
-                {dict.footer.projectTitle}
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <a
-                    href="https://github.com/budicuy/dolphin-launcher/releases"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-ink-300 transition-colors hover:text-ink-50"
-                  >
-                    <span>{dict.footer.releasesLink}</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/budicuy/dolphin-launcher/blob/main/LICENSE"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-ink-300 transition-colors hover:text-ink-50"
-                  >
-                    <span>MIT License</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
+                <span>{spec}</span>
+              </li>
+            ))}
+          </ul>
         </div>
+      </div>
 
-        <div className="mt-10 border-t border-hairline-subtle pt-6 text-xs text-ink-500">
-          {dict.footer.copyright}
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-6 py-4 md:px-10">
+        <span className="hud-label text-faint">{dict.footer.copyright}</span>
+        <span className="hud-label text-faint">
+          {dict.footer.license} · RUST + GPUI
+        </span>
       </div>
     </footer>
   );
