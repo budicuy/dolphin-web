@@ -4,22 +4,17 @@ import {
   ArrowsOutSimple,
   CaretLeft,
   CaretRight,
-  Desktop,
   GameController,
+  Monitor,
   X,
 } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { useLocale } from "@/components/providers/app-providers";
-import { SectionHeader } from "@/components/ui/section-header";
+import { ChapterBar } from "@/components/ui/chapter-bar";
 import type { TourMode, TourSlideId } from "@/lib/i18n/types";
-import {
-  fadeUpVariant,
-  ISLAND_SPRING,
-  SMOOTH_EASE,
-  viewportOnce,
-} from "@/lib/motion";
+import { SMOOTH_EASE } from "@/lib/motion";
 import { TOUR_SLIDES } from "@/lib/screenshots";
 
 export function ScreenshotTour() {
@@ -34,9 +29,6 @@ export function ScreenshotTour() {
   const activeSlide =
     TOUR_SLIDES.find((slide) => slide.id === activeSlideId) ?? modeSlides[0];
   const activeSlideIndexInAll = TOUR_SLIDES.findIndex(
-    (slide) => slide.id === activeSlide.id,
-  );
-  const activeSlideIndexInMode = modeSlides.findIndex(
     (slide) => slide.id === activeSlide.id,
   );
   const slideCopy = dict.tour.slides[activeSlide.id];
@@ -93,44 +85,51 @@ export function ScreenshotTour() {
 
   return (
     <section
-      id="showcase"
-      className="relative mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      id="interface"
+      className="mx-auto max-w-[1280px] border-x border-line"
     >
-      <motion.div
-        variants={fadeUpVariant}
-        initial="hidden"
-        whileInView="visible"
-        viewport={viewportOnce}
-      >
-        <SectionHeader
-          eyebrow={dict.tour.eyebrow}
-          title={dict.tour.title}
-          subtitle={dict.tour.subtitle}
-          align="center"
-        />
-      </motion.div>
+      <ChapterBar
+        code={dict.tour.chapterCode}
+        title={dict.tour.chapterTitle}
+        meta={dict.tour.chapterMeta}
+      />
 
-      {/* Mode Switcher + Screen Tabs */}
-      <div className="mt-10 flex flex-col items-center gap-4">
+      {/* Section Header */}
+      <div className="px-6 py-12 md:px-10 md:py-16">
+        <h2 className="font-display text-3xl text-ink-strong sm:text-5xl">
+          {dict.tour.titleLead}{" "}
+          <span className="font-serif-editorial italic font-normal text-accent-ink">
+            {dict.tour.titleAccent}
+          </span>
+        </h2>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+          {dict.tour.subtitle}
+        </p>
+      </div>
+
+      {/* Sharp Control Bar: Mode Switcher + Slide Tabs */}
+      <div className="border-y border-line bg-bg">
         <div
           role="tablist"
           aria-label="Interface Mode"
-          className="inline-flex items-center gap-1 rounded-full border border-hairline-subtle bg-obsidian-900/90 p-1.5 shadow-lg"
+          className="grid grid-cols-1 divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0"
         >
           {(
             [
               {
                 id: "classic" as const,
+                code: "01",
                 label: dict.tour.classicMode,
-                Icon: Desktop,
+                Icon: Monitor,
               },
               {
                 id: "gamepad" as const,
+                code: "02",
                 label: dict.tour.gamepadMode,
                 Icon: GameController,
               },
             ] as const
-          ).map(({ id, label, Icon }) => {
+          ).map(({ id, code, label, Icon }) => {
             const isSelected = mode === id;
             return (
               <button
@@ -139,37 +138,38 @@ export function ScreenshotTour() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => handleModeChange(id)}
-                className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors sm:px-5 ${
-                  isSelected ? "text-ink-50" : "text-ink-300 hover:text-ink-50"
+                className={`flex items-center justify-between gap-3 rounded-none px-6 py-4 text-left hud-label transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink ${
+                  isSelected
+                    ? "bg-invert-bg text-invert-fg"
+                    : "bg-bg text-muted hover:bg-bg-raised hover:text-ink-strong"
                 }`}
               >
-                {isSelected && (
-                  <motion.span
-                    layoutId="tour-mode"
-                    transition={ISLAND_SPRING}
-                    className="dolphin-gradient-bg absolute inset-0 rounded-full shadow-md"
-                  />
-                )}
-                <Icon
-                  size={18}
-                  weight="duotone"
-                  className="relative z-10 shrink-0"
-                />
-                <span className="relative z-10 whitespace-nowrap">{label}</span>
+                <span className="flex items-center gap-3">
+                  <span
+                    className={
+                      isSelected ? "text-invert-fg" : "text-accent-ink"
+                    }
+                  >
+                    {code}
+                  </span>
+                  <span>{label}</span>
+                </span>
+                <Icon size={18} weight="bold" aria-hidden="true" />
               </button>
             );
           })}
         </div>
 
-        {/* Screen Tabs for Active Mode */}
+        {/* Slide Tabs */}
         <div
           role="tablist"
           aria-label="Screen Views"
-          className="flex max-w-full flex-wrap items-center justify-center gap-2"
+          className="flex divide-x divide-line overflow-x-auto border-t border-line"
         >
           {modeSlides.map((slide, index) => {
             const isActive = slide.id === activeSlide.id;
             const copy = dict.tour.slides[slide.id];
+            const slideCode = String(index + 1).padStart(2, "0");
             return (
               <button
                 key={slide.id}
@@ -177,204 +177,130 @@ export function ScreenshotTour() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => handleSlideSelect(slide.id)}
-                className={`relative rounded-xl border px-3.5 py-1.5 text-xs font-medium transition-all sm:text-sm ${
+                className={`flex shrink-0 items-center gap-2 rounded-none border-b-2 px-4 py-3 whitespace-nowrap hud-label transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink ${
                   isActive
-                    ? "border-brand-purple/70 bg-obsidian-800 text-ink-50 shadow-[0_0_20px_-6px_rgba(143,85,245,0.5)]"
-                    : "border-hairline-subtle bg-obsidian-900/60 text-ink-300 hover:border-hairline-strong hover:text-ink-50"
+                    ? "border-b-accent-ink bg-bg-raised text-ink-strong"
+                    : "border-b-transparent text-muted hover:bg-bg-raised/60 hover:text-ink-strong"
                 }`}
               >
-                <span className="mr-1.5 font-mono text-[11px] text-ink-500">
-                  0{index + 1}
-                </span>
-                {copy.tabLabel}
+                <span className="text-accent-ink">{slideCode}</span>
+                <span>{copy.tabLabel}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Stage Screenshot + Synchronized Inspector */}
-      <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        {/* 8-col Screenshot Frame */}
-        <div className="lg:col-span-8">
-          <div className="overflow-hidden rounded-2xl border border-hairline-strong bg-obsidian-900 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]">
-            {/* Slim Frame Header Bar (keeps Zoom button clear of all 24 pins) */}
-            <div className="flex items-center justify-between gap-3 border-b border-hairline-subtle bg-obsidian-950/90 px-4 py-2.5">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <span className="shrink-0 rounded-full border border-brand-purple/40 bg-brand-purple/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-brand-purple">
-                  {activeSlide.mode === "classic"
-                    ? dict.tour.classicMode
-                    : dict.tour.gamepadMode}
-                </span>
-                <span className="truncate text-xs font-medium text-ink-300 sm:text-sm">
-                  {slideCopy.tabLabel}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsLightboxOpen(true)}
-                aria-label={dict.tour.zoomHint}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-hairline-strong bg-obsidian-900 px-2.5 py-1 text-xs font-medium text-ink-50 transition-colors hover:border-brand-purple hover:bg-obsidian-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple"
-              >
-                <ArrowsOutSimple size={14} weight="bold" />
-                <span>{dict.tour.zoomHint}</span>
-              </button>
-            </div>
-
-            <div className="group relative aspect-video w-full overflow-hidden bg-obsidian-900">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeSlide.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25, ease: SMOOTH_EASE }}
-                  className="relative h-full w-full"
-                >
-                  <Image
-                    src={activeSlide.image}
-                    alt={slideCopy.title}
-                    width={1600}
-                    height={900}
-                    priority={false}
-                    sizes="(max-width: 1024px) 100vw, 66vw"
-                    className="h-full w-full select-none object-cover"
-                  />
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Subtle vignette for pin readability */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/20" />
-
-              {/* 3 Numbered Hotspot Pins */}
-              {activeSlide.pins.map((pin, idx) => {
-                const isActive = activePinIndex === idx;
-                const pinCopy = slideCopy.pins[idx];
-                const safeX = Math.min(95.5, Math.max(4.5, pin.xPercent));
-                const safeY = Math.min(92, Math.max(7.5, pin.yPercent));
-                return (
-                  <button
-                    key={`${activeSlide.id}-${pin.id}`}
-                    type="button"
-                    onClick={() => setActivePinIndex(idx)}
-                    aria-label={`${pin.number}. ${pinCopy.title}`}
-                    aria-pressed={isActive}
-                    style={{
-                      left: `${safeX}%`,
-                      top: `${safeY}%`,
-                    }}
-                    className="absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-950"
-                  >
-                    {/* Soft Pulse Ring */}
-                    <motion.span
-                      aria-hidden="true"
-                      animate={
-                        isActive
-                          ? { scale: [1, 1.75, 1], opacity: [0.75, 0, 0.75] }
-                          : { scale: [1, 1.35, 1], opacity: [0.35, 0, 0.35] }
-                      }
-                      transition={{
-                        duration: isActive ? 1.8 : 2.6,
-                        repeat: Number.POSITIVE_INFINITY,
-                        ease: "easeInOut",
-                      }}
-                      className={`pointer-events-none absolute inset-0 rounded-full ${
-                        isActive ? "bg-brand-magenta/60" : "bg-brand-purple/45"
-                      }`}
-                    />
-
-                    <span
-                      className={`relative flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-transform duration-200 sm:h-8 sm:w-8 sm:text-sm ${
-                        isActive
-                          ? "dolphin-gradient-bg dolphin-glow scale-110 text-white ring-2 ring-white/80"
-                          : "border border-white/40 bg-obsidian-950/90 text-ink-50 hover:scale-105 hover:border-brand-purple"
-                      }`}
-                    >
-                      {pin.number}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+      {/* Full-Width 1280px Sunken Stage */}
+      <div className="bg-bg-sunken">
+        {/* Technical Chrome Header Bar ABOVE Image */}
+        <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-2.5 md:px-6">
+          <span className="hud-label truncate text-muted">
+            {dict.tour.slideLabel}{" "}
+            {String(activeSlideIndexInAll + 1).padStart(2, "0")}/
+            {String(TOUR_SLIDES.length).padStart(2, "0")} · 1600×900 ·{" "}
+            {slideCopy.title}
+          </span>
+          <button
+            type="button"
+            onClick={() => setIsLightboxOpen(true)}
+            aria-label={dict.tour.zoomButton}
+            className="invert-block inline-flex shrink-0 items-center gap-1.5 rounded-none border border-line-strong px-3 py-1 hud-label text-ink-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
+          >
+            <ArrowsOutSimple size={14} weight="bold" aria-hidden="true" />
+            <span>{dict.tour.zoomButton}</span>
+          </button>
         </div>
 
-        {/* 4-col Inspector Panel */}
-        <aside className="glass-panel rounded-2xl p-5 sm:p-6 lg:col-span-4">
-          <div className="flex items-center justify-between gap-2 border-b border-hairline-subtle pb-3">
-            <span className="font-mono text-xs uppercase tracking-wider text-brand-purple">
-              {dict.tour.inspectorTitle}
-            </span>
-            <span className="rounded-md bg-obsidian-800 px-2 py-0.5 font-mono text-xs text-ink-300">
-              {activeSlideIndexInMode + 1} / {modeSlides.length}
-            </span>
-          </div>
+        {/* 16:9 1600x900 Screenshot Stage with 3 Crosshair Pins */}
+        <div className="relative aspect-video w-full overflow-hidden bg-bg-sunken">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeSlide.id}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22, ease: SMOOTH_EASE }}
+              className="relative h-full w-full"
+            >
+              <Image
+                src={activeSlide.image}
+                alt={slideCopy.title}
+                width={1600}
+                height={900}
+                priority={false}
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="h-full w-full select-none object-cover"
+              />
+            </motion.div>
+          </AnimatePresence>
 
-          <h3 className="mt-4 text-lg font-semibold leading-snug text-ink-50">
-            {slideCopy.title}
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-ink-300">
-            {slideCopy.description}
-          </p>
+          {activeSlide.pins.map((pin, idx) => {
+            const isActive = activePinIndex === idx;
+            const pinCopy = slideCopy.pins[idx];
+            const safeX = Math.min(95, Math.max(5, pin.xPercent));
+            const safeY = Math.min(91, Math.max(8, pin.yPercent));
+            return (
+              <button
+                key={`${activeSlide.id}-${pin.id}`}
+                type="button"
+                onClick={() => setActivePinIndex(idx)}
+                aria-label={`${pin.number}. ${pinCopy.title}`}
+                aria-pressed={isActive}
+                style={{
+                  left: `${safeX}%`,
+                  top: `${safeY}%`,
+                }}
+                className={`absolute z-10 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-none font-mono text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink ${
+                  isActive
+                    ? "border border-ink-strong bg-accent text-ink-strong"
+                    : "border border-line-strong bg-bg-sunken/90 text-ink-strong hover:bg-invert-bg hover:text-invert-fg"
+                }`}
+              >
+                {pin.number}
+              </button>
+            );
+          })}
+        </div>
 
-          {/* 3 Synchronized Callout Cards */}
-          <div className="mt-5 flex flex-col gap-3">
-            {slideCopy.pins.map((pinCopy, idx) => {
-              const isActive = activePinIndex === idx;
-              const pinNumber = idx + 1;
-              return (
-                <button
-                  key={`${activeSlide.id}-callout-${pinNumber}`}
-                  type="button"
-                  onClick={() => setActivePinIndex(idx)}
-                  className={`relative w-full overflow-hidden rounded-xl border p-3.5 text-left transition-all ${
-                    isActive
-                      ? "border-brand-purple/65 bg-obsidian-800/85 shadow-[0_8px_24px_-10px_rgba(143,85,245,0.4)]"
-                      : "border-hairline-subtle bg-obsidian-900/55 hover:border-hairline-strong hover:bg-obsidian-850/75"
-                  }`}
-                >
-                  {/* Purple-Magenta Accent Bar on Active */}
-                  <span
-                    aria-hidden="true"
-                    className={`dolphin-gradient-bg absolute top-0 bottom-0 left-0 w-1 transition-opacity duration-200 ${
-                      isActive ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
-
-                  <div className="flex items-start gap-3">
-                    <span
-                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                        isActive
-                          ? "dolphin-gradient-bg text-white"
-                          : "border border-hairline-strong bg-obsidian-950 text-ink-300"
-                      }`}
-                    >
-                      {pinNumber}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-sm font-semibold text-ink-50">
-                        {pinCopy.title}
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-ink-300">
-                        {pinCopy.description}
-                      </p>
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </aside>
+        {/* 3-Column Specification Strip Synced Bidirectionally with Pins */}
+        <div className="grid grid-cols-1 gap-px border-t border-line bg-line md:grid-cols-3">
+          {slideCopy.pins.map((pinCopy, idx) => {
+            const isActive = activePinIndex === idx;
+            const pinCode = String(idx + 1).padStart(2, "0");
+            return (
+              <button
+                key={`${activeSlide.id}-spec-${pinCode}`}
+                type="button"
+                onClick={() => setActivePinIndex(idx)}
+                aria-pressed={isActive}
+                className={`flex flex-col items-start gap-2 rounded-none border-t-2 p-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink md:p-6 ${
+                  isActive
+                    ? "border-t-accent-ink bg-bg-raised"
+                    : "border-t-transparent bg-bg hover:bg-bg-raised/60"
+                }`}
+              >
+                <span className="hud-label text-accent-ink">{pinCode}</span>
+                <span className="font-display text-base text-ink-strong">
+                  {pinCopy.title}
+                </span>
+                <p className="text-sm leading-relaxed text-muted">
+                  {pinCopy.description}
+                </p>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Fullscreen 1600x900 Lightbox Modal */}
+      {/* Sharp Lightbox Modal */}
       <AnimatePresence>
         {isLightboxOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.18 }}
             onClick={() => setIsLightboxOpen(false)}
             role="dialog"
             aria-modal="true"
@@ -382,38 +308,39 @@ export function ScreenshotTour() {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-md sm:p-6"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.22, ease: SMOOTH_EASE }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: SMOOTH_EASE }}
               onClick={(event) => event.stopPropagation()}
-              className="relative flex w-full max-w-6xl flex-col gap-3 rounded-2xl border border-hairline-strong bg-obsidian-950/95 p-3 shadow-2xl sm:p-4"
+              className="relative flex w-full max-w-6xl flex-col rounded-none border border-line-strong bg-bg-sunken"
             >
-              {/* Top Bar */}
-              <div className="flex items-center justify-between gap-3 px-1">
+              {/* Lightbox Header */}
+              <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3">
                 <div className="min-w-0">
-                  <span className="font-mono text-xs text-brand-purple">
+                  <span className="hud-label text-accent-ink">
                     {activeSlide.mode === "classic"
                       ? dict.tour.classicMode
                       : dict.tour.gamepadMode}{" "}
-                    · {activeSlideIndexInAll + 1} / {TOUR_SLIDES.length}
+                    · {String(activeSlideIndexInAll + 1).padStart(2, "0")}/
+                    {String(TOUR_SLIDES.length).padStart(2, "0")}
                   </span>
-                  <h4 className="truncate text-sm font-semibold text-ink-50 sm:text-base">
+                  <h3 className="truncate font-display text-base text-ink-strong sm:text-lg">
                     {slideCopy.title}
-                  </h4>
+                  </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsLightboxOpen(false)}
                   aria-label={dict.tour.closeLightbox}
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-hairline-subtle bg-obsidian-900 text-ink-300 transition-colors hover:border-hairline-strong hover:text-ink-50"
+                  className="invert-block inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-line-strong bg-bg text-ink-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
                 >
-                  <X size={18} weight="bold" />
+                  <X size={18} weight="bold" aria-hidden="true" />
                 </button>
               </div>
 
               {/* 1600x900 Image */}
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-hairline-subtle bg-obsidian-900">
+              <div className="relative aspect-video w-full overflow-hidden bg-bg-sunken">
                 <Image
                   src={activeSlide.image}
                   alt={slideCopy.title}
@@ -424,29 +351,30 @@ export function ScreenshotTour() {
                   className="h-full w-full object-contain"
                 />
 
-                {/* Prev / Next Overlay Controls */}
                 <button
                   type="button"
                   onClick={() => handleStepSlide(-1)}
                   aria-label={dict.tour.prevSlide}
-                  className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full border border-hairline-strong bg-obsidian-950/80 p-2.5 text-ink-50 backdrop-blur-md transition-colors hover:border-brand-purple hover:bg-obsidian-900"
+                  className="invert-block absolute top-1/2 left-3 -translate-y-1/2 rounded-none border border-line-strong bg-bg-sunken/90 p-2.5 text-ink-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
                 >
-                  <CaretLeft size={20} weight="bold" />
+                  <CaretLeft size={20} weight="bold" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => handleStepSlide(1)}
                   aria-label={dict.tour.nextSlide}
-                  className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full border border-hairline-strong bg-obsidian-950/80 p-2.5 text-ink-50 backdrop-blur-md transition-colors hover:border-brand-purple hover:bg-obsidian-900"
+                  className="invert-block absolute top-1/2 right-3 -translate-y-1/2 rounded-none border border-line-strong bg-bg-sunken/90 p-2.5 text-ink-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
                 >
-                  <CaretRight size={20} weight="bold" />
+                  <CaretRight size={20} weight="bold" aria-hidden="true" />
                 </button>
               </div>
 
               {/* Bottom Caption */}
-              <p className="px-1 text-xs leading-relaxed text-ink-300 sm:text-sm">
-                {slideCopy.description}
-              </p>
+              <div className="border-t border-line px-4 py-3">
+                <p className="text-xs leading-relaxed text-muted sm:text-sm">
+                  {slideCopy.description}
+                </p>
+              </div>
             </motion.div>
           </motion.div>
         )}
