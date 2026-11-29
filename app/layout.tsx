@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 const SITE_TITLE = "Dolphin Launcher — Native Linux Game Launcher";
 const SITE_DESCRIPTION =
-  "A native Rust + GTK4 Linux game launcher with dual Classic and Gamepad modes, built-in Dolphin Proton, per-game Wine & prefix tuning, and live delta patching.";
+  "A native Rust + GPUI Linux game launcher with dual Classic and Gamepad modes, built-in Dolphin Proton, per-game Wine & prefix tuning, and live delta patching.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -30,8 +30,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/screenshots/classic-home-wuwa.webp",
-        width: 1920,
-        height: 1080,
+        width: 1600,
+        height: 900,
         alt: "Dolphin Launcher Classic Mode running Wuthering Waves on Linux",
       },
     ],

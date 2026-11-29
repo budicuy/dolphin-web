@@ -197,89 +197,105 @@ export function ScreenshotTour() {
       <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         {/* 8-col Screenshot Frame */}
         <div className="lg:col-span-8">
-          <div className="group relative aspect-video w-full overflow-hidden rounded-2xl border border-hairline-strong bg-obsidian-900 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeSlide.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25, ease: SMOOTH_EASE }}
-                className="relative h-full w-full"
+          <div className="overflow-hidden rounded-2xl border border-hairline-strong bg-obsidian-900 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]">
+            {/* Slim Frame Header Bar (keeps Zoom button clear of all 24 pins) */}
+            <div className="flex items-center justify-between gap-3 border-b border-hairline-subtle bg-obsidian-950/90 px-4 py-2.5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="shrink-0 rounded-full border border-brand-purple/40 bg-brand-purple/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-brand-purple">
+                  {activeSlide.mode === "classic"
+                    ? dict.tour.classicMode
+                    : dict.tour.gamepadMode}
+                </span>
+                <span className="truncate text-xs font-medium text-ink-300 sm:text-sm">
+                  {slideCopy.tabLabel}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsLightboxOpen(true)}
+                aria-label={dict.tour.zoomHint}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-hairline-strong bg-obsidian-900 px-2.5 py-1 text-xs font-medium text-ink-50 transition-colors hover:border-brand-purple hover:bg-obsidian-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple"
               >
-                <Image
-                  src={activeSlide.image}
-                  alt={slideCopy.title}
-                  width={1600}
-                  height={900}
-                  priority={false}
-                  sizes="(max-width: 1024px) 100vw, 66vw"
-                  className="h-full w-full select-none object-cover"
-                />
-              </motion.div>
-            </AnimatePresence>
+                <ArrowsOutSimple size={14} weight="bold" />
+                <span>{dict.tour.zoomHint}</span>
+              </button>
+            </div>
 
-            {/* Subtle vignette for pin readability */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/20" />
-
-            {/* 3 Numbered Hotspot Pins */}
-            {activeSlide.pins.map((pin, idx) => {
-              const isActive = activePinIndex === idx;
-              const pinCopy = slideCopy.pins[idx];
-              return (
-                <button
-                  key={`${activeSlide.id}-${pin.id}`}
-                  type="button"
-                  onClick={() => setActivePinIndex(idx)}
-                  aria-label={`${pin.number}. ${pinCopy.title}`}
-                  aria-pressed={isActive}
-                  style={{
-                    left: `${pin.xPercent}%`,
-                    top: `${pin.yPercent}%`,
-                  }}
-                  className="absolute z-10 -translate-x-1/2 -translate-y-1/2 focus:outline-none"
+            <div className="group relative aspect-video w-full overflow-hidden bg-obsidian-900">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeSlide.id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25, ease: SMOOTH_EASE }}
+                  className="relative h-full w-full"
                 >
-                  {/* Soft Pulse Ring */}
-                  <motion.span
-                    aria-hidden="true"
-                    animate={
-                      isActive
-                        ? { scale: [1, 1.75, 1], opacity: [0.75, 0, 0.75] }
-                        : { scale: [1, 1.35, 1], opacity: [0.35, 0, 0.35] }
-                    }
-                    transition={{
-                      duration: isActive ? 1.8 : 2.6,
-                      repeat: Number.POSITIVE_INFINITY,
-                      ease: "easeInOut",
-                    }}
-                    className={`pointer-events-none absolute inset-0 rounded-full ${
-                      isActive ? "bg-brand-magenta/60" : "bg-brand-purple/45"
-                    }`}
+                  <Image
+                    src={activeSlide.image}
+                    alt={slideCopy.title}
+                    width={1600}
+                    height={900}
+                    priority={false}
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    className="h-full w-full select-none object-cover"
                   />
+                </motion.div>
+              </AnimatePresence>
 
-                  <span
-                    className={`relative flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-transform duration-200 sm:h-8 sm:w-8 sm:text-sm ${
-                      isActive
-                        ? "dolphin-gradient-bg dolphin-glow scale-110 text-white ring-2 ring-white/80"
-                        : "border border-white/40 bg-obsidian-950/90 text-ink-50 hover:scale-105 hover:border-brand-purple"
-                    }`}
+              {/* Subtle vignette for pin readability */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/20" />
+
+              {/* 3 Numbered Hotspot Pins */}
+              {activeSlide.pins.map((pin, idx) => {
+                const isActive = activePinIndex === idx;
+                const pinCopy = slideCopy.pins[idx];
+                const safeX = Math.min(95.5, Math.max(4.5, pin.xPercent));
+                const safeY = Math.min(92, Math.max(7.5, pin.yPercent));
+                return (
+                  <button
+                    key={`${activeSlide.id}-${pin.id}`}
+                    type="button"
+                    onClick={() => setActivePinIndex(idx)}
+                    aria-label={`${pin.number}. ${pinCopy.title}`}
+                    aria-pressed={isActive}
+                    style={{
+                      left: `${safeX}%`,
+                      top: `${safeY}%`,
+                    }}
+                    className="absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-950"
                   >
-                    {pin.number}
-                  </span>
-                </button>
-              );
-            })}
+                    {/* Soft Pulse Ring */}
+                    <motion.span
+                      aria-hidden="true"
+                      animate={
+                        isActive
+                          ? { scale: [1, 1.75, 1], opacity: [0.75, 0, 0.75] }
+                          : { scale: [1, 1.35, 1], opacity: [0.35, 0, 0.35] }
+                      }
+                      transition={{
+                        duration: isActive ? 1.8 : 2.6,
+                        repeat: Number.POSITIVE_INFINITY,
+                        ease: "easeInOut",
+                      }}
+                      className={`pointer-events-none absolute inset-0 rounded-full ${
+                        isActive ? "bg-brand-magenta/60" : "bg-brand-purple/45"
+                      }`}
+                    />
 
-            {/* Zoom / Lightbox Trigger */}
-            <button
-              type="button"
-              onClick={() => setIsLightboxOpen(true)}
-              aria-label={dict.tour.zoomHint}
-              className="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-lg border border-hairline-strong bg-obsidian-950/80 px-2.5 py-1.5 text-xs font-medium text-ink-50 backdrop-blur-md transition-colors hover:border-brand-purple hover:bg-obsidian-900"
-            >
-              <ArrowsOutSimple size={15} weight="bold" />
-              <span className="hidden sm:inline">{dict.tour.zoomHint}</span>
-            </button>
+                    <span
+                      className={`relative flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-transform duration-200 sm:h-8 sm:w-8 sm:text-sm ${
+                        isActive
+                          ? "dolphin-gradient-bg dolphin-glow scale-110 text-white ring-2 ring-white/80"
+                          : "border border-white/40 bg-obsidian-950/90 text-ink-50 hover:scale-105 hover:border-brand-purple"
+                      }`}
+                    >
+                      {pin.number}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 

@@ -35,10 +35,10 @@ export function Navbar() {
             <Image
               src="/images/brand/logo-horizontal.png"
               alt="Dolphin Launcher"
-              width={148}
-              height={34}
+              width={128}
+              height={48}
               priority
-              className="h-7 w-auto object-contain sm:h-8"
+              className="h-9 w-auto"
             />
           </a>
 
@@ -125,7 +125,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
-              className="glass-panel mt-2 rounded-2xl p-4 md:hidden"
+              className="mt-2 rounded-2xl border border-white/15 bg-obsidian-950/95 p-4 shadow-2xl backdrop-blur-2xl md:hidden"
             >
               <div className="flex flex-col gap-1">
                 {navLinks.map((link) => (

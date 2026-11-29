@@ -83,10 +83,10 @@ export function BentoFeatures() {
             <Image
               src={BENTO_CROPS.protonCard}
               alt={cards.proton.title}
-              width={900}
-              height={320}
+              width={592}
+              height={148}
               sizes="(max-width: 768px) 100vw, 55vw"
-              className="h-auto w-full rounded-lg object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+              className="h-auto w-full rounded-lg object-contain transition-transform duration-300 group-hover:scale-[1.01]"
             />
           </div>
         </motion.article>
@@ -127,8 +127,8 @@ export function BentoFeatures() {
             <Image
               src={BENTO_CROPS.islandPill}
               alt={cards.island.title}
-              width={560}
-              height={120}
+              width={316}
+              height={42}
               sizes="(max-width: 768px) 100vw, 40vw"
               className="h-auto max-h-20 w-auto rounded-full object-contain shadow-[0_10px_30px_-8px_rgba(143,85,245,0.45)] transition-transform duration-300 group-hover:scale-105"
             />
@@ -167,14 +167,14 @@ export function BentoFeatures() {
             </div>
           </div>
 
-          <div className="mt-6 overflow-hidden rounded-xl border border-hairline-subtle bg-obsidian-950/80 p-2">
+          <div className="mt-6 flex items-center justify-center overflow-hidden rounded-xl border border-hairline-subtle bg-obsidian-950/80 p-2">
             <Image
               src={BENTO_CROPS.downloadPanel}
               alt={cards.downloads.title}
-              width={720}
-              height={420}
+              width={716}
+              height={712}
               sizes="(max-width: 768px) 100vw, 40vw"
-              className="h-auto w-full rounded-lg object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+              className="h-auto max-h-60 w-auto rounded-lg object-contain transition-transform duration-300 group-hover:scale-[1.01]"
             />
           </div>
         </motion.article>
@@ -215,10 +215,10 @@ export function BentoFeatures() {
             <Image
               src={BENTO_CROPS.prefixCard}
               alt={cards.prefix.title}
-              width={900}
-              height={340}
+              width={728}
+              height={278}
               sizes="(max-width: 768px) 100vw, 55vw"
-              className="h-auto w-full rounded-lg object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+              className="h-auto w-full rounded-lg object-contain transition-transform duration-300 group-hover:scale-[1.01]"
             />
           </div>
         </motion.article>
@@ -259,10 +259,10 @@ export function BentoFeatures() {
             <Image
               src={BENTO_CROPS.gamepadCarousel}
               alt={cards.gamepad.title}
-              width={860}
-              height={360}
+              width={1160}
+              height={175}
               sizes="(max-width: 768px) 100vw, 48vw"
-              className="h-auto w-full rounded-lg object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+              className="h-auto w-full rounded-lg object-contain transition-transform duration-300 group-hover:scale-[1.01]"
             />
           </div>
         </motion.article>

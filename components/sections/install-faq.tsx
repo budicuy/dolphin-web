@@ -12,8 +12,9 @@ import {
   TerminalWindow,
 } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/providers/app-providers";
+import { InstallCommandBar } from "@/components/ui/install-command-bar";
 import { SectionHeader } from "@/components/ui/section-header";
 import {
   fadeUpVariant,
@@ -29,6 +30,15 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
   const { dict } = useLocale();
   const [copiedUninstall, setCopiedUninstall] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const distros = Array.from(
     new Set([...dict.installFaq.matrix.distros, "Silverblue", "NixOS"]),
@@ -45,7 +55,13 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
     try {
       await navigator.clipboard.writeText(dict.installFaq.uninstall.command);
       setCopiedUninstall(true);
-      window.setTimeout(() => setCopiedUninstall(false), 1800);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedUninstall(false);
+        copyTimerRef.current = null;
+      }, 1800);
     } catch {
       setCopiedUninstall(false);
     }
@@ -62,8 +78,12 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
         subtitle={dict.installFaq.subtitle}
       />
 
+      <div className="mx-auto mt-10 max-w-3xl">
+        <InstallCommandBar hasStableRelease={releases.hasStableRelease} />
+      </div>
+
       {/* 3-Step Quick Install */}
-      <div className="mt-12 space-y-5">
+      <div className="mt-10 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm font-semibold tracking-wider text-ink-300 uppercase">
             {dict.installFaq.stepsTitle}
@@ -193,7 +213,7 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
 
           <div className="space-y-4">
             <div className="space-y-2">
-              <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-ink-400 uppercase">
+              <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-ink-300 uppercase">
                 <LinuxLogo
                   size={14}
                   weight="duotone"
@@ -214,7 +234,7 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-ink-400 uppercase">
+              <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-ink-300 uppercase">
                 <Desktop
                   size={14}
                   weight="duotone"

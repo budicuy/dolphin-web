@@ -66,8 +66,8 @@ export const TOUR_SLIDES: TourSlide[] = [
     mode: "classic",
     image: "/images/screenshots/classic-home-wuwa.webp",
     pins: [
-      { id: "sidebar", number: 1, xPercent: 2.2, yPercent: 28 },
-      { id: "island", number: 2, xPercent: 60.5, yPercent: 4 },
+      { id: "sidebar", number: 1, xPercent: 5, yPercent: 28 },
+      { id: "island", number: 2, xPercent: 59.5, yPercent: 8.5 },
       { id: "play-bar", number: 3, xPercent: 88, yPercent: 89.5 },
     ],
   },
@@ -116,9 +116,9 @@ export const TOUR_SLIDES: TourSlide[] = [
     mode: "gamepad",
     image: "/images/screenshots/gamepad-home.webp",
     pins: [
-      { id: "top-hud", number: 1, xPercent: 88.5, yPercent: 3.8 },
+      { id: "top-hud", number: 1, xPercent: 84, yPercent: 8.5 },
       { id: "carousel", number: 2, xPercent: 76, yPercent: 83.5 },
-      { id: "key-hints", number: 3, xPercent: 67.5, yPercent: 97.5 },
+      { id: "key-hints", number: 3, xPercent: 67.5, yPercent: 90.5 },
     ],
   },
   {

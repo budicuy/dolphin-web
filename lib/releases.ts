@@ -35,7 +35,7 @@ export async function getLiveReleaseSummary(): Promise<ReleaseSummary> {
   cacheLife("hours");
 
   try {
-    const [launcherRes, protonRes] = await Promise.all([
+    const [launcherResult, protonResult] = await Promise.allSettled([
       fetch(
         "https://api.github.com/repos/budicuy/dolphin-launcher/releases?per_page=5",
         {
@@ -57,8 +57,9 @@ export async function getLiveReleaseSummary(): Promise<ReleaseSummary> {
     let hasStableRelease = DEFAULT_RELEASE_SUMMARY.hasStableRelease;
     let launcherReleaseUrl = DEFAULT_RELEASE_SUMMARY.launcherReleaseUrl;
 
-    if (launcherRes.ok) {
-      const releases = (await launcherRes.json()) as GitHubReleaseItem[];
+    if (launcherResult.status === "fulfilled" && launcherResult.value.ok) {
+      const releases =
+        (await launcherResult.value.json()) as GitHubReleaseItem[];
       if (Array.isArray(releases)) {
         const published = releases.filter(
           (item) => !item.draft && item.tag_name,
@@ -91,8 +92,8 @@ export async function getLiveReleaseSummary(): Promise<ReleaseSummary> {
     let protonVersion = DEFAULT_RELEASE_SUMMARY.protonVersion;
     let protonReleaseUrl = DEFAULT_RELEASE_SUMMARY.protonReleaseUrl;
 
-    if (protonRes.ok) {
-      const protonData = (await protonRes.json()) as GitHubReleaseItem;
+    if (protonResult.status === "fulfilled" && protonResult.value.ok) {
+      const protonData = (await protonResult.value.json()) as GitHubReleaseItem;
       if (protonData.tag_name) {
         protonVersion = protonData.tag_name;
       }
