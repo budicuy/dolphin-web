@@ -382,7 +382,7 @@ export const id: SiteDictionary = {
       },
       {
         label: "BASIS RUNTIME",
-        value: "Wine 11.0-3 · glibc 2.38+",
+        value: "Wine 11.0-3 · glibc 2.35+",
         detail: "Dikelola otomatis di ruang pengguna",
       },
     ],
@@ -429,14 +429,14 @@ export const id: SiteDictionary = {
     matrix: {
       title: "Matriks Distro & Kompositor",
       subtitle:
-        "Launcher: glibc 2.35+ · Dolphin Proton: glibc 2.38+ · Wayland & X11",
+        "Launcher: glibc 2.35+ · Dolphin Proton: glibc 2.35+ · Wayland & X11",
       distrosLabel: "DISTRIBUSI",
       desktopsLabel: "DESKTOP & WM",
       distros: [
         "Arch Linux",
-        "Ubuntu 24.04+",
+        "Ubuntu 22.04+",
         "Fedora",
-        "Debian Testing/13",
+        "Debian 12+",
         "SteamOS",
         "Bazzite",
         "NixOS",

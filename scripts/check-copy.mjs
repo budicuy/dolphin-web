@@ -42,7 +42,7 @@ const EXPECTED_CHAPTER_IDS = [
   "proton",
   "install",
 ];
-const REQUIRED_PROTON_VALUES = ["3.1.1", "3.1", "NTSYNC", "2.38"];
+const REQUIRED_PROTON_VALUES = ["3.1.1", "3.1", "NTSYNC", "2.35"];
 
 function collectStrings(node, path = "root", out = []) {
   if (typeof node === "string") {
@@ -145,18 +145,18 @@ function assertTechnicalFacts(dict, lang) {
 
   const distros = dict.installFaq?.matrix?.distros ?? [];
   assert.ok(
-    distros.includes("Ubuntu 24.04+"),
-    `[${lang}] installFaq.matrix.distros must include "Ubuntu 24.04+"`,
+    distros.includes("Ubuntu 22.04+"),
+    `[${lang}] installFaq.matrix.distros must include "Ubuntu 22.04+"`,
   );
   assert.ok(
-    distros.includes("Debian Testing/13"),
-    `[${lang}] installFaq.matrix.distros must include "Debian Testing/13"`,
+    distros.includes("Debian 12+"),
+    `[${lang}] installFaq.matrix.distros must include "Debian 12+"`,
   );
 
   const matrixSubtitle = dict.installFaq?.matrix?.subtitle ?? "";
   assert.ok(
-    matrixSubtitle.includes("2.35") && matrixSubtitle.includes("2.38"),
-    `[${lang}] installFaq.matrix.subtitle must mention "2.35" and "2.38"`,
+    matrixSubtitle.includes("2.35"),
+    `[${lang}] installFaq.matrix.subtitle must mention "2.35"`,
   );
 
   const faq4Answer = dict.installFaq?.faqs?.[3]?.a ?? "";

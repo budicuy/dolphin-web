@@ -378,7 +378,7 @@ export const en: SiteDictionary = {
       },
       {
         label: "RUNTIME BASE",
-        value: "Wine 11.0-3 · glibc 2.38+",
+        value: "Wine 11.0-3 · glibc 2.35+",
         detail: "Auto-managed in user-space",
       },
     ],
@@ -425,14 +425,14 @@ export const en: SiteDictionary = {
     matrix: {
       title: "Distribution & Compositor Matrix",
       subtitle:
-        "Launcher: glibc 2.35+ · Dolphin Proton: glibc 2.38+ · Wayland & X11",
+        "Launcher: glibc 2.35+ · Dolphin Proton: glibc 2.35+ · Wayland & X11",
       distrosLabel: "DISTRIBUTIONS",
       desktopsLabel: "DESKTOPS & WMS",
       distros: [
         "Arch Linux",
-        "Ubuntu 24.04+",
+        "Ubuntu 22.04+",
         "Fedora",
-        "Debian Testing/13",
+        "Debian 12+",
         "SteamOS",
         "Bazzite",
         "NixOS",
