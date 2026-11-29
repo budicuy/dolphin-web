@@ -1,0 +1,26 @@
+import { en } from "./en";
+import { id } from "./id";
+import type { Locale, SiteDictionary } from "./types";
+
+const dictionaries: Record<Locale, SiteDictionary> = {
+  en,
+  id,
+};
+
+export function getDictionary(locale: Locale): SiteDictionary {
+  return dictionaries[locale];
+}
+
+export type {
+  BentoCardCopy,
+  FaqItemCopy,
+  GameId,
+  GameItemCopy,
+  InstallStepCopy,
+  Locale,
+  SiteDictionary,
+  TourMode,
+  TourPinCopy,
+  TourSlideCopy,
+  TourSlideId,
+} from "./types";
