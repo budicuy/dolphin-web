@@ -2,146 +2,183 @@
 
 :root {
   color-scheme: dark;
-  --bg-obsidian-950: #0a0b10;
-  --bg-obsidian-900: #101219;
-  --bg-obsidian-850: #171922;
-  --bg-obsidian-800: #1f2230;
-  --ink-50: #f3f4f8;
-  --ink-300: #b4b8c8;
-  --ink-500: #7d8296;
-  --hairline-subtle: rgba(255, 255, 255, 0.09);
-  --hairline-strong: rgba(255, 255, 255, 0.18);
-  --brand-violet: #6000c0;
-  --brand-purple: #8f55f5;
-  --brand-electric: #a020f0;
-  --brand-magenta: #f030d0;
+  --bg: #0d0e12;
+  --bg-raised: #12141a;
+  --bg-sunken: #07080b;
+  --ink-strong: #ffffff;
+  --ink: #f2f1ee;
+  --muted: rgba(242, 241, 238, 0.62);
+  --faint: rgba(242, 241, 238, 0.38);
+  --line: rgba(242, 241, 238, 0.14);
+  --line-strong: rgba(242, 241, 238, 0.36);
+  --accent: #8f55f5;
+  --accent-ink: #b47cff;
+  --accent-magenta: #f030d0;
+  --invert-bg: #ffffff;
+  --invert-fg: #0b0b0c;
   --semantic-green: #22c55e;
-  --semantic-cyan: #38bdf8;
 }
 
 @theme inline {
-  --color-obsidian-950: var(--bg-obsidian-950);
-  --color-obsidian-900: var(--bg-obsidian-900);
-  --color-obsidian-850: var(--bg-obsidian-850);
-  --color-obsidian-800: var(--bg-obsidian-800);
-  --color-ink-50: var(--ink-50);
-  --color-ink-300: var(--ink-300);
-  --color-ink-500: var(--ink-500);
-  --color-hairline-subtle: var(--hairline-subtle);
-  --color-hairline-strong: var(--hairline-strong);
-  --color-brand-violet: var(--brand-violet);
-  --color-brand-purple: var(--brand-purple);
-  --color-brand-electric: var(--brand-electric);
-  --color-brand-magenta: var(--brand-magenta);
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-magenta: var(--accent-magenta);
+  --color-invert-bg: var(--invert-bg);
+  --color-invert-fg: var(--invert-fg);
   --color-semantic-green: var(--semantic-green);
-  --color-semantic-cyan: var(--semantic-cyan);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
 }
 
 html {
-  scroll-behavior: smooth;
-  background-color: var(--bg-obsidian-950);
-  color: var(--ink-50);
+  background-color: var(--bg);
+  color: var(--ink);
 }
 
 body {
-  background-color: var(--bg-obsidian-950);
-  color: var(--ink-50);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-::selection {
-  background-color: rgba(143, 85, 245, 0.35);
-  color: var(--ink-50);
+section[id] {
+  scroll-margin-top: 98px;
 }
 
-/* Custom Obsidian Scrollbar */
+::selection {
+  background-color: rgba(143, 85, 245, 0.35);
+  color: var(--ink-strong);
+}
+
+/* Minimal Dark Architectural Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-obsidian-950);
+  background: var(--bg-sunken);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--bg-obsidian-800);
-  border-radius: 9999px;
-  border: 2px solid var(--bg-obsidian-950);
+  background: var(--line-strong);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(143, 85, 245, 0.45);
+  background: var(--accent-ink);
 }
 
-/* Dolphin Design System Utilities */
-.glass-panel {
-  background-color: rgba(16, 18, 25, 0.78);
-  border: 1px solid var(--hairline-subtle);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow:
-    0 20px 50px -16px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+/* Architectural Typography & Utilities */
+.font-display {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 620;
+  font-stretch: 118%;
+  letter-spacing: -0.025em;
 }
 
-.glass-card {
-  background: linear-gradient(
-    180deg,
-    rgba(23, 25, 34, 0.85) 0%,
-    rgba(16, 18, 25, 0.92) 100%
-  );
-  border: 1px solid var(--hairline-subtle);
-  box-shadow:
-    0 12px 36px -14px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+.font-wordmark {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 750;
+  font-stretch: 125%;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-instrument), Georgia, serif;
+}
+
+.hud-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.invert-block {
   transition:
-    border-color 220ms ease,
-    background-color 220ms ease,
-    box-shadow 220ms ease;
+    background-color 0.12s linear,
+    color 0.12s linear,
+    border-color 0.12s linear;
 }
 
-.glass-card:hover {
-  border-color: var(--hairline-strong);
-  box-shadow:
-    0 18px 44px -16px rgba(96, 0, 192, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+.invert-block:hover,
+.invert-block:focus-visible {
+  background-color: var(--invert-bg);
+  color: var(--invert-fg);
+  border-color: var(--invert-bg);
 }
 
-.dolphin-gradient-text {
-  background-image: linear-gradient(
-    115deg,
-    var(--brand-purple) 0%,
-    var(--brand-electric) 48%,
-    var(--brand-magenta) 100%
+.tick {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+}
+
+.tick::before,
+.tick::after {
+  content: "";
+  position: absolute;
+  background-color: var(--line-strong);
+  pointer-events: none;
+}
+
+.tick::before {
+  top: 4px;
+  left: 0;
+  width: 9px;
+  height: 1px;
+}
+
+.tick::after {
+  top: 0;
+  left: 4px;
+  width: 1px;
+  height: 9px;
+}
+
+.hero-halo {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  mask-image: radial-gradient(
+    ellipse 68% 62% at 50% 48%,
+    #000 45%,
+    transparent 100%
   );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.dolphin-gradient-bg {
-  background-image: linear-gradient(
-    135deg,
-    var(--brand-violet) 0%,
-    var(--brand-purple) 45%,
-    var(--brand-magenta) 100%
+  -webkit-mask-image: radial-gradient(
+    ellipse 68% 62% at 50% 48%,
+    #000 45%,
+    transparent 100%
   );
-}
-
-.dolphin-glow {
-  box-shadow:
-    0 0 36px -8px rgba(143, 85, 245, 0.45),
-    0 0 80px -20px rgba(240, 48, 208, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .invert-block {
+    transition: none;
+  }
+
+  * {
+    /* biome-ignore lint/complexity/noImportantStyles: ensure reduced-motion users never stay stuck in blur() */
+    filter: none !important;
   }
 }

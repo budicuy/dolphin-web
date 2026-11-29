@@ -2,6 +2,7 @@
 
 import { MotionConfig } from "motion/react";
 import { createContext, useContext, useEffect, useState } from "react";
+import { SmoothScrollProvider } from "@/components/providers/smooth-scroll";
 import { getDictionary, type Locale, type SiteDictionary } from "@/lib/i18n";
 
 const LOCALE_STORAGE_KEY = "dolphin-web-locale";
@@ -45,9 +46,11 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <LocaleContext.Provider value={{ locale, setLocale, dict }}>
-        {children}
-      </LocaleContext.Provider>
+      <SmoothScrollProvider>
+        <LocaleContext.Provider value={{ locale, setLocale, dict }}>
+          {children}
+        </LocaleContext.Provider>
+      </SmoothScrollProvider>
     </MotionConfig>
   );
 }
