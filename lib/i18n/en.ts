@@ -29,10 +29,10 @@ export const en: SiteDictionary = {
     statusRuntime: "Rust + GPUI",
     title: "Native Linux game launcher.",
     subtitle:
-      "Built in Rust across 31 GPUI crates for Genshin Impact, Honkai: Star Rail, Wuthering Waves, and Zenless Zone Zero. Installs into XDG user-space with zero sudo and manages Dolphin Proton automatically.",
+      "Built natively for Linux in Rust and GPUI without browser runtime overhead. Download games, isolate Proton prefixes, and update the launcher in-app from one workspace.",
     primaryCta: "Copy Install Command",
     primaryCtaCopied: "Command Copied",
-    secondaryCta: "Explore Interface",
+    secondaryCta: "GitHub Repository",
     allInstallOptions: "All install options",
     frameTechBar: "GPUI 1600×900 · DLVID001 · WAYLAND & X11",
   },

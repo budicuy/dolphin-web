@@ -168,6 +168,41 @@ section[id] {
   );
 }
 
+@keyframes hero-drift-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes hero-drift-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-drift-left {
+  animation: hero-drift-left 56s linear infinite;
+  will-change: transform;
+}
+
+.hero-drift-right {
+  animation: hero-drift-right 64s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift-left,
+  .hero-drift-right {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

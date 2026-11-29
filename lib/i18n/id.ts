@@ -29,10 +29,10 @@ export const id: SiteDictionary = {
     statusRuntime: "Rust + GPUI",
     title: "Launcher game native Linux.",
     subtitle:
-      "Dibangun dengan Rust di atas 31 crate GPUI untuk Genshin Impact, Honkai: Star Rail, Wuthering Waves, dan Zenless Zone Zero. Dipasang ke ruang pengguna XDG tanpa sudo dan mengelola Dolphin Proton secara otomatis.",
+      "Dibangun native untuk Linux menggunakan Rust dan GPUI tanpa beban runtime browser. Satu tempat untuk mengunduh game, mengisolasi prefix Proton, dan memperbarui launcher langsung dari dalam aplikasi.",
     primaryCta: "Salin Perintah Pasang",
     primaryCtaCopied: "Perintah Tersalin",
-    secondaryCta: "Jelajahi Antarmuka",
+    secondaryCta: "Repositori GitHub",
     allInstallOptions: "Semua opsi pemasangan",
     frameTechBar: "GPUI 1600×900 · DLVID001 · WAYLAND & X11",
   },

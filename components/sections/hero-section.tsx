@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowDown, ArrowRight, Check, Copy } from "@phosphor-icons/react";
+import { ArrowDown, Check, Copy, GithubLogo } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/providers/app-providers";
 import { scrollToSection } from "@/components/providers/smooth-scroll";
-import { OrbitalCanvas } from "@/components/ui/orbital-canvas";
+import { HeroDriftWall } from "@/components/ui/hero-drift-wall";
 import { getDefaultInstallCommand } from "@/lib/install-commands";
 import { blurRevealVariant, SMOOTH_EASE } from "@/lib/motion";
 import type { ReleaseSummary } from "@/lib/releases";
@@ -83,9 +83,9 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
       id="hero"
       className="relative overflow-x-clip border-b border-line"
     >
-      {/* Top Full-Bleed Orbital Stage */}
+      {/* Top Full-Bleed Wide Drift Wall Stage */}
       <div className="relative flex min-h-[72svh] flex-col">
-        <OrbitalCanvas />
+        <HeroDriftWall />
 
         <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center border-x border-line px-6 py-16 md:px-10 md:py-24">
           <motion.div
@@ -137,13 +137,17 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
               <span className="text-faint">{dict.hero.statusRuntime}</span>
             </div>
 
-            {/* Massive Wordmark */}
-            <p
-              aria-hidden="true"
-              className="font-wordmark mt-8 text-[clamp(3.25rem,8.5vw,6.25rem)] uppercase text-ink-strong"
-            >
-              DOLPHIN
-            </p>
+            {/* Horizontal Brand Logo */}
+            <div className="mt-7">
+              <Image
+                src="/images/brand/logo-horizontal.png"
+                alt="Dolphin Launcher"
+                width={704}
+                height={264}
+                priority
+                className="h-auto w-[280px] object-contain object-left sm:w-[390px] md:w-[480px]"
+              />
+            </div>
 
             {/* Concise Declarative H1 */}
             <h1 className="font-display mt-3 max-w-2xl text-2xl text-ink sm:text-3xl md:text-4xl">
@@ -177,14 +181,15 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
                 </span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => scrollToSection("interface")}
+              <a
+                href="https://github.com/budicuy/dolphin-launcher"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="invert-block inline-flex h-12 items-center gap-2.5 rounded-none border border-line-strong bg-bg/80 px-6 hud-label text-ink-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
               >
+                <GithubLogo size={16} weight="fill" aria-hidden="true" />
                 <span>{dict.hero.secondaryCta}</span>
-                <ArrowRight size={15} weight="bold" aria-hidden="true" />
-              </button>
+              </a>
             </div>
 
             {/* Micro-link to #install */}

@@ -30,19 +30,16 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => handleNavigate("hero")}
-          className="flex shrink-0 items-center gap-2.5 border-r border-line px-4 text-left transition-colors hover:bg-bg-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-ink"
+          className="flex shrink-0 items-center border-r border-line px-4 text-left transition-colors hover:bg-bg-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-ink"
         >
           <Image
-            src="/images/brand/dolphin-icon-512.png"
+            src="/images/brand/logo-horizontal.png"
             alt="Dolphin Launcher"
-            width={24}
-            height={24}
+            width={128}
+            height={48}
             priority
-            className="h-6 w-6 object-contain"
+            className="h-8 w-auto object-contain"
           />
-          <span className="font-display text-[13px] tracking-[0.08em] text-ink-strong uppercase">
-            DOLPHIN
-          </span>
         </button>
 
         <nav
