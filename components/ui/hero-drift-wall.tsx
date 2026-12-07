@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef } from "react";
 
 interface WallPoster {
   id: string;
@@ -143,10 +144,31 @@ const DRIFT_ROWS: {
 ];
 
 export function HeroDriftWall() {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        root.dataset.paused = visible ? "false" : "true";
+      },
+      { threshold: 0.01 },
+    );
+
+    io.observe(root);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div
+      ref={rootRef}
+      data-paused="false"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden bg-bg-sunken select-none"
+      className="hero-drift-wall pointer-events-none absolute inset-0 overflow-hidden bg-bg-sunken select-none"
+      style={{ contain: "layout style paint" }}
     >
       {/* Tilted 3D Perspective Wide Drift Wall */}
       <div

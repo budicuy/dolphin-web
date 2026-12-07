@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { getStarSprite, stampStarSprite } from "@/lib/star-sprite";
 
 interface TrailPoint {
   x: number;
@@ -19,7 +20,7 @@ interface StarSpark {
   vRot: number;
   life: number;
   decay: number;
-  color: string;
+  isWhite: boolean;
 }
 
 interface DiamondRing {
@@ -62,24 +63,28 @@ export function StarCursor() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const whiteStarSprite = getStarSprite("#ffffff", "#f33ce9");
+    const fuchsiaStarSprite = getStarSprite("#f33ce9", "#f33ce9");
+
     document.documentElement.classList.add("has-star-cursor");
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
 
-    let frameCount = 0;
     let rafId = 0;
+    let canvasDirty = false;
+    let lastTime = 0;
 
     const ptr = {
       x: width / 2,
@@ -91,6 +96,10 @@ export function StarCursor() {
       vScale: 0,
       angle: 0,
       targetAngle: 0,
+      lastRenderedX: -9999,
+      lastRenderedY: -9999,
+      lastRenderedScale: 1,
+      lastRenderedAngle: 0,
     };
 
     const trail: TrailPoint[] = [];
@@ -98,38 +107,26 @@ export function StarCursor() {
     const rings: DiamondRing[] = [];
     const slashes: CrossSlash[] = [];
 
-    const draw4Star = (
-      x: number,
-      y: number,
-      r: number,
-      rot: number,
-      color: string,
-      alpha: number,
-      glow = 6,
-    ) => {
-      if (r <= 0.2 || alpha <= 0.01) return;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rot);
-      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-      ctx.fillStyle = color;
-      if (glow > 0) {
-        ctx.shadowColor = "#f33ce9";
-        ctx.shadowBlur = glow;
+    const ensureRunning = () => {
+      if (rafId === 0 && !document.hidden) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(tick);
       }
-      ctx.beginPath();
-      const inner = r * 0.2;
-      for (let i = 0; i < 8; i++) {
-        const rad = i % 2 === 0 ? r : inner;
-        const a = (i * Math.PI) / 4;
-        const px = Math.cos(a) * rad;
-        const py = Math.sin(a) * rad;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+    };
+
+    const stopAndClear = () => {
+      if (rafId !== 0) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
       }
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
+      trail.length = 0;
+      sparks.length = 0;
+      rings.length = 0;
+      slashes.length = 0;
+      if (canvasDirty) {
+        ctx.clearRect(0, 0, width, height);
+        canvasDirty = false;
+      }
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -174,9 +171,11 @@ export function StarCursor() {
           vRot: (Math.random() - 0.5) * 0.08,
           life: 1,
           decay: 0.038,
-          color: Math.random() > 0.45 ? "#ffffff" : "#f33ce9",
+          isWhite: Math.random() > 0.45,
         });
       }
+
+      ensureRunning();
     };
 
     const onPointerDown = (e: PointerEvent) => {
@@ -215,13 +214,16 @@ export function StarCursor() {
           vRot: 0.1,
           life: 1,
           decay: 0.038,
-          color: "#ffffff",
+          isWhite: true,
         });
       }
+
+      ensureRunning();
     };
 
     const onPointerUp = () => {
       ptr.down = false;
+      ensureRunning();
     };
 
     const onMouseLeave = () => {
@@ -229,13 +231,23 @@ export function StarCursor() {
       starEl.style.opacity = "0";
     };
 
-    const drawSilkComet = () => {
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        stopAndClear();
+      }
+    };
+
+    const drawSilkComet = (step: number) => {
       for (let i = trail.length - 1; i >= 0; i--) {
-        trail[i].life -= 0.058;
+        trail[i].life -= 0.058 * step;
         if (trail[i].life <= 0) trail.splice(i, 1);
       }
       if (trail.length < 3) return;
 
+      ctx.lineCap = "round";
+      ctx.globalAlpha = 1;
+
+      // Two-pass soft glow + crisp silk core (zero ctx.shadowBlur & zero ctx.save/restore!)
       for (let i = 1; i < trail.length - 1; i++) {
         const p0 = trail[i - 1];
         const p1 = trail[i];
@@ -248,12 +260,18 @@ export function StarCursor() {
         const ratio = i / (trail.length - 1);
         const alpha = ratio * p1.life;
         const dragBoost = p1.drag ? 1.45 : 1;
+        const coreW = Math.max(0.5, ratio * 5.2 * p1.life * dragBoost);
 
-        ctx.save();
         ctx.beginPath();
         ctx.moveTo(mx1, my1);
         ctx.quadraticCurveTo(p1.x, p1.y, mx2, my2);
-        ctx.lineCap = "round";
+
+        // Soft fuchsia aura pass (replaces expensive Gaussian shadowBlur)
+        ctx.strokeStyle = `rgba(243, 60, 233, ${(alpha * 0.24).toFixed(3)})`;
+        ctx.lineWidth = coreW + 8 * ratio;
+        ctx.stroke();
+
+        // Crisp silk core pass
         if (ratio > 0.72) {
           ctx.strokeStyle = `rgba(255, 255, 255, ${(alpha * 0.92).toFixed(3)})`;
         } else if (ratio > 0.3) {
@@ -261,17 +279,21 @@ export function StarCursor() {
         } else {
           ctx.strokeStyle = `rgba(156, 29, 240, ${(alpha * 0.72).toFixed(3)})`;
         }
-        ctx.lineWidth = Math.max(0.5, ratio * 5.2 * p1.life * dragBoost);
-        ctx.shadowColor = "#f33ce9";
-        ctx.shadowBlur = 12 * ratio;
+        ctx.lineWidth = coreW;
         ctx.stroke();
-        ctx.restore();
       }
     };
 
-    const tick = () => {
-      frameCount++;
-      ctx.clearRect(0, 0, width, height);
+    const tick = (now: number) => {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
+
+      const dt =
+        lastTime > 0 ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+      lastTime = now;
+      const step = dt * 60;
 
       const targetScale = ptr.down ? 0.76 : ptr.hover ? 1.24 : 1;
       ptr.vScale = (ptr.vScale + (targetScale - ptr.scale) * 0.24) * 0.72;
@@ -280,116 +302,165 @@ export function StarCursor() {
       const hoverAngle = ptr.hover ? 45 : 0;
       ptr.angle += (ptr.targetAngle + hoverAngle - ptr.angle) * 0.2;
 
-      if (ptr.visible) {
-        const idleBreath = 1 + Math.sin(frameCount * 0.07) * 0.04;
-        starEl.style.transform = `translate3d(${ptr.x.toFixed(1)}px, ${ptr.y.toFixed(1)}px, 0) scale(${(ptr.scale * idleBreath).toFixed(3)}) rotate(${ptr.angle.toFixed(1)}deg)`;
+      const posChanged =
+        Math.abs(ptr.x - ptr.lastRenderedX) > 0.05 ||
+        Math.abs(ptr.y - ptr.lastRenderedY) > 0.05 ||
+        Math.abs(ptr.scale - ptr.lastRenderedScale) > 0.002 ||
+        Math.abs(ptr.angle - ptr.lastRenderedAngle) > 0.05;
+
+      if (ptr.visible && posChanged) {
+        starEl.style.transform = `translate3d(${ptr.x.toFixed(1)}px, ${ptr.y.toFixed(1)}px, 0) scale(${ptr.scale.toFixed(3)}) rotate(${ptr.angle.toFixed(1)}deg)`;
+        ptr.lastRenderedX = ptr.x;
+        ptr.lastRenderedY = ptr.y;
+        ptr.lastRenderedScale = ptr.scale;
+        ptr.lastRenderedAngle = ptr.angle;
       }
 
-      drawSilkComet();
+      const hasCanvasWork =
+        trail.length > 0 ||
+        rings.length > 0 ||
+        slashes.length > 0 ||
+        sparks.length > 0;
 
-      // Diamond Rings (Option 3 Click)
-      for (let i = rings.length - 1; i >= 0; i--) {
-        const rg = rings[i];
-        rg.life -= rg.decay;
-        if (rg.life <= 0) {
-          rings.splice(i, 1);
-          continue;
-        }
-        const prog = 1 - rg.life;
-        const eased = 1 - (1 - prog) ** 3;
-        const rad = rg.r + (rg.maxR - rg.r) * eased;
-
-        ctx.save();
-        ctx.translate(rg.x, rg.y);
-        ctx.strokeStyle = rg.color;
-        ctx.globalAlpha = rg.life * 0.88;
-        ctx.lineWidth = 1.5;
-        ctx.shadowColor = rg.color;
-        ctx.shadowBlur = 12;
-        ctx.beginPath();
-        ctx.moveTo(0, -rad);
-        ctx.lineTo(rad, 0);
-        ctx.lineTo(0, rad);
-        ctx.lineTo(-rad, 0);
-        ctx.closePath();
-        ctx.stroke();
-        ctx.restore();
+      if (hasCanvasWork || canvasDirty) {
+        ctx.clearRect(0, 0, width, height);
+        canvasDirty = false;
       }
 
-      // Cross-Star (+) Slashes (Option 3 Click)
-      for (let i = slashes.length - 1; i >= 0; i--) {
-        const s = slashes[i];
-        s.life -= s.decay;
-        if (s.life <= 0) {
-          slashes.splice(i, 1);
-          continue;
-        }
-        const prog = 1 - s.life;
-        const w = s.maxW * (0.35 + prog * 1.15);
+      if (hasCanvasWork) {
+        drawSilkComet(step);
 
-        for (const angle of [0, Math.PI / 2]) {
-          ctx.save();
-          ctx.translate(s.x, s.y);
-          ctx.rotate(angle);
-          ctx.globalAlpha = s.life;
-          const grad = ctx.createLinearGradient(-w, 0, w, 0);
-          grad.addColorStop(0, "rgba(243, 60, 233, 0)");
-          grad.addColorStop(0.5, "#ffffff");
-          grad.addColorStop(1, "rgba(243, 60, 233, 0)");
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 2.2 * s.life;
-          ctx.shadowColor = "#f33ce9";
-          ctx.shadowBlur = 12;
+        // Diamond Rings (Option 3 Click — 2-pass aura + crisp stroke, zero shadowBlur)
+        for (let i = rings.length - 1; i >= 0; i--) {
+          const rg = rings[i];
+          rg.life -= rg.decay * step;
+          if (rg.life <= 0) {
+            rings.splice(i, 1);
+            continue;
+          }
+          const prog = 1 - rg.life;
+          const eased = 1 - (1 - prog) ** 3;
+          const rad = rg.r + (rg.maxR - rg.r) * eased;
+
           ctx.beginPath();
-          ctx.moveTo(-w, 0);
-          ctx.lineTo(w, 0);
+          ctx.moveTo(rg.x, rg.y - rad);
+          ctx.lineTo(rg.x + rad, rg.y);
+          ctx.lineTo(rg.x, rg.y + rad);
+          ctx.lineTo(rg.x - rad, rg.y);
+          ctx.closePath();
+
+          ctx.strokeStyle = rg.color;
+          ctx.globalAlpha = rg.life * 0.24;
+          ctx.lineWidth = 7;
           ctx.stroke();
-          ctx.restore();
+
+          ctx.globalAlpha = rg.life * 0.88;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
         }
+
+        // Cross-Star (+) Slashes (Option 3 Click — zero shadowBlur)
+        for (let i = slashes.length - 1; i >= 0; i--) {
+          const s = slashes[i];
+          s.life -= s.decay * step;
+          if (s.life <= 0) {
+            slashes.splice(i, 1);
+            continue;
+          }
+          const prog = 1 - s.life;
+          const w = s.maxW * (0.35 + prog * 1.15);
+
+          for (const horizontal of [true, false]) {
+            const x0 = horizontal ? s.x - w : s.x;
+            const y0 = horizontal ? s.y : s.y - w;
+            const x1 = horizontal ? s.x + w : s.x;
+            const y1 = horizontal ? s.y : s.y + w;
+
+            const grad = ctx.createLinearGradient(x0, y0, x1, y1);
+            grad.addColorStop(0, "rgba(243, 60, 233, 0)");
+            grad.addColorStop(0.5, "#ffffff");
+            grad.addColorStop(1, "rgba(243, 60, 233, 0)");
+
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.lineTo(x1, y1);
+
+            ctx.globalAlpha = s.life * 0.3;
+            ctx.strokeStyle = "#f33ce9";
+            ctx.lineWidth = 7 * s.life;
+            ctx.stroke();
+
+            ctx.globalAlpha = s.life;
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 2.2 * s.life;
+            ctx.stroke();
+          }
+        }
+
+        // 4-Point Star Sparks (pre-rendered offscreen sprite, zero shadowBlur!)
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.x += p.vx * step;
+          p.y += p.vy * step;
+          const damp = 0.95 ** step;
+          p.vx *= damp;
+          p.vy *= damp;
+          p.rot += p.vRot * step;
+          p.life -= p.decay * step;
+          if (p.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          const sprite = p.isWhite ? whiteStarSprite : fuchsiaStarSprite;
+          if (sprite) {
+            stampStarSprite(
+              ctx,
+              sprite,
+              p.x,
+              p.y,
+              p.r * (0.35 + p.life * 0.65),
+              p.rot,
+              p.life,
+            );
+          }
+        }
+
+        ctx.globalAlpha = 1;
+        canvasDirty =
+          trail.length > 0 ||
+          rings.length > 0 ||
+          slashes.length > 0 ||
+          sparks.length > 0;
       }
 
-      // 4-Point Star Sparks
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const p = sparks[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vx *= 0.95;
-        p.vy *= 0.95;
-        p.rot += p.vRot;
-        p.life -= p.decay;
-        if (p.life <= 0) {
-          sparks.splice(i, 1);
-          continue;
-        }
-        draw4Star(
-          p.x,
-          p.y,
-          p.r * (0.35 + p.life * 0.65),
-          p.rot,
-          p.color,
-          p.life,
-          7,
-        );
-      }
+      const springSettled =
+        Math.abs(targetScale - ptr.scale) < 0.002 &&
+        Math.abs(ptr.vScale) < 0.002 &&
+        Math.abs(ptr.targetAngle + hoverAngle - ptr.angle) < 0.08;
 
-      rafId = requestAnimationFrame(tick);
+      if (canvasDirty || !springSettled) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
     };
 
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("pointerup", onPointerUp, { passive: true });
     document.addEventListener("mouseleave", onMouseLeave);
-    rafId = requestAnimationFrame(tick);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
       document.documentElement.classList.remove("has-star-cursor");
-      cancelAnimationFrame(rafId);
+      stopAndClear();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
       document.removeEventListener("mouseleave", onMouseLeave);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
 
@@ -402,7 +473,7 @@ export function StarCursor() {
       <div
         ref={starRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9999] -mt-[15px] -ml-[15px] h-[30px] w-[30px] opacity-0 will-change-transform"
+        className="pointer-events-none fixed top-0 left-0 z-[9999] -mt-[15px] -ml-[15px] h-[30px] w-[30px] opacity-0"
       >
         <svg
           viewBox="0 0 40 40"
@@ -410,6 +481,7 @@ export function StarCursor() {
           height="30"
           fill="none"
           aria-hidden="true"
+          className="star-cursor-breathe"
           style={{ filter: "drop-shadow(0 0 8px rgba(243, 60, 233, 0.92))" }}
         >
           <circle cx="20" cy="20" r="6" fill="#f33ce9" opacity="0.34" />

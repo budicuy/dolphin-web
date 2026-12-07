@@ -153,27 +153,35 @@ export function ScrollRuler() {
     let smoothLen = 0;
     let initialized = false;
     let rafId: number | null = null;
+    let cachedMaxScroll = 1;
+    let cachedStops: number[] = [];
 
-    const computeScrollMetrics = () => {
+    const recomputeSectionStops = () => {
       const scrollY = window.scrollY;
-      const maxScroll = Math.max(
+      cachedMaxScroll = Math.max(
         1,
         document.documentElement.scrollHeight - window.innerHeight,
       );
-
-      // Exact scrollY landing points matching scrollToSection (offset: -49)
       const count = dict.ruler.chapters.length;
       const stops: number[] = dict.ruler.chapters.map((chapter, idx) => {
         if (idx === 0) return 0;
         const el = document.getElementById(chapter.id);
-        if (!el) return (idx / Math.max(1, count - 1)) * maxScroll;
+        if (!el) return (idx / Math.max(1, count - 1)) * cachedMaxScroll;
         const docTop = el.getBoundingClientRect().top + scrollY;
-        return Math.max(0, Math.min(maxScroll, docTop - NAV_OFFSET));
+        return Math.max(0, Math.min(cachedMaxScroll, docTop - NAV_OFFSET));
       });
-
       for (let i = 1; i < stops.length; i++) {
         if (stops[i] < stops[i - 1]) stops[i] = stops[i - 1];
       }
+      cachedStops = stops;
+    };
+
+    recomputeSectionStops();
+
+    const computeScrollMetrics = () => {
+      const scrollY = window.scrollY;
+      const stops = cachedStops;
+      if (stops.length === 0) return;
 
       if (scrollY <= stops[0] + 1) {
         targetLen = 0;
@@ -237,8 +245,7 @@ export function ScrollRuler() {
       }
 
       const pt = coreEl.getPointAtLength(clampedLen);
-      headWrap.style.left = `${pt.x.toFixed(2)}px`;
-      headWrap.style.top = `${pt.y.toFixed(2)}px`;
+      headWrap.style.transform = `translate3d(${pt.x.toFixed(2)}px, ${pt.y.toFixed(2)}px, 0) translate(-50%, -50%)`;
       const rot = (clampedLen / Math.max(1, totalLen)) * 270;
       headSvg.style.transform = `rotate(${rot.toFixed(1)}deg)`;
 
@@ -256,14 +263,23 @@ export function ScrollRuler() {
       }
     };
 
+    const handleResize = () => {
+      recomputeSectionStops();
+      schedule();
+    };
+
+    const docResizeObserver = new ResizeObserver(handleResize);
+    docResizeObserver.observe(document.body);
+
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
 
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
+      docResizeObserver.disconnect();
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", handleResize);
     };
   }, [dict.ruler.chapters, boxSize.w, boxSize.h]);
 
@@ -353,14 +369,13 @@ export function ScrollRuler() {
           />
         </svg>
 
-        {/* Traveling Comet Star Head locked 1:1 to SVG curve pixels */}
+        {/* Traveling Comet Star Head locked 1:1 to SVG curve pixels (GPU translate3d) */}
         <span
           ref={headWrapRef}
           aria-hidden="true"
-          className="pointer-events-none absolute z-[6] flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+          className="pointer-events-none absolute top-0 left-0 z-[6] flex h-4 w-4 items-center justify-center"
           style={{
-            left: `${pixelPoints[0].x.toFixed(2)}px`,
-            top: `${pixelPoints[0].y.toFixed(2)}px`,
+            transform: `translate3d(${pixelPoints[0].x.toFixed(2)}px, ${pixelPoints[0].y.toFixed(2)}px, 0) translate(-50%, -50%)`,
           }}
         >
           <svg

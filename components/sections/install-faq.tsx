@@ -84,7 +84,7 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
           hasRevealed = true;
           cards.forEach((card, idx) => {
             card.style.opacity = "";
-            card.animate(
+            const anim = card.animate(
               [
                 {
                   opacity: 0,
@@ -104,6 +104,10 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
                 fill: "both",
               },
             );
+            anim.onfinish = () => {
+              card.style.opacity = "1";
+              anim.cancel();
+            };
           });
           observer?.disconnect();
         },
@@ -136,11 +140,17 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
           for (const anim of sheen.getAnimations()) {
             anim.cancel();
           }
-          sheen.animate([{ left: "-65%" }, { left: "135%" }], {
-            duration: 660,
-            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-            fill: "forwards",
-          });
+          const anim = sheen.animate(
+            [
+              { transform: "translate3d(0%, 0, 0) skewX(-20deg)" },
+              { transform: "translate3d(476%, 0, 0) skewX(-20deg)" },
+            ],
+            {
+              duration: 660,
+              easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+            },
+          );
+          anim.onfinish = () => anim.cancel();
         }
       }
     };
@@ -181,10 +191,17 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
         for (const anim of sweep.getAnimations()) {
           anim.cancel();
         }
-        sweep.animate([{ left: "-45%" }, { left: "110%" }], {
-          duration: 580,
-          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-        });
+        const anim = sweep.animate(
+          [
+            { transform: "translate3d(0%, 0, 0)" },
+            { transform: "translate3d(345%, 0, 0)" },
+          ],
+          {
+            duration: 580,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+          },
+        );
+        anim.onfinish = () => anim.cancel();
       }
 
       if (copyTimerRef.current !== null) {

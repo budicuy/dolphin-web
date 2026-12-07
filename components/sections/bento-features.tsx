@@ -236,11 +236,17 @@ function attachChromaticFrame(
     const sheen = card.querySelector<HTMLElement>("[data-feat-sheen]");
     if (!sheen) return;
     for (const anim of sheen.getAnimations()) anim.cancel();
-    sheen.animate([{ left: "-65%" }, { left: "135%" }], {
-      duration: 680,
-      easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-      fill: "forwards",
-    });
+    const anim = sheen.animate(
+      [
+        { transform: "translate3d(0%, 0, 0) skewX(-20deg)" },
+        { transform: "translate3d(520%, 0, 0) skewX(-20deg)" },
+      ],
+      {
+        duration: 680,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+      },
+    );
+    anim.onfinish = () => anim.cancel();
   };
 
   const handlePointerOver = (e: PointerEvent) => {

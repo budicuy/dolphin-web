@@ -170,9 +170,7 @@ export function LogoWarpController() {
         glowPath.setAttribute("stroke-dasharray", dashArr);
         glowPath.setAttribute("stroke-dashoffset", dashOffset.toFixed(1));
 
-        head.style.left = `${pt.x.toFixed(1)}px`;
-        head.style.top = `${pt.y.toFixed(1)}px`;
-        head.style.transform = `scale(${(0.7 + Math.sin(raw * Math.PI) * 0.7).toFixed(2)}) rotate(${(raw * 145).toFixed(0)}deg)`;
+        head.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${(0.7 + Math.sin(raw * Math.PI) * 0.7).toFixed(2)}) rotate(${(raw * 145).toFixed(0)}deg)`;
         head.style.opacity =
           raw > 0.88 ? `${((1 - raw) / 0.12).toFixed(2)}` : "1";
 
@@ -227,7 +225,7 @@ export function LogoWarpController() {
       />
       <div
         ref={headRef}
-        className="pointer-events-none fixed h-9 w-9 -translate-x-1/2 -translate-y-1/2 opacity-0"
+        className="pointer-events-none fixed top-0 left-0 h-9 w-9 opacity-0"
       >
         <svg
           viewBox="0 0 100 100"

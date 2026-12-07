@@ -113,7 +113,7 @@ export function ScreenshotTour() {
 
     const playSplitReveal = () => {
       if (beam) {
-        beam.animate(
+        const beamAnim = beam.animate(
           [
             { opacity: 0, transform: "translateX(-50%) scaleY(0.05)" },
             {
@@ -126,9 +126,9 @@ export function ScreenshotTour() {
           {
             duration: 780,
             easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-            fill: "forwards",
           },
         );
+        beamAnim.onfinish = () => beamAnim.cancel();
       }
 
       cards.forEach((card, idx) => {
@@ -189,11 +189,17 @@ export function ScreenshotTour() {
       const sheen = card.querySelector<HTMLElement>("[data-tour-sheen]");
       if (!sheen) return;
       for (const anim of sheen.getAnimations()) anim.cancel();
-      sheen.animate([{ left: "-60%" }, { left: "135%" }], {
-        duration: 720,
-        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-        fill: "forwards",
-      });
+      const anim = sheen.animate(
+        [
+          { transform: "translate3d(0%, 0, 0) skewX(-20deg)" },
+          { transform: "translate3d(513%, 0, 0) skewX(-20deg)" },
+        ],
+        {
+          duration: 720,
+          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+        },
+      );
+      anim.onfinish = () => anim.cancel();
     };
 
     const handlePointerOver = (e: PointerEvent) => {

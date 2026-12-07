@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import { useEffect } from "react";
 
 let lenisInstance: Lenis | null = null;
+let wakeLenisRaf: (() => void) | null = null;
 
 export function scrollToSection(id: string): void {
   if (typeof window === "undefined") return;
@@ -27,6 +28,7 @@ export function scrollToSection(id: string): void {
         );
 
   if (lenisInstance) {
+    wakeLenisRaf?.();
     lenisInstance.scrollTo(targetY);
     return;
   }
@@ -46,12 +48,18 @@ export function SmoothScrollProvider({
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let rafId: number | null = null;
+    let lastActiveTime = 0;
 
-    const stopLenis = () => {
+    const pauseRaf = () => {
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
         rafId = null;
       }
+    };
+
+    const stopLenis = () => {
+      pauseRaf();
+      wakeLenisRaf = null;
       if (lenisInstance) {
         lenisInstance.destroy();
         lenisInstance = null;
@@ -72,10 +80,56 @@ export function SmoothScrollProvider({
       lenisInstance = lenis;
 
       const raf = (time: number) => {
+        if (document.hidden) {
+          rafId = null;
+          return;
+        }
         lenis.raf(time);
-        rafId = window.requestAnimationFrame(raf);
+        const stillMoving =
+          Boolean(lenis.isScrolling) || Math.abs(lenis.velocity) > 0.01;
+        if (stillMoving) {
+          lastActiveTime = time;
+          rafId = window.requestAnimationFrame(raf);
+        } else if (time - lastActiveTime < 220) {
+          rafId = window.requestAnimationFrame(raf);
+        } else {
+          rafId = null;
+        }
       };
-      rafId = window.requestAnimationFrame(raf);
+
+      let waking = false;
+
+      const wake = () => {
+        if (document.hidden || !lenisInstance || waking) return;
+        const now = performance.now();
+        lastActiveTime = now;
+        if (rafId === null) {
+          waking = true;
+          rafId = window.requestAnimationFrame(raf);
+          // Sync Lenis internal clock safely after rafId is set so scroll events cannot re-enter
+          lenis.raf(now);
+          waking = false;
+        }
+      };
+
+      wakeLenisRaf = wake;
+    };
+
+    const handleWakeInput = () => {
+      wakeLenisRaf?.();
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        document.documentElement.classList.add("dolphin-tab-hidden");
+        pauseRaf();
+      } else {
+        document.documentElement.classList.remove("dolphin-tab-hidden");
+        // Resync Lenis clock cleanly on return without spinning idle RAF
+        if (lenisInstance) {
+          lenisInstance.raf(performance.now());
+        }
+      }
     };
 
     const handlePreferenceChange = () => {
@@ -87,9 +141,24 @@ export function SmoothScrollProvider({
     };
 
     startLenis();
+    handleVisibilityChange();
+
+    window.addEventListener("wheel", handleWakeInput, { passive: true });
+    window.addEventListener("touchstart", handleWakeInput, { passive: true });
+    window.addEventListener("touchmove", handleWakeInput, { passive: true });
+    window.addEventListener("keydown", handleWakeInput, { passive: true });
+    window.addEventListener("scroll", handleWakeInput, { passive: true });
+    document.addEventListener("visibilitychange", handleVisibilityChange);
     mediaQuery.addEventListener("change", handlePreferenceChange);
 
     return () => {
+      document.documentElement.classList.remove("dolphin-tab-hidden");
+      window.removeEventListener("wheel", handleWakeInput);
+      window.removeEventListener("touchstart", handleWakeInput);
+      window.removeEventListener("touchmove", handleWakeInput);
+      window.removeEventListener("keydown", handleWakeInput);
+      window.removeEventListener("scroll", handleWakeInput);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       mediaQuery.removeEventListener("change", handlePreferenceChange);
       stopLenis();
     };

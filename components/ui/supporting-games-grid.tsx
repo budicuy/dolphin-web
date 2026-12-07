@@ -106,18 +106,19 @@ export function SupportingGamesGrid() {
 
         const laser = card.querySelector<HTMLElement>("[data-scan-laser]");
         if (laser) {
-          laser.animate(
+          const cardH = card.offsetHeight || 200;
+          const laserAnim = laser.animate(
             [
-              { top: "0%", opacity: 1 },
-              { top: "102%", opacity: 0 },
+              { transform: "translate3d(0, 0px, 0)", opacity: 1 },
+              { transform: `translate3d(0, ${cardH + 4}px, 0)`, opacity: 0 },
             ],
             {
               duration: 650,
               delay: delayMs,
               easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-              fill: "forwards",
             },
           );
+          laserAnim.onfinish = () => laserAnim.cancel();
         }
       });
     };
@@ -160,11 +161,17 @@ export function SupportingGamesGrid() {
       const sheen = card.querySelector<HTMLElement>("[data-scan-sheen]");
       if (!sheen) return;
       for (const anim of sheen.getAnimations()) anim.cancel();
-      sheen.animate([{ left: "-60%" }, { left: "135%" }], {
-        duration: 700,
-        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-        fill: "forwards",
-      });
+      const anim = sheen.animate(
+        [
+          { transform: "translate3d(0%, 0, 0) skewX(-20deg)" },
+          { transform: "translate3d(464%, 0, 0) skewX(-20deg)" },
+        ],
+        {
+          duration: 700,
+          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+        },
+      );
+      anim.onfinish = () => anim.cancel();
     };
 
     const handlePointerOver = (e: PointerEvent) => {
@@ -219,7 +226,7 @@ export function SupportingGamesGrid() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 z-15 h-[2px]"
               style={{
-                top: "-10%",
+                top: 0,
                 opacity: 0,
                 background:
                   "linear-gradient(90deg, transparent, #f33ce9, #ffffff, #f33ce9, transparent)",

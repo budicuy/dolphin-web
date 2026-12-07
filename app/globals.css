@@ -282,6 +282,38 @@ section[id] {
   will-change: transform;
 }
 
+.hero-drift-wall[data-paused="true"] .hero-drift-left,
+.hero-drift-wall[data-paused="true"] .hero-drift-right {
+  animation-play-state: paused;
+  will-change: auto;
+}
+
+/* Global pause for all ambient CSS animations when tab is hidden */
+.dolphin-tab-hidden .hero-drift-left,
+.dolphin-tab-hidden .hero-drift-right,
+.dolphin-tab-hidden .constellation-ambient-dot,
+.dolphin-tab-hidden .logo-reveal-flare,
+.dolphin-tab-hidden .logo-reveal-heart,
+.dolphin-tab-hidden .logo-nav-eye-twinkle,
+.dolphin-tab-hidden .star-cursor-breathe {
+  animation-play-state: paused;
+}
+
+/* GPU-composited idle breath for StarCursor SVG (replaces 60fps JS transform writes) */
+@keyframes star-cursor-breathe-anim {
+  0%,
+  100% {
+    transform: scale(0.96);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.star-cursor-breathe {
+  animation: star-cursor-breathe-anim 1.5s ease-in-out infinite;
+}
+
 /* Hero Logo Reveal — Star-Eye Flare + 3D Perspective Unfold */
 .logo-reveal-perspective {
   perspective: 1100px;
@@ -295,7 +327,6 @@ section[id] {
   opacity: 0;
   transform: scale(0.65) translateZ(-60px);
   filter: brightness(2.4) blur(4px);
-  will-change: transform, opacity, filter;
   animation: logo-icon-emerge 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
 }
 
@@ -304,7 +335,6 @@ section[id] {
   transform-origin: left center;
   transform: rotateY(-78deg) translateZ(-30px) scaleY(0.92);
   filter: blur(5px) drop-shadow(0 0 22px rgba(243, 60, 233, 0.9));
-  will-change: transform, opacity, filter;
   animation: logo-3d-unfold 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
 }
 
@@ -313,7 +343,6 @@ section[id] {
   transform-origin: left center;
   transform: rotateY(-72deg) rotateX(12deg) translateX(-16px) translateZ(-40px);
   filter: blur(6px) brightness(1.6);
-  will-change: transform, opacity, filter;
   animation: logo-3d-unfold 0.72s cubic-bezier(0.16, 1, 0.3, 1)
     var(--logo-delay, 0.3s) forwards;
 }
@@ -321,10 +350,10 @@ section[id] {
 .logo-reveal-heart {
   opacity: 0;
   transform: translateY(-22px) scale(0.3) rotateY(180deg);
-  will-change: transform, opacity, filter;
+  filter: drop-shadow(0 0 8px rgba(243, 60, 233, 0.82));
   animation:
     logo-heart-flip 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.82s forwards,
-    logo-heart-glow 3s ease-in-out 1.8s infinite;
+    logo-heart-pulse 3s ease-in-out 1.8s infinite;
 }
 
 .logo-reveal-shockwave {
@@ -466,20 +495,22 @@ section[id] {
   }
 }
 
-@keyframes logo-heart-glow {
+/* Pure GPU-composited heart pulse (replaces main-thread filter: drop-shadow animation that caused 60fps RecalcStyle) */
+@keyframes logo-heart-pulse {
   0%,
   100% {
-    filter: drop-shadow(0 0 3px rgba(243, 60, 233, 0.45));
+    opacity: 0.86;
+    transform: translateY(0) scale(1);
   }
   50% {
-    filter: drop-shadow(0 0 12px rgba(243, 60, 233, 0.95));
+    opacity: 1;
+    transform: translateY(0) scale(1.07);
   }
 }
 
 /* Scroll-to-Navbar 16-Layer Reverse-Fold Hero Exit & Unfold Return */
 .logo-part-warp {
   transform-origin: left center;
-  will-change: transform, opacity, filter;
 }
 
 .logo-part-warp-icon {
@@ -520,7 +551,12 @@ section[id] {
 
 .logo-hero-is-docked .logo-reveal-flare {
   opacity: 0;
+  animation-play-state: paused;
   transition: opacity 0.15s ease;
+}
+
+.logo-hero-is-docked .logo-reveal-heart {
+  animation-play-state: paused;
 }
 
 .logo-nav-hidden {

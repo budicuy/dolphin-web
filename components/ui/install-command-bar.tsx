@@ -13,34 +13,7 @@ import {
   DEFAULT_SITE_ORIGIN,
   type InstallChannel,
 } from "@/lib/install-commands";
-
-function draw4Star(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  r: number,
-  rot: number,
-  color: string,
-  alpha: number,
-) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rot);
-  ctx.globalAlpha = alpha;
-  ctx.fillStyle = color;
-  ctx.shadowColor = "#f33ce9";
-  ctx.shadowBlur = 12;
-  ctx.beginPath();
-  for (let i = 0; i < 8; i++) {
-    const rad = i % 2 === 0 ? r : r * 0.2;
-    const a = (i * Math.PI) / 4;
-    if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
-    else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
-  }
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-}
+import { getStarSprite, stampStarSprite } from "@/lib/star-sprite";
 
 function perimPt(s: number, pad: number, bw: number, bh: number) {
   const p = 2 * (bw + bh);
@@ -139,10 +112,11 @@ export function InstallCommandBar({
     return () => window.clearInterval(timer);
   }, [command, hasEntered]);
 
-  // Blinking terminal caret via Web Animations API
+  // Blinking terminal caret via Web Animations API (paused automatically when offscreen/hidden)
   useEffect(() => {
     const caret = caretRef.current;
-    if (!caret || isStableDisabled) return;
+    const box = boxRef.current;
+    if (!caret || !box || isStableDisabled) return;
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -158,10 +132,32 @@ export function InstallCommandBar({
       ],
       { duration: 900, iterations: Number.POSITIVE_INFINITY },
     );
-    return () => anim.cancel();
+
+    let visible = false;
+    const syncPlayState = () => {
+      if (visible && !document.hidden) anim.play();
+      else anim.pause();
+    };
+    anim.pause();
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries.some((entry) => entry.isIntersecting);
+        syncPlayState();
+      },
+      { threshold: 0.02 },
+    );
+    io.observe(box);
+    document.addEventListener("visibilitychange", syncPlayState);
+
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", syncPlayState);
+      anim.cancel();
+    };
   }, [isStableDisabled]);
 
-  // 2 Perimeter Comets orbiting the terminal box border
+  // 2 Perimeter Comets orbiting the terminal box border (zero per-frame shadowBlur & zero layout reads)
   useEffect(() => {
     const box = boxRef.current;
     const canvas = canvasRef.current;
@@ -175,14 +171,37 @@ export function InstallCommandBar({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const starSprite = getStarSprite("#ffffff", "#f33ce9");
+
     let rafId = 0;
     let isVisible = false;
     let lastTime = 0;
     let progress = 0;
     let rotPhase = 0;
+    let cssW = 0;
+    let cssH = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    const syncCanvasSize = () => {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      cssW = rect.width;
+      cssH = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const targetW = Math.floor(cssW * dpr);
+      const targetH = Math.floor(cssH * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    syncCanvasSize();
+
+    const SEGMENTS = 10;
 
     const renderFrame = (now: number) => {
-      if (!isVisible) {
+      if (!isVisible || document.hidden) {
         rafId = 0;
         return;
       }
@@ -194,64 +213,69 @@ export function InstallCommandBar({
       progress += 3.4 * step;
       rotPhase += 0.06 * step;
 
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const targetW = Math.floor(rect.width * dpr);
-        const targetH = Math.floor(rect.height * dpr);
-        if (canvas.width !== targetW || canvas.height !== targetH) {
-          canvas.width = targetW;
-          canvas.height = targetH;
-        }
-
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, rect.width, rect.height);
+      if (cssW > 0 && cssH > 0) {
+        ctx.clearRect(0, 0, cssW, cssH);
 
         const pad = 14;
-        const bw = rect.width - pad * 2;
-        const bh = rect.height - pad * 2;
+        const bw = cssW - pad * 2;
+        const bh = cssH - pad * 2;
         if (bw > 0 && bh > 0) {
           const perim = 2 * (bw + bh);
           const tailLen = Math.min(170, perim * 0.28);
+          ctx.lineCap = "round";
 
           for (const off of [0, perim * 0.5]) {
             const hs = (progress + off) % perim;
             const isMain = off === 0;
+            const glowRgb = isMain ? "243,60,233" : "156,29,240";
 
-            for (let k = 0; k < 40; k++) {
-              const t0 = k / 40;
-              const t1 = (k + 1) / 40;
+            // Single batched soft outer aura pass across leading 70% of tail
+            ctx.globalAlpha = 1;
+            ctx.beginPath();
+            for (let k = 0; k <= 7; k++) {
+              const p = perimPt(hs - (k / SEGMENTS) * tailLen, pad, bw, bh);
+              if (k === 0) ctx.moveTo(p.x, p.y);
+              else ctx.lineTo(p.x, p.y);
+            }
+            ctx.strokeStyle = `rgba(${glowRgb},0.22)`;
+            ctx.lineWidth = 7.5;
+            ctx.stroke();
+
+            // Tapered crisp core segments (zero ctx.save & zero shadowBlur!)
+            for (let k = 0; k < SEGMENTS; k++) {
+              const t0 = k / SEGMENTS;
+              const t1 = (k + 1) / SEGMENTS;
               const p0 = perimPt(hs - t0 * tailLen, pad, bw, bh);
               const p1 = perimPt(hs - t1 * tailLen, pad, bw, bh);
               const a = (1 - t0) ** 1.6;
-              ctx.save();
+
               ctx.beginPath();
               ctx.moveTo(p0.x, p0.y);
               ctx.lineTo(p1.x, p1.y);
               ctx.strokeStyle =
                 t0 < 0.2
-                  ? `rgba(255,255,255,${a})`
+                  ? `rgba(255,255,255,${a.toFixed(3)})`
                   : isMain
-                    ? `rgba(243,60,233,${a * 0.9})`
-                    : `rgba(156,29,240,${a * 0.85})`;
+                    ? `rgba(243,60,233,${(a * 0.92).toFixed(3)})`
+                    : `rgba(156,29,240,${(a * 0.88).toFixed(3)})`;
               ctx.lineWidth = Math.max(0.6, (1 - t0) * 3);
-              ctx.shadowColor = isMain ? "#f33ce9" : "#9c1df0";
-              ctx.shadowBlur = 10;
               ctx.stroke();
-              ctx.restore();
             }
 
             const hp = perimPt(hs, pad, bw, bh);
-            draw4Star(
-              ctx,
-              hp.x,
-              hp.y,
-              isMain ? 8 : 6.5,
-              rotPhase,
-              "#ffffff",
-              0.98,
-            );
+            if (starSprite) {
+              stampStarSprite(
+                ctx,
+                starSprite,
+                hp.x,
+                hp.y,
+                isMain ? 8 : 6.5,
+                rotPhase,
+                0.98,
+              );
+            }
           }
+          ctx.globalAlpha = 1;
         }
       }
 
@@ -259,7 +283,7 @@ export function InstallCommandBar({
     };
 
     const startLoop = () => {
-      if (rafId === 0) {
+      if (rafId === 0 && isVisible && !document.hidden) {
         lastTime = 0;
         rafId = window.requestAnimationFrame(renderFrame);
       }
@@ -272,10 +296,14 @@ export function InstallCommandBar({
       }
     };
 
+    const ro = new ResizeObserver(syncCanvasSize);
+    ro.observe(box);
+
     const observer = new IntersectionObserver(
       (entries) => {
         isVisible = entries.some((entry) => entry.isIntersecting);
         if (isVisible) {
+          syncCanvasSize();
           startLoop();
         } else {
           stopLoop();
@@ -283,12 +311,19 @@ export function InstallCommandBar({
       },
       { threshold: 0.02 },
     );
-
     observer.observe(box);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
       stopLoop();
+      ro.disconnect();
       observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
 
@@ -316,10 +351,17 @@ export function InstallCommandBar({
         for (const anim of sweep.getAnimations()) {
           anim.cancel();
         }
-        sweep.animate([{ left: "-45%" }, { left: "110%" }], {
-          duration: 580,
-          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-        });
+        const anim = sweep.animate(
+          [
+            { transform: "translate3d(0%, 0, 0)" },
+            { transform: "translate3d(345%, 0, 0)" },
+          ],
+          {
+            duration: 580,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+          },
+        );
+        anim.onfinish = () => anim.cancel();
       }
 
       if (resetTimerRef.current) {

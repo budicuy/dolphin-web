@@ -7,6 +7,7 @@ import { useLocale } from "@/components/providers/app-providers";
 import { ChapterBar } from "@/components/ui/chapter-bar";
 import { CornerStar } from "@/components/ui/corner-star";
 import { blurRevealVariant, viewportOnce } from "@/lib/motion";
+import { getStarSprite, stampStarSprite } from "@/lib/star-sprite";
 
 const STAR_PATH =
   "M16 1 C17.1 12.2 19.8 14.9 31 16 C19.8 17.1 17.1 19.8 16 31 C14.9 19.8 12.2 17.1 1 16 C12.2 14.9 14.9 12.2 16 1 Z";
@@ -44,39 +45,6 @@ const BG_STARS: readonly TwinkleStar[] = Array.from({ length: 26 }, (_, i) => ({
   phase: i * 0.72,
 }));
 
-function draw4Star(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  r: number,
-  rot: number,
-  color: string,
-  alpha: number,
-  glow = 10,
-) {
-  if (r <= 0.2 || alpha <= 0.01) return;
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rot);
-  ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-  ctx.fillStyle = color;
-  ctx.shadowColor = "#f33ce9";
-  ctx.shadowBlur = glow;
-  ctx.beginPath();
-  const inner = r * 0.2;
-  for (let i = 0; i < 8; i++) {
-    const rad = i % 2 === 0 ? r : inner;
-    const a = (i * Math.PI) / 4;
-    const px = Math.cos(a) * rad;
-    const py = Math.sin(a) * rad;
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-}
-
 function getRelativeBox(
   card: HTMLElement,
   wrap: HTMLElement,
@@ -110,7 +78,7 @@ export function ProtonSpotlight() {
   const cometRef = useRef<HTMLDivElement | null>(null);
   const frameRef = useRef<HTMLDivElement | null>(null);
 
-  // 1) Diagonal Meteor Shower + Twinkling Starfield (pauses cleanly when offscreen)
+  // 1) Diagonal Meteor Shower + Twinkling Starfield (zero shadowBlur, pauses offscreen & on hidden tab)
   useEffect(() => {
     const stage = stageRef.current;
     const canvas = canvasRef.current;
@@ -124,11 +92,14 @@ export function ProtonSpotlight() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const starSprite = getStarSprite("#ffffff", "#f33ce9");
+
     let width = 0;
     let height = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let inView = false;
     let rafId: number | null = null;
+    let lastTime = 0;
     let tFrame = 0;
     const meteors: Meteor[] = [];
 
@@ -137,7 +108,7 @@ export function ProtonSpotlight() {
       if (rect.width <= 0 || rect.height <= 0) return;
       width = rect.width;
       height = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -158,39 +129,45 @@ export function ProtonSpotlight() {
       };
     };
 
-    const tick = () => {
-      if (!inView) {
+    const tick = (now: number) => {
+      if (!inView || document.hidden) {
         rafId = null;
         return;
       }
-      tFrame++;
+      const dt =
+        lastTime > 0 ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+      lastTime = now;
+      const step = dt * 60;
+      tFrame += step;
       ctx.clearRect(0, 0, width, height);
 
-      // Soft twinkling ambient starfield
-      for (const st of BG_STARS) {
-        const a =
-          0.16 + 0.45 * (0.5 + 0.5 * Math.sin(tFrame * 0.03 + st.phase));
-        draw4Star(
-          ctx,
-          st.rx * width,
-          st.ry * height,
-          st.r * 1.8,
-          0,
-          "#ffffff",
-          a,
-          4,
-        );
+      // Soft twinkling ambient starfield (stamped via cached offscreen sprite — zero shadowBlur!)
+      if (starSprite) {
+        for (const st of BG_STARS) {
+          const a =
+            0.16 + 0.45 * (0.5 + 0.5 * Math.sin(tFrame * 0.03 + st.phase));
+          stampStarSprite(
+            ctx,
+            starSprite,
+            st.rx * width,
+            st.ry * height,
+            st.r * 1.8,
+            0,
+            a,
+          );
+        }
       }
 
-      if (meteors.length < 4 && Math.random() < 0.035) {
+      if (meteors.length < 4 && Math.random() < 0.035 * step) {
         meteors.push(spawnMeteor());
       }
 
+      ctx.lineCap = "round";
       for (let i = meteors.length - 1; i >= 0; i--) {
         const m = meteors[i];
-        m.x += m.vx;
-        m.y += m.vy;
-        m.life -= m.decay;
+        m.x += m.vx * step;
+        m.y += m.vy * step;
+        m.life -= m.decay * step;
         if (m.life <= 0 || m.x < -160 || m.y > height + 80) {
           meteors.splice(i, 1);
           continue;
@@ -200,7 +177,8 @@ export function ProtonSpotlight() {
         const ty = m.y - (m.vy / mag) * m.len;
         const fade = Math.sin(m.life * Math.PI);
 
-        ctx.save();
+        // 2-pass aura + gradient core (zero shadowBlur!)
+        ctx.globalAlpha = 1;
         const grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
         grad.addColorStop(
           0,
@@ -215,21 +193,47 @@ export function ProtonSpotlight() {
           `rgba(156, 29, 240, ${(fade * 0.32).toFixed(3)})`,
         );
         grad.addColorStop(1, "rgba(156, 29, 240, 0)");
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 2.2;
-        ctx.lineCap = "round";
-        ctx.shadowColor = "#f33ce9";
-        ctx.shadowBlur = 12;
+
         ctx.beginPath();
         ctx.moveTo(m.x, m.y);
         ctx.lineTo(tx, ty);
+        ctx.strokeStyle = `rgba(243, 60, 233, ${(fade * 0.22).toFixed(3)})`;
+        ctx.lineWidth = 8;
         ctx.stroke();
-        ctx.restore();
 
-        draw4Star(ctx, m.x, m.y, m.size, tFrame * 0.04, "#ffffff", fade, 12);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        if (starSprite) {
+          stampStarSprite(
+            ctx,
+            starSprite,
+            m.x,
+            m.y,
+            m.size,
+            tFrame * 0.04,
+            fade,
+          );
+        }
       }
+      ctx.globalAlpha = 1;
 
       rafId = requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (inView && !document.hidden && rafId === null) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
     };
 
     const ro = new ResizeObserver(resize);
@@ -238,23 +242,29 @@ export function ProtonSpotlight() {
     const io = new IntersectionObserver(
       (entries) => {
         inView = entries.some((entry) => entry.isIntersecting);
-        if (inView && rafId === null) {
-          rafId = requestAnimationFrame(tick);
-        }
+        if (inView) startLoop();
+        else stopLoop();
       },
       { threshold: 0.05 },
     );
     io.observe(stage);
 
+    const onVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
     return () => {
       inView = false;
-      if (rafId !== null) cancelAnimationFrame(rafId);
+      stopLoop();
       ro.disconnect();
       io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
 
-  // 2) Horizontal Ignition Comet + 4-Metric Stagger Reveal (Exact Opsi 1)
+  // 2) Horizontal Ignition Comet + 4-Metric Stagger Reveal (Exact Opsi 1, GPU-only transform)
   useEffect(() => {
     const wrap = metricsWrapRef.current;
     const comet = cometRef.current;
@@ -279,19 +289,19 @@ export function ProtonSpotlight() {
         if (!entries.some((entry) => entry.isIntersecting)) return;
 
         if (comet) {
-          comet.animate(
+          const cometAnim = comet.animate(
             [
-              { left: "-24%", opacity: 0 },
+              { transform: "translate3d(0%, 0, 0)", opacity: 0 },
               { opacity: 1, offset: 0.12 },
               { opacity: 1, offset: 0.85 },
-              { left: "105%", opacity: 0 },
+              { transform: "translate3d(540%, 0, 0)", opacity: 0 },
             ],
             {
               duration: 760,
               easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-              fill: "forwards",
             },
           );
+          cometAnim.onfinish = () => cometAnim.cancel();
         }
 
         cards.forEach((card, idx) => {
@@ -338,7 +348,7 @@ export function ProtonSpotlight() {
     return () => io.disconnect();
   }, []);
 
-  // 3) Gliding Magnetic Star Frame + One-Way Diagonal Sheen on Hover
+  // 3) Gliding Magnetic Star Frame + One-Way Diagonal Sheen on Hover (GPU-only transform, zero WAAPI leak)
   useEffect(() => {
     const wrap = metricsWrapRef.current;
     const frame = frameRef.current;
@@ -362,11 +372,17 @@ export function ProtonSpotlight() {
       const sheen = card.querySelector<HTMLElement>("[data-proton-sheen]");
       if (!sheen) return;
       for (const anim of sheen.getAnimations()) anim.cancel();
-      sheen.animate([{ left: "-65%" }, { left: "135%" }], {
-        duration: 680,
-        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-        fill: "forwards",
-      });
+      const anim = sheen.animate(
+        [
+          { transform: "translate3d(0%, 0, 0) skewX(-20deg)" },
+          { transform: "translate3d(476%, 0, 0) skewX(-20deg)" },
+        ],
+        {
+          duration: 680,
+          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+        },
+      );
+      anim.onfinish = () => anim.cancel();
     };
 
     const handlePointerOver = (e: PointerEvent) => {
