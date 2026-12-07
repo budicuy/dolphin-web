@@ -130,33 +130,97 @@ section[id] {
   border-color: var(--invert-bg);
 }
 
-.tick {
+/* Scroll-Aware Section Corner Stars (Option 3 — Cross-Flare Beacon) */
+.corner-star-svg {
+  width: 15px;
+  height: 15px;
+  opacity: 0.28;
+  transform: scale(0.82);
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.32s ease,
+    filter 0.32s ease;
+}
+
+.corner-star-sm .corner-star-svg {
+  width: 11px;
+  height: 11px;
+}
+
+.corner-star-body {
+  fill: #f33ce9;
+  transition: fill 0.3s ease;
+}
+
+.corner-star-glint-h,
+.corner-star-glint-v {
   position: absolute;
-  width: 9px;
-  height: 9px;
   pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.tick::before,
-.tick::after {
-  content: "";
-  position: absolute;
-  background-color: var(--accent-magenta);
-  pointer-events: none;
+.corner-star-glint-h {
+  width: 68px;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f33ce9,
+    #ffffff,
+    #f33ce9,
+    transparent
+  );
+  box-shadow: 0 0 10px rgba(243, 60, 233, 0.9);
+  transform: scaleX(0.15);
 }
 
-.tick::before {
-  top: 4px;
-  left: 0;
-  width: 9px;
-  height: 1px;
+.corner-star-glint-v {
+  width: 1.5px;
+  height: 36px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #f33ce9,
+    #ffffff,
+    #f33ce9,
+    transparent
+  );
+  transform: scaleY(0.15);
 }
 
-.tick::after {
-  top: 0;
-  left: 4px;
-  width: 1px;
-  height: 9px;
+.corner-star-sm .corner-star-glint-h {
+  width: 40px;
+}
+
+.corner-star-sm .corner-star-glint-v {
+  height: 22px;
+}
+
+.section-star-zone:hover .corner-star-svg {
+  opacity: 1;
+  transform: scale(1.28);
+  filter: drop-shadow(0 0 12px rgba(243, 60, 233, 1));
+}
+
+.section-star-zone:hover .corner-star-body {
+  fill: #ffffff;
+}
+
+.section-star-zone:hover .corner-star-glint-h {
+  opacity: 0.95;
+  transform: scaleX(1);
+}
+
+.section-star-zone:hover .corner-star-glint-v {
+  opacity: 0.8;
+  transform: scaleY(1);
+}
+
+.section-star-zone:hover {
+  border-top-color: rgba(243, 60, 233, 0.38);
 }
 
 .section-fuchsia-wash {
@@ -796,7 +860,10 @@ section[id] {
   .logo-hero-is-docked .logo-part-warp,
   .logo-hero-is-docked .logo-part-warp-icon,
   .logo-nav-hidden,
-  .logo-nav-arrive {
+  .logo-nav-arrive,
+  .corner-star-svg,
+  .corner-star-glint-h,
+  .corner-star-glint-v {
     transition: none;
   }
 }

@@ -2,21 +2,17 @@
 
 import { ArrowDown, Check, Copy, GithubLogo } from "@phosphor-icons/react";
 import { motion } from "motion/react";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/providers/app-providers";
 import { scrollToSection } from "@/components/providers/smooth-scroll";
 import { AnimatedBrandLogo } from "@/components/ui/animated-brand-logo";
 import { ChapterBar } from "@/components/ui/chapter-bar";
+import { CornerStar } from "@/components/ui/corner-star";
 import { HeroDriftWall } from "@/components/ui/hero-drift-wall";
+import { SupportingGamesGrid } from "@/components/ui/supporting-games-grid";
 import { getDefaultInstallCommand } from "@/lib/install-commands";
-import {
-  blurRevealVariant,
-  staggerContainer,
-  viewportOnce,
-} from "@/lib/motion";
+import { blurRevealVariant } from "@/lib/motion";
 import type { ReleaseSummary } from "@/lib/releases";
-import { CATALOG_GAMES } from "@/lib/screenshots";
 
 export function HeroSection({ releases }: { releases: ReleaseSummary }) {
   const { dict } = useLocale();
@@ -165,17 +161,11 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
       {/* 01 Supporting Game — Full-Width 1280px Architectural Grid */}
       <div
         id="games"
-        className="section-fuchsia-wash scroll-mt-[49px] border-t border-line bg-bg-sunken"
+        className="section-star-zone section-fuchsia-wash scroll-mt-[49px] border-t border-line bg-bg-sunken"
       >
         <div className="relative mx-auto max-w-[1280px] border-x border-line bg-bg-sunken/85">
-          <span
-            aria-hidden="true"
-            className="tick -top-[5px] -left-[5px] z-40"
-          />
-          <span
-            aria-hidden="true"
-            className="tick -top-[5px] -right-[5px] z-40"
-          />
+          <CornerStar position="tl" />
+          <CornerStar position="tr" />
 
           <ChapterBar
             code={dict.games.chapterCode}
@@ -183,55 +173,8 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
             meta={dict.games.chapterMeta}
           />
 
-          {/* 8 Catalog Wide Cards (Sharp Architectural Grid) */}
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            className="grid grid-cols-1 gap-px bg-line sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {CATALOG_GAMES.map((game) => (
-              <motion.article
-                key={game.id}
-                variants={blurRevealVariant}
-                className="group relative aspect-[16/9] overflow-hidden rounded-none bg-bg transition-colors duration-200 hover:z-10 hover:ring-1 hover:ring-inset hover:ring-accent-ink"
-              >
-                <Image
-                  src={game.image}
-                  alt={game.title}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.05]"
-                />
-
-                {/* Bottom Readability Gradient */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07050c]/95 via-[#07050c]/35 to-transparent"
-                />
-
-                {/* Bottom Bar: Official Icon + Title */}
-                <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-3.5">
-                  <Image
-                    src={game.icon}
-                    alt=""
-                    width={40}
-                    height={40}
-                    className="h-9 w-9 shrink-0 rounded-md border border-white/15 bg-bg-sunken/80 object-cover shadow-md"
-                  />
-                  <div className="min-w-0">
-                    <h2 className="font-display truncate text-sm text-ink-strong sm:text-base">
-                      {game.title}
-                    </h2>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                      {game.publisher}
-                    </p>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </motion.div>
+          {/* 8 Catalog Wide Cards (Starlight Laser Scan + Gliding Magnetic Star Frame) */}
+          <SupportingGamesGrid />
         </div>
       </div>
     </section>

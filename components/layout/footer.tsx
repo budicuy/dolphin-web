@@ -4,6 +4,7 @@ import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useLocale } from "@/components/providers/app-providers";
 import { scrollToSection } from "@/components/providers/smooth-scroll";
+import { CornerStar } from "@/components/ui/corner-star";
 
 export function Footer() {
   const { dict } = useLocale();
@@ -18,21 +19,12 @@ export function Footer() {
   ] as const;
 
   return (
-    <footer className="section-fuchsia-wash border-t border-line bg-bg">
+    <footer className="section-star-zone section-fuchsia-wash border-t border-line bg-bg">
       <div className="relative mx-auto max-w-[1280px] border-x border-line">
-        <span aria-hidden="true" className="tick -top-[5px] -left-[5px] z-40" />
-        <span
-          aria-hidden="true"
-          className="tick -top-[5px] -right-[5px] z-40"
-        />
-        <span
-          aria-hidden="true"
-          className="tick -bottom-[5px] -left-[5px] z-40"
-        />
-        <span
-          aria-hidden="true"
-          className="tick -bottom-[5px] -right-[5px] z-40"
-        />
+        <CornerStar position="tl" />
+        <CornerStar position="tr" />
+        <CornerStar position="bl" />
+        <CornerStar position="br" />
         <div className="grid grid-cols-1 gap-px bg-line md:grid-cols-2 xl:grid-cols-4">
           <div className="bg-bg/85 p-6 md:p-8">
             <div className="flex items-center">
