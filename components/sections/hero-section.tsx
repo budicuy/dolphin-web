@@ -1,46 +1,27 @@
 "use client";
 
 import { ArrowDown, Check, Copy, GithubLogo } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/providers/app-providers";
 import { scrollToSection } from "@/components/providers/smooth-scroll";
+import { AnimatedBrandLogo } from "@/components/ui/animated-brand-logo";
+import { ChapterBar } from "@/components/ui/chapter-bar";
 import { HeroDriftWall } from "@/components/ui/hero-drift-wall";
 import { getDefaultInstallCommand } from "@/lib/install-commands";
-import { blurRevealVariant, SMOOTH_EASE } from "@/lib/motion";
+import {
+  blurRevealVariant,
+  staggerContainer,
+  viewportOnce,
+} from "@/lib/motion";
 import type { ReleaseSummary } from "@/lib/releases";
-import { HERO_GAMES } from "@/lib/screenshots";
+import { CATALOG_GAMES } from "@/lib/screenshots";
 
 export function HeroSection({ releases }: { releases: ReleaseSummary }) {
   const { dict } = useLocale();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [autoCycle, setAutoCycle] = useState(true);
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    if (!autoCycle) return;
-
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mediaQuery.matches) return;
-
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % HERO_GAMES.length);
-    }, 6000);
-
-    const handleMotionChange = () => {
-      if (mediaQuery.matches) {
-        clearInterval(timer);
-      }
-    };
-
-    mediaQuery.addEventListener("change", handleMotionChange);
-    return () => {
-      clearInterval(timer);
-      mediaQuery.removeEventListener("change", handleMotionChange);
-    };
-  }, [autoCycle]);
 
   useEffect(() => {
     return () => {
@@ -50,14 +31,15 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
     };
   }, []);
 
-  const activeGame = HERO_GAMES[activeIndex] ?? HERO_GAMES[0];
   const launcherVersion =
     releases.hasStableRelease && releases.launcherStable
       ? releases.launcherStable
       : releases.launcherRolling;
 
   const handleCopyCommand = async () => {
-    const command = getDefaultInstallCommand(releases.hasStableRelease);
+    const origin =
+      typeof window !== "undefined" ? window.location.origin : undefined;
+    const command = getDefaultInstallCommand(releases.hasStableRelease, origin);
     try {
       await navigator.clipboard.writeText(command);
       setCopied(true);
@@ -73,34 +55,21 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
     }
   };
 
-  const handleSelectGame = (index: number) => {
-    setActiveIndex(index);
-    setAutoCycle(false);
-  };
-
   return (
-    <section
-      id="hero"
-      className="relative overflow-x-clip border-b border-line"
-    >
+    <section id="hero" className="relative overflow-x-clip">
       {/* Top Full-Bleed Wide Drift Wall Stage */}
-      <div className="relative flex min-h-[72svh] flex-col">
+      <div className="relative flex min-h-[calc(100dvh-49px)] flex-col">
         <HeroDriftWall />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center border-x border-line px-6 py-16 md:px-10 md:py-24">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col items-center justify-center px-6 pt-8 pb-20 text-center md:px-10 md:pt-10 md:pb-28">
           <motion.div
             variants={blurRevealVariant}
             initial="hidden"
             animate="visible"
-            className="relative max-w-3xl"
+            className="relative mx-auto flex w-full max-w-3xl flex-col items-center text-center"
           >
-            <div
-              aria-hidden="true"
-              className="hero-halo pointer-events-none absolute -inset-6 -z-10 bg-bg/55"
-            />
-
             {/* Live Mono Status Strip */}
-            <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 border border-line bg-bg/85 px-3 py-1.5 hud-label">
+            <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 border border-line bg-bg/85 px-3 py-1.5 hud-label">
               <span
                 aria-hidden="true"
                 className="h-1.5 w-1.5 shrink-0 bg-accent-magenta"
@@ -111,14 +80,11 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
                 rel="noopener noreferrer"
                 className="text-ink-strong transition-colors hover:text-accent-ink"
               >
-                {!releases.hasStableRelease &&
-                launcherVersion.toLowerCase() === "rolling"
-                  ? dict.hero.statusRolling
-                  : `${
-                      releases.hasStableRelease
-                        ? dict.hero.statusStable
-                        : dict.hero.statusRolling
-                    } · ${launcherVersion}`}
+                {`${
+                  releases.hasStableRelease
+                    ? dict.hero.statusStable
+                    : dict.hero.statusRolling
+                } ${launcherVersion}`}
               </a>
               <span aria-hidden="true" className="text-faint">
                 ·
@@ -131,36 +97,25 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
               >
                 {dict.hero.statusProtonPrefix} {releases.protonVersion}
               </a>
-              <span aria-hidden="true" className="text-faint">
-                ·
-              </span>
-              <span className="text-faint">{dict.hero.statusRuntime}</span>
             </div>
 
-            {/* Horizontal Brand Logo */}
-            <div className="mt-7">
-              <Image
-                src="/images/brand/logo-horizontal.png"
-                alt="Dolphin Launcher"
-                width={704}
-                height={264}
-                priority
-                className="h-auto w-[280px] object-contain object-left sm:w-[390px] md:w-[480px]"
-              />
+            {/* Animated Horizontal Brand Logo (Star-Eye Flare + 3D Unfold) */}
+            <div className="mt-5 flex justify-center">
+              <AnimatedBrandLogo className="mx-auto w-[250px] sm:w-[330px] md:w-[400px]" />
             </div>
 
             {/* Concise Declarative H1 */}
-            <h1 className="font-display mt-3 max-w-2xl text-2xl text-ink sm:text-3xl md:text-4xl">
+            <h1 className="font-display mx-auto mt-4 max-w-4xl text-3xl leading-[1.08] text-ink-strong sm:text-4xl md:text-5xl">
               {dict.hero.title}
             </h1>
 
             {/* 1 Concrete Sentence */}
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               {dict.hero.subtitle}
             </p>
 
             {/* 2 Sharp Action Buttons */}
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={handleCopyCommand}
@@ -193,7 +148,7 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
             </div>
 
             {/* Micro-link to #install */}
-            <div>
+            <div className="flex justify-center">
               <button
                 type="button"
                 onClick={() => scrollToSection("install")}
@@ -207,84 +162,76 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
         </div>
       </div>
 
-      {/* Bottom Full-Width 1280px Architectural App Frame */}
-      <div className="border-t border-line bg-bg-sunken">
-        <div className="relative mx-auto max-w-[1280px] border-x border-line bg-bg-sunken">
-          <span aria-hidden="true" className="tick -top-[5px] -left-[5px]" />
-          <span aria-hidden="true" className="tick -top-[5px] -right-[5px]" />
-          <span aria-hidden="true" className="tick -bottom-[5px] -left-[5px]" />
+      {/* 01 Supporting Game — Full-Width 1280px Architectural Grid */}
+      <div
+        id="games"
+        className="section-fuchsia-wash scroll-mt-[49px] border-t border-line bg-bg-sunken"
+      >
+        <div className="relative mx-auto max-w-[1280px] border-x border-line bg-bg-sunken/85">
           <span
             aria-hidden="true"
-            className="tick -bottom-[5px] -right-[5px]"
+            className="tick -top-[5px] -left-[5px] z-40"
+          />
+          <span
+            aria-hidden="true"
+            className="tick -top-[5px] -right-[5px] z-40"
           />
 
-          {/* 4-Cell Game Switcher */}
-          <div
-            role="tablist"
-            aria-label="Featured games"
-            className="grid grid-cols-2 gap-px border-b border-line bg-line sm:grid-cols-4"
-          >
-            {HERO_GAMES.map((game, index) => {
-              const isActive = index === activeIndex;
-              const code = String(index + 1).padStart(2, "0");
-              return (
-                <button
-                  key={game.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => handleSelectGame(index)}
-                  className={`flex items-center gap-2.5 border-t-2 px-4 py-3 text-left hud-label transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink ${
-                    isActive
-                      ? "border-t-accent-ink bg-bg-raised text-ink-strong"
-                      : "border-t-transparent bg-bg-sunken text-muted hover:bg-bg hover:text-ink-strong"
-                  }`}
-                >
-                  <span className="text-accent-ink">{code}</span>
-                  <span className="truncate">{game.title}</span>
-                </button>
-              );
-            })}
-          </div>
+          <ChapterBar
+            code={dict.games.chapterCode}
+            title={dict.games.chapterTitle}
+            meta={dict.games.chapterMeta}
+          />
 
-          {/* 16:9 1600x900 WebP Stage */}
-          <div className="relative aspect-video w-full overflow-hidden bg-bg-sunken">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={activeGame.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25, ease: SMOOTH_EASE }}
-                className="absolute inset-0"
+          {/* 8 Catalog Wide Cards (Sharp Architectural Grid) */}
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="grid grid-cols-1 gap-px bg-line sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {CATALOG_GAMES.map((game) => (
+              <motion.article
+                key={game.id}
+                variants={blurRevealVariant}
+                className="group relative aspect-[16/9] overflow-hidden rounded-none bg-bg transition-colors duration-200 hover:z-10 hover:ring-1 hover:ring-inset hover:ring-accent-ink"
               >
                 <Image
-                  src={activeGame.image}
-                  alt={`${activeGame.title} | Dolphin Launcher`}
-                  width={1600}
-                  height={900}
-                  priority={activeIndex === 0}
-                  sizes="(max-width: 1280px) 100vw, 1280px"
-                  className="h-full w-full object-cover"
+                  src={game.image}
+                  alt={game.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.05]"
                 />
-              </motion.div>
-            </AnimatePresence>
-          </div>
 
-          {/* Technical Footer Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 md:px-6">
-            <span className="hud-label text-faint">
-              {dict.hero.frameTechBar}
-            </span>
-            <span className="hud-label flex items-center gap-2 text-ink-strong">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 shrink-0"
-                style={{ backgroundColor: activeGame.accent }}
-              />
-              <span>{activeGame.title}</span>
-            </span>
-          </div>
+                {/* Bottom Readability Gradient */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07050c]/95 via-[#07050c]/35 to-transparent"
+                />
+
+                {/* Bottom Bar: Official Icon + Title */}
+                <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-3.5">
+                  <Image
+                    src={game.icon}
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="h-9 w-9 shrink-0 rounded-md border border-white/15 bg-bg-sunken/80 object-cover shadow-md"
+                  />
+                  <div className="min-w-0">
+                    <h2 className="font-display truncate text-sm text-ink-strong sm:text-base">
+                      {game.title}
+                    </h2>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                      {game.publisher}
+                    </p>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </motion.div>
         </div>
       </div>
     </section>

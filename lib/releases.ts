@@ -10,10 +10,10 @@ export interface ReleaseSummary {
 }
 
 export const DEFAULT_RELEASE_SUMMARY: ReleaseSummary = {
-  launcherRolling: "0.1.0-rolling",
+  launcherRolling: "v0.8.0",
   launcherStable: null,
   hasStableRelease: false,
-  protonVersion: "v11.0-20261129",
+  protonVersion: "v0.1.6",
   launcherReleaseUrl: "https://github.com/budicuy/dolphin-launcher/releases",
   protonReleaseUrl: "https://github.com/budicuy/dolphin-proton/releases/latest",
 };
@@ -32,7 +32,11 @@ const GITHUB_HEADERS = {
 
 export async function getLiveReleaseSummary(): Promise<ReleaseSummary> {
   "use cache";
-  cacheLife("hours");
+  cacheLife({
+    stale: 1800,
+    revalidate: 1800,
+    expire: 1800,
+  });
 
   try {
     const [launcherResult, protonResult] = await Promise.allSettled([

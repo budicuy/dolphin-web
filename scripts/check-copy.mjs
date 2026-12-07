@@ -36,13 +36,13 @@ const BANNED_TERMS = [
 const DEAD_KEYS = ["finalCta", "releaseBadges"];
 const EXPECTED_CHAPTER_IDS = [
   "hero",
+  "games",
   "interface",
   "engine",
-  "games",
   "proton",
   "install",
 ];
-const REQUIRED_PROTON_VALUES = ["3.1.1", "3.1", "NTSYNC", "2.35"];
+const REQUIRED_PROTON_VALUES = ["DXVK", "ThinLTO", "NTSYNC", "2.35"];
 
 function collectStrings(node, path = "root", out = []) {
   if (typeof node === "string") {
@@ -185,19 +185,19 @@ function assertTechnicalFacts(dict, lang) {
   );
 
   assert.equal(
-    dict.tour?.chapterCode,
+    dict.games?.chapterCode,
     "01",
-    `[${lang}] tour.chapterCode must be "01"`,
+    `[${lang}] games.chapterCode must be "01"`,
+  );
+  assert.equal(
+    dict.tour?.chapterCode,
+    "02",
+    `[${lang}] tour.chapterCode must be "02"`,
   );
   assert.equal(
     dict.bento?.chapterCode,
-    "02",
-    `[${lang}] bento.chapterCode must be "02"`,
-  );
-  assert.equal(
-    dict.games?.chapterCode,
     "03",
-    `[${lang}] games.chapterCode must be "03"`,
+    `[${lang}] bento.chapterCode must be "03"`,
   );
   assert.equal(
     dict.protonSpotlight?.chapterCode,

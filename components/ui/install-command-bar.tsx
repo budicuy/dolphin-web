@@ -8,7 +8,11 @@ import {
 } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/providers/app-providers";
-import { INSTALL_COMMANDS, type InstallChannel } from "@/lib/install-commands";
+import {
+  buildInstallCommand,
+  DEFAULT_SITE_ORIGIN,
+  type InstallChannel,
+} from "@/lib/install-commands";
 
 export function InstallCommandBar({
   hasStableRelease,
@@ -17,10 +21,12 @@ export function InstallCommandBar({
 }) {
   const { dict } = useLocale();
   const [channel, setChannel] = useState<InstallChannel>("rolling");
+  const [origin, setOrigin] = useState<string>(DEFAULT_SITE_ORIGIN);
   const [copied, setCopied] = useState(false);
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    setOrigin(window.location.origin);
     return () => {
       if (resetTimerRef.current) {
         clearTimeout(resetTimerRef.current);
@@ -29,7 +35,7 @@ export function InstallCommandBar({
   }, []);
 
   const isStableDisabled = channel === "stable" && !hasStableRelease;
-  const command = INSTALL_COMMANDS[channel];
+  const command = buildInstallCommand(channel, origin);
 
   const handleChannelChange = (nextChannel: InstallChannel) => {
     setChannel(nextChannel);
@@ -111,7 +117,7 @@ export function InstallCommandBar({
           ) : (
             <span className="hud-label hidden items-center gap-1.5 text-faint sm:inline-flex">
               <TerminalWindow size={14} aria-hidden="true" />
-              SH · X86_64 · NO SUDO
+              SH · X86_64
             </span>
           )}
         </div>

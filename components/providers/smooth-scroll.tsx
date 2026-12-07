@@ -11,15 +11,30 @@ export function scrollToSection(id: string): void {
   const target = document.getElementById(cleanId);
   if (!target) return;
 
+  const maxScroll = Math.max(
+    0,
+    document.documentElement.scrollHeight - window.innerHeight,
+  );
+  const targetY =
+    cleanId === "hero"
+      ? 0
+      : Math.max(
+          0,
+          Math.min(
+            maxScroll,
+            target.getBoundingClientRect().top + window.scrollY - 49,
+          ),
+        );
+
   if (lenisInstance) {
-    lenisInstance.scrollTo(target, { offset: -49 });
+    lenisInstance.scrollTo(targetY);
     return;
   }
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  target.scrollIntoView({
+  window.scrollTo({
+    top: targetY,
     behavior: reduced ? "auto" : "smooth",
-    block: "start",
   });
 }
 

@@ -29,34 +29,70 @@ export interface SupportedGameItem {
   tags: string[];
 }
 
-export const HERO_GAMES: HeroGameItem[] = [
+export interface CatalogGameCard {
+  id: string;
+  title: string;
+  publisher: string;
+  icon: string;
+  image: string;
+}
+
+export const CATALOG_GAMES: CatalogGameCard[] = [
   {
     id: "genshin",
     title: "Genshin Impact",
-    shortTitle: "Genshin",
-    image: "/images/screenshots/classic-home-genshin.webp",
-    accent: "#8F55F5",
+    publisher: "HoYoverse",
+    icon: "/images/catalog/icons/genshin.webp",
+    image: "/images/catalog/bg/genshin.webp",
   },
   {
     id: "hsr",
     title: "Honkai: Star Rail",
-    shortTitle: "Star Rail",
-    image: "/images/screenshots/classic-home-hsr.webp",
-    accent: "#A020F0",
-  },
-  {
-    id: "wuwa",
-    title: "Wuthering Waves",
-    shortTitle: "Wuthering Waves",
-    image: "/images/screenshots/classic-home-wuwa.webp",
-    accent: "#38BDF8",
+    publisher: "HoYoverse",
+    icon: "/images/catalog/icons/hsr.webp",
+    image: "/images/catalog/bg/hsr.webp",
   },
   {
     id: "zzz",
     title: "Zenless Zone Zero",
-    shortTitle: "ZZZ",
-    image: "/images/screenshots/classic-home-zzz.webp",
-    accent: "#F030D0",
+    publisher: "HoYoverse",
+    icon: "/images/catalog/icons/zzz.webp",
+    image: "/images/catalog/bg/zzz.webp",
+  },
+  {
+    id: "wuwa",
+    title: "Wuthering Waves",
+    publisher: "Kuro Games",
+    icon: "/images/catalog/icons/wuwa.webp",
+    image: "/images/catalog/bg/wuwa.webp",
+  },
+  {
+    id: "hi3",
+    title: "Honkai Impact 3rd",
+    publisher: "HoYoverse",
+    icon: "/images/catalog/icons/hi3.webp",
+    image: "/images/catalog/bg/hi3.webp",
+  },
+  {
+    id: "pgr",
+    title: "Punishing: Gray Raven",
+    publisher: "Kuro Games",
+    icon: "/images/catalog/icons/pgr.webp",
+    image: "/images/catalog/bg/pgr.webp",
+  },
+  {
+    id: "endfield",
+    title: "Arknights: Endfield",
+    publisher: "Gryphline",
+    icon: "/images/catalog/icons/endfield.webp",
+    image: "/images/catalog/bg/endfield.webp",
+  },
+  {
+    id: "nte",
+    title: "Neverness to Everness",
+    publisher: "Hotta Studio",
+    icon: "/images/catalog/icons/nte.webp",
+    image: "/images/catalog/bg/nte.webp",
   },
 ];
 
@@ -64,81 +100,21 @@ export const TOUR_SLIDES: TourSlide[] = [
   {
     id: "classic-home",
     mode: "classic",
-    image: "/images/screenshots/classic-home-wuwa.webp",
+    image: "/images/screenshots/classic-desktop-v08.webp",
     pins: [
-      { id: "sidebar", number: 1, xPercent: 5, yPercent: 28 },
-      { id: "island", number: 2, xPercent: 59.5, yPercent: 8.5 },
-      { id: "play-bar", number: 3, xPercent: 88, yPercent: 89.5 },
-    ],
-  },
-  {
-    id: "classic-island",
-    mode: "classic",
-    image: "/images/screenshots/classic-island-menu.webp",
-    pins: [
-      { id: "island-tabs", number: 1, xPercent: 69.5, yPercent: 10.5 },
-      { id: "queue-pills", number: 2, xPercent: 50, yPercent: 15.5 },
-      { id: "throughput", number: 3, xPercent: 50, yPercent: 25 },
-    ],
-  },
-  {
-    id: "classic-download",
-    mode: "classic",
-    image: "/images/screenshots/classic-download-wizard.webp",
-    pins: [
-      { id: "import-toggle", number: 1, xPercent: 67.5, yPercent: 32.5 },
-      { id: "prefix-path", number: 2, xPercent: 68, yPercent: 51.5 },
-      { id: "voice-packs", number: 3, xPercent: 67.5, yPercent: 67 },
-    ],
-  },
-  {
-    id: "classic-settings",
-    mode: "classic",
-    image: "/images/screenshots/classic-global-settings.webp",
-    pins: [
-      { id: "prefix-dir", number: 1, xPercent: 68.5, yPercent: 20.5 },
-      { id: "proton-runner", number: 2, xPercent: 68.5, yPercent: 31 },
-      { id: "prefix-mgmt", number: 3, xPercent: 68.5, yPercent: 48 },
-    ],
-  },
-  {
-    id: "classic-game-settings",
-    mode: "classic",
-    image: "/images/screenshots/classic-game-settings.webp",
-    pins: [
-      { id: "tabs-nav", number: 1, xPercent: 52, yPercent: 35.5 },
-      { id: "shader-isolation", number: 2, xPercent: 72.5, yPercent: 45 },
-      { id: "shader-cap", number: 3, xPercent: 72.5, yPercent: 58.8 },
+      { id: "sidebar", number: 1, xPercent: 5, yPercent: 32 },
+      { id: "global-hud", number: 2, xPercent: 89, yPercent: 8 },
+      { id: "play-bar", number: 3, xPercent: 88, yPercent: 91 },
     ],
   },
   {
     id: "gamepad-home",
     mode: "gamepad",
-    image: "/images/screenshots/gamepad-home.webp",
+    image: "/images/screenshots/gamepad-console-v08.webp",
     pins: [
-      { id: "top-hud", number: 1, xPercent: 84, yPercent: 8.5 },
-      { id: "carousel", number: 2, xPercent: 76, yPercent: 83.5 },
-      { id: "key-hints", number: 3, xPercent: 67.5, yPercent: 90.5 },
-    ],
-  },
-  {
-    id: "gamepad-detail",
-    mode: "gamepad",
-    image: "/images/screenshots/gamepad-detail.webp",
-    pins: [
-      { id: "play-status", number: 1, xPercent: 45.5, yPercent: 51 },
-      { id: "detail-tabs", number: 2, xPercent: 70.5, yPercent: 57 },
-      { id: "metadata-langs", number: 3, xPercent: 70.5, yPercent: 86 },
-    ],
-  },
-  {
-    id: "gamepad-settings",
-    mode: "gamepad",
-    image: "/images/screenshots/gamepad-settings.webp",
-    pins: [
-      { id: "settings-nav", number: 1, xPercent: 6.5, yPercent: 34 },
-      { id: "gamepad-toggles", number: 2, xPercent: 48, yPercent: 18 },
-      { id: "after-launch", number: 3, xPercent: 48, yPercent: 58 },
+      { id: "top-hud", number: 1, xPercent: 89, yPercent: 8 },
+      { id: "carousel", number: 2, xPercent: 45, yPercent: 78 },
+      { id: "guide-bar", number: 3, xPercent: 76, yPercent: 91 },
     ],
   },
 ];
@@ -147,26 +123,26 @@ export const SUPPORTED_GAMES: SupportedGameItem[] = [
   {
     id: "genshin",
     title: "Genshin Impact",
-    image: "/images/screenshots/classic-home-genshin.webp",
-    tags: ["DXVK 3.1.1", "Direct CDN", "Controller"],
+    image: "/images/catalog/bg/genshin.webp",
+    tags: ["DXVK 3.2", "Direct CDN", "Controller"],
   },
   {
     id: "hsr",
     title: "Honkai: Star Rail",
-    image: "/images/screenshots/classic-home-hsr.webp",
+    image: "/images/catalog/bg/hsr.webp",
     tags: ["Dolphin Proton", "Voice Packs", "Wayland"],
   },
   {
     id: "wuwa",
     title: "Wuthering Waves",
-    image: "/images/screenshots/classic-home-wuwa.webp",
-    tags: ["Shader Cache", "GameMode", "60fps+"],
+    image: "/images/catalog/bg/wuwa.webp",
+    tags: ["Shader Cache", "GameMode", "MangoHud"],
   },
   {
     id: "zzz",
     title: "Zenless Zone Zero",
-    image: "/images/screenshots/classic-home-zzz.webp",
-    tags: ["VKD3D-Proton", "Import Disk", "Gamepad UI"],
+    image: "/images/catalog/bg/zzz.webp",
+    tags: ["VKD3D-Proton 3.2", "Import Disk", "Gamepad UI"],
   },
 ];
 

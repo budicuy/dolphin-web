@@ -1,11 +1,17 @@
 export type InstallChannel = "rolling" | "stable";
 
-export const INSTALL_COMMANDS: Record<InstallChannel, string> = {
-  rolling:
-    "curl -fsSL https://raw.githubusercontent.com/budicuy/dolphin-launcher/main/scripts/install.sh | sh -s -- --channel rolling",
-  stable:
-    "curl -fsSL https://raw.githubusercontent.com/budicuy/dolphin-launcher/main/scripts/install.sh | sh",
-};
+export const DEFAULT_SITE_ORIGIN = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://dolphinlauncher.com"
+).replace(/\/+$/, "");
+
+export function buildInstallCommand(
+  channel: InstallChannel,
+  origin: string = DEFAULT_SITE_ORIGIN,
+): string {
+  const base = origin.replace(/\/+$/, "");
+  const channelFlag = channel === "stable" ? "stable" : "beta";
+  return `curl -fsSL ${base}/install.sh | sh -s -- --channel ${channelFlag}`;
+}
 
 export const UNINSTALL_COMMAND = "dolphin-launcher --uninstall";
 
@@ -15,6 +21,12 @@ export function getDefaultInstallChannel(
   return hasStableRelease ? "stable" : "rolling";
 }
 
-export function getDefaultInstallCommand(hasStableRelease: boolean): string {
-  return INSTALL_COMMANDS[getDefaultInstallChannel(hasStableRelease)];
+export function getDefaultInstallCommand(
+  hasStableRelease: boolean,
+  origin: string = DEFAULT_SITE_ORIGIN,
+): string {
+  return buildInstallCommand(
+    getDefaultInstallChannel(hasStableRelease),
+    origin,
+  );
 }

@@ -7,17 +7,12 @@ import { HeroSection } from "@/components/sections/hero-section";
 import { InstallFaq } from "@/components/sections/install-faq";
 import { ProtonSpotlight } from "@/components/sections/proton-spotlight";
 import { ScreenshotTour } from "@/components/sections/screenshot-tour";
-import { SupportedGames } from "@/components/sections/supported-games";
+import { LogoWarpController } from "@/components/ui/logo-warp-controller";
 import { DEFAULT_RELEASE_SUMMARY, getLiveReleaseSummary } from "@/lib/releases";
 
 async function LiveHero() {
   const releases = await getLiveReleaseSummary();
   return <HeroSection releases={releases} />;
-}
-
-async function LiveProtonSpotlight() {
-  const releases = await getLiveReleaseSummary();
-  return <ProtonSpotlight releases={releases} />;
 }
 
 async function LiveInstallFaq() {
@@ -29,7 +24,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <div className="flex flex-1 flex-col xl:pr-[60px]">
+      <div className="flex flex-1 flex-col xl:pr-[42px]">
         <main className="flex-1">
           <Suspense
             fallback={<HeroSection releases={DEFAULT_RELEASE_SUMMARY} />}
@@ -38,12 +33,7 @@ export default function Home() {
           </Suspense>
           <ScreenshotTour />
           <BentoFeatures />
-          <SupportedGames />
-          <Suspense
-            fallback={<ProtonSpotlight releases={DEFAULT_RELEASE_SUMMARY} />}
-          >
-            <LiveProtonSpotlight />
-          </Suspense>
+          <ProtonSpotlight />
           <Suspense
             fallback={<InstallFaq releases={DEFAULT_RELEASE_SUMMARY} />}
           >
@@ -53,6 +43,7 @@ export default function Home() {
         <Footer />
       </div>
       <ScrollRuler />
+      <LogoWarpController />
     </>
   );
 }

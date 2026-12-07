@@ -1,30 +1,37 @@
 import type { Metadata } from "next";
-import { Archivo, Geist_Mono, Instrument_Serif, Inter } from "next/font/google";
+import {
+  DM_Sans,
+  Outfit,
+  Playfair_Display,
+  Space_Mono,
+} from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
+import { StarCursor } from "@/components/ui/star-cursor";
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
-  weight: "variable",
-  axes: ["wdth"],
+  weight: ["500", "600", "700"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument",
+const playfairDisplay = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500"],
   style: ["normal", "italic"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const spaceMono = Space_Mono({
+  variable: "--font-space-mono",
   subsets: ["latin"],
+  weight: ["400", "700"],
 });
 
 const SITE_TITLE = "Dolphin Launcher | Native Linux Game Launcher";
@@ -33,7 +40,7 @@ const SITE_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://dolphin-launcher.org",
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://dolphinlauncher.com",
   ),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
@@ -43,10 +50,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/screenshots/classic-home-wuwa.webp",
+        url: "/images/screenshots/classic-desktop-v08.webp",
         width: 1600,
         height: 900,
-        alt: "Dolphin Launcher Classic Mode running Wuthering Waves on Linux",
+        alt: "Dolphin Launcher Classic Desktop Mode on Linux",
       },
     ],
   },
@@ -54,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/images/screenshots/classic-home-wuwa.webp"],
+    images: ["/images/screenshots/classic-desktop-v08.webp"],
   },
 };
 
@@ -62,10 +69,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${instrumentSerif.variable} ${inter.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${outfit.variable} ${playfairDisplay.variable} ${dmSans.variable} ${spaceMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full bg-bg text-ink font-sans selection:bg-accent/35 selection:text-ink-strong flex flex-col">
         <AppProviders>{children}</AppProviders>
+        <StarCursor />
       </body>
     </html>
   );

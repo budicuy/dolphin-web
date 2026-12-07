@@ -12,9 +12,9 @@ export function getDictionary(locale: Locale): SiteDictionary {
 }
 
 export type {
-  BentoCardCopy,
   ChapterId,
   FaqItemCopy,
+  FeatureItemCopy,
   GameId,
   GameItemCopy,
   InstallStepCopy,

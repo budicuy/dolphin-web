@@ -2,23 +2,15 @@ export type Locale = "en" | "id";
 
 export type TourMode = "classic" | "gamepad";
 
-export type TourSlideId =
-  | "classic-home"
-  | "classic-island"
-  | "classic-download"
-  | "classic-settings"
-  | "classic-game-settings"
-  | "gamepad-home"
-  | "gamepad-detail"
-  | "gamepad-settings";
+export type TourSlideId = "classic-home" | "gamepad-home";
 
 export type GameId = "genshin" | "hsr" | "wuwa" | "zzz";
 
 export type ChapterId =
   | "hero"
+  | "games"
   | "interface"
   | "engine"
-  | "games"
   | "proton"
   | "install";
 
@@ -40,12 +32,14 @@ export interface TourSlideCopy {
   pins: [TourPinCopy, TourPinCopy, TourPinCopy];
 }
 
-export interface BentoCardCopy {
+export interface FeatureItemCopy {
   code: string;
-  badge: string;
+  tag: string;
   title: string;
   description: string;
-  highlights: [string, string, string];
+  pills?: string[];
+  wide?: boolean;
+  comingSoon?: boolean;
 }
 
 export interface GameItemCopy {
@@ -64,6 +58,19 @@ export interface InstallStepCopy {
   step: string;
   title: string;
   description: string;
+}
+
+export interface RequirementItemCopy {
+  label: string;
+  value: string;
+  detail: string;
+}
+
+export interface DistroDepCommand {
+  id: string;
+  label: string;
+  command: string;
+  gpuNote: string;
 }
 
 export interface FaqItemCopy {
@@ -140,14 +147,10 @@ export interface SiteDictionary {
     titleAccent: string;
     titleTail: string;
     subtitle: string;
-    cards: {
-      proton: BentoCardCopy;
-      island: BentoCardCopy;
-      downloads: BentoCardCopy;
-      prefix: BentoCardCopy;
-      gamepad: BentoCardCopy;
-      distros: BentoCardCopy;
-    };
+    comingSoonBadge: string;
+    roadmapLabel: string;
+    items: FeatureItemCopy[];
+    roadmap: FeatureItemCopy[];
   };
   games: {
     chapterCode: string;
@@ -185,6 +188,16 @@ export interface SiteDictionary {
     titleLead: string;
     titleAccent: string;
     subtitle: string;
+    requirements: {
+      title: string;
+      recommendedLabel: string;
+      recommendedValue: string;
+      recommendedDetail: string;
+      specs: RequirementItemCopy[];
+      depsTitle: string;
+      depsNote: string;
+      distros: DistroDepCommand[];
+    };
     steps: [InstallStepCopy, InstallStepCopy, InstallStepCopy];
     uninstall: {
       label: string;
@@ -214,7 +227,7 @@ export interface SiteDictionary {
     launcherRepo: string;
     protonRepo: string;
     releasesLink: string;
-    specs: [string, string, string, string];
+    specs: string[];
     copyright: string;
     license: string;
   };
