@@ -199,28 +199,38 @@ section[id] {
   height: 22px;
 }
 
-.section-star-zone:hover .corner-star-svg {
-  opacity: 1;
-  transform: scale(1.28);
-  filter: drop-shadow(0 0 12px rgba(243, 60, 233, 1));
+.hover-only-fx {
+  display: none;
 }
 
-.section-star-zone:hover .corner-star-body {
-  fill: #ffffff;
-}
+@media (hover: hover) and (pointer: fine) {
+  .hover-only-fx {
+    display: block;
+  }
 
-.section-star-zone:hover .corner-star-glint-h {
-  opacity: 0.95;
-  transform: scaleX(1);
-}
+  .section-star-zone:hover .corner-star-svg {
+    opacity: 1;
+    transform: scale(1.28);
+    filter: drop-shadow(0 0 12px rgba(243, 60, 233, 1));
+  }
 
-.section-star-zone:hover .corner-star-glint-v {
-  opacity: 0.8;
-  transform: scaleY(1);
-}
+  .section-star-zone:hover .corner-star-body {
+    fill: #ffffff;
+  }
 
-.section-star-zone:hover {
-  border-top-color: rgba(243, 60, 233, 0.38);
+  .section-star-zone:hover .corner-star-glint-h {
+    opacity: 0.95;
+    transform: scaleX(1);
+  }
+
+  .section-star-zone:hover .corner-star-glint-v {
+    opacity: 0.8;
+    transform: scaleY(1);
+  }
+
+  .section-star-zone:hover {
+    border-top-color: rgba(243, 60, 233, 0.38);
+  }
 }
 
 .section-fuchsia-wash {

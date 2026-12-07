@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getStarSprite, stampStarSprite } from "@/lib/star-sprite";
 
 interface TrailPoint {
@@ -42,6 +42,7 @@ interface CrossSlash {
 }
 
 export function StarCursor() {
+  const [enabled, setEnabled] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const starRef = useRef<HTMLDivElement | null>(null);
 
@@ -53,9 +54,13 @@ export function StarCursor() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    if (!finePointer || reducedMotion) {
-      return;
+    if (finePointer && !reducedMotion) {
+      setEnabled(true);
     }
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
 
     const canvas = canvasRef.current;
     const starEl = starRef.current;
@@ -462,7 +467,9 @@ export function StarCursor() {
       document.removeEventListener("mouseleave", onMouseLeave);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <>

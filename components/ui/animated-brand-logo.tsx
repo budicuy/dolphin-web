@@ -245,7 +245,10 @@ export function AnimatedBrandLogo({ className = "" }: { className?: string }) {
     if (!wrapper || !stage) return;
 
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) return;
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    if (mq.matches || !finePointer) return;
 
     const handleMove = (e: PointerEvent) => {
       if (wrapper.dataset.docked === "true") return;

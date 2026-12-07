@@ -137,11 +137,16 @@ export function SupportingGamesGrid() {
     return () => io.disconnect();
   }, []);
 
-  // 2) Exact Opsi 3 Gliding Magnetic Star Frame + One-Way Diagonal Specular Sheen on Hover
+  // 2) Exact Opsi 3 Gliding Magnetic Star Frame + One-Way Diagonal Specular Sheen on Hover (desktop fine-pointer only)
   useEffect(() => {
     const wrap = wrapRef.current;
     const frame = frameRef.current;
     if (!wrap || !frame) return;
+
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    if (!finePointer) return;
 
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -216,7 +221,7 @@ export function SupportingGamesGrid() {
               src={game.image}
               alt={game.title}
               fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+              sizes="(max-width: 640px) 360px, (max-width: 1024px) 50vw, 320px"
               className="object-cover object-top transition-[transform,filter] duration-700 ease-out group-hover:scale-[1.07] group-hover:brightness-[1.08]"
             />
 
@@ -234,11 +239,11 @@ export function SupportingGamesGrid() {
               }}
             />
 
-            {/* Diagonal Specular Sheen (Exact Opsi 3 One-Way Sweep on Hover) */}
+            {/* Diagonal Specular Sheen (Exact Opsi 3 One-Way Sweep on Hover — desktop only) */}
             <span
               data-scan-sheen
               aria-hidden="true"
-              className="pointer-events-none absolute z-[8]"
+              className="hover-only-fx pointer-events-none absolute z-[8]"
               style={{
                 top: "-20%",
                 bottom: "-20%",
@@ -278,11 +283,11 @@ export function SupportingGamesGrid() {
         ))}
       </div>
 
-      {/* Gliding Magnetic Highlight Frame — 100% Exact Opsi 3 Colors, Border, Glow & Curve */}
+      {/* Gliding Magnetic Highlight Frame — 100% Exact Opsi 3 Colors, Border, Glow & Curve (desktop hover only) */}
       <div
         ref={frameRef}
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 z-20"
+        className="hover-only-fx pointer-events-none absolute top-0 left-0 z-20"
         style={{
           width: 0,
           height: 0,

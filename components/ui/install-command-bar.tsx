@@ -172,22 +172,28 @@ export function InstallCommandBar({
     if (!ctx) return;
 
     const starSprite = getStarSprite("#ffffff", "#f33ce9");
+    const isTouchMobile = !window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    const maxDpr = isTouchMobile ? 1 : 1.5;
+    const minFrameMs = isTouchMobile ? 32 : 0;
 
     let rafId = 0;
     let isVisible = false;
     let lastTime = 0;
+    let lastDraw = 0;
     let progress = 0;
     let rotPhase = 0;
     let cssW = 0;
     let cssH = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
 
     const syncCanvasSize = () => {
       const rect = canvas.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       cssW = rect.width;
       cssH = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       const targetW = Math.floor(cssW * dpr);
       const targetH = Math.floor(cssH * dpr);
       if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -205,9 +211,14 @@ export function InstallCommandBar({
         rafId = 0;
         return;
       }
+      if (minFrameMs > 0 && lastDraw > 0 && now - lastDraw < minFrameMs) {
+        rafId = window.requestAnimationFrame(renderFrame);
+        return;
+      }
+      lastDraw = now;
 
       const dt =
-        lastTime > 0 ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+        lastTime > 0 ? Math.min((now - lastTime) / 1000, 0.06) : 1 / 60;
       lastTime = now;
       const step = dt * 60;
       progress += 3.4 * step;

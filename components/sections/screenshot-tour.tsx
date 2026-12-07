@@ -165,11 +165,16 @@ export function ScreenshotTour() {
     return () => io.disconnect();
   }, []);
 
-  // 2) Gliding Dual-Mode Magnetic Star Frame + One-Way Diagonal Sheen (Exact Opsi 1)
+  // 2) Gliding Dual-Mode Magnetic Star Frame + One-Way Diagonal Sheen (Exact Opsi 1 — desktop hover only)
   useEffect(() => {
     const wrap = stageWrapRef.current;
     const frame = frameRef.current;
     if (!wrap || !frame) return;
+
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    if (!finePointer) return;
 
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -337,7 +342,7 @@ export function ScreenshotTour() {
                     <span
                       data-tour-sheen
                       aria-hidden="true"
-                      className="pointer-events-none absolute z-[8]"
+                      className="hover-only-fx pointer-events-none absolute z-[8]"
                       style={{
                         top: "-20%",
                         bottom: "-20%",
@@ -361,11 +366,11 @@ export function ScreenshotTour() {
             })}
           </div>
 
-          {/* Gliding Dual-Mode Magnetic Star Frame (Exact Opsi 1) */}
+          {/* Gliding Dual-Mode Magnetic Star Frame (Exact Opsi 1 — desktop hover only) */}
           <div
             ref={frameRef}
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 z-20"
+            className="hover-only-fx pointer-events-none absolute top-0 left-0 z-20"
             style={{
               width: 0,
               height: 0,

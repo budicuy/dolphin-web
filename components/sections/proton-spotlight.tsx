@@ -93,13 +93,21 @@ export function ProtonSpotlight() {
     if (!ctx) return;
 
     const starSprite = getStarSprite("#ffffff", "#f33ce9");
+    const isTouchMobile = !window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    const maxDpr = isTouchMobile ? 1 : 1.5;
+    const activeStars = isTouchMobile ? BG_STARS.slice(0, 13) : BG_STARS;
+    const maxMeteors = isTouchMobile ? 2 : 4;
+    const minFrameMs = isTouchMobile ? 32 : 0;
 
     let width = 0;
     let height = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     let inView = false;
     let rafId: number | null = null;
     let lastTime = 0;
+    let lastDraw = 0;
     let tFrame = 0;
     const meteors: Meteor[] = [];
 
@@ -108,7 +116,7 @@ export function ProtonSpotlight() {
       if (rect.width <= 0 || rect.height <= 0) return;
       width = rect.width;
       height = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -134,8 +142,13 @@ export function ProtonSpotlight() {
         rafId = null;
         return;
       }
+      if (minFrameMs > 0 && lastDraw > 0 && now - lastDraw < minFrameMs) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+      lastDraw = now;
       const dt =
-        lastTime > 0 ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+        lastTime > 0 ? Math.min((now - lastTime) / 1000, 0.06) : 1 / 60;
       lastTime = now;
       const step = dt * 60;
       tFrame += step;
@@ -143,7 +156,7 @@ export function ProtonSpotlight() {
 
       // Soft twinkling ambient starfield (stamped via cached offscreen sprite — zero shadowBlur!)
       if (starSprite) {
-        for (const st of BG_STARS) {
+        for (const st of activeStars) {
           const a =
             0.16 + 0.45 * (0.5 + 0.5 * Math.sin(tFrame * 0.03 + st.phase));
           stampStarSprite(
@@ -158,7 +171,7 @@ export function ProtonSpotlight() {
         }
       }
 
-      if (meteors.length < 4 && Math.random() < 0.035 * step) {
+      if (meteors.length < maxMeteors && Math.random() < 0.035 * step) {
         meteors.push(spawnMeteor());
       }
 
@@ -348,11 +361,16 @@ export function ProtonSpotlight() {
     return () => io.disconnect();
   }, []);
 
-  // 3) Gliding Magnetic Star Frame + One-Way Diagonal Sheen on Hover (GPU-only transform, zero WAAPI leak)
+  // 3) Gliding Magnetic Star Frame + One-Way Diagonal Sheen on Hover (desktop hover only)
   useEffect(() => {
     const wrap = metricsWrapRef.current;
     const frame = frameRef.current;
     if (!wrap || !frame) return;
+
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    if (!finePointer) return;
 
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -491,7 +509,7 @@ export function ProtonSpotlight() {
                   <span
                     data-proton-sheen
                     aria-hidden="true"
-                    className="pointer-events-none absolute z-[3]"
+                    className="hover-only-fx pointer-events-none absolute z-[3]"
                     style={{
                       top: "-20%",
                       bottom: "-20%",
@@ -515,11 +533,11 @@ export function ProtonSpotlight() {
               ))}
             </div>
 
-            {/* Gliding Magnetic Star Frame */}
+            {/* Gliding Magnetic Star Frame (desktop hover only) */}
             <div
               ref={frameRef}
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 z-20"
+              className="hover-only-fx pointer-events-none absolute top-0 left-0 z-20"
               style={{
                 width: 0,
                 height: 0,

@@ -116,6 +116,15 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
       observer.observe(wrap);
     }
 
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    if (!finePointer) {
+      return () => {
+        observer?.disconnect();
+      };
+    }
+
     let activeCard: HTMLElement | null = null;
 
     const positionFrame = (card: HTMLElement) => {
@@ -277,7 +286,7 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
                   <span
                     data-spec-sheen
                     aria-hidden="true"
-                    className="pointer-events-none absolute z-[3]"
+                    className="hover-only-fx pointer-events-none absolute z-[3]"
                     style={{
                       top: "-20%",
                       bottom: "-20%",
@@ -302,7 +311,7 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
             <div
               ref={specFrameRef}
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 z-20"
+              className="hover-only-fx pointer-events-none absolute top-0 left-0 z-20"
               style={{
                 width: 0,
                 height: 0,

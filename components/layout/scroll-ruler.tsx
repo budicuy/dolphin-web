@@ -86,6 +86,7 @@ function computeStarArcLengths(
 
 export function ScrollRuler() {
   const { dict } = useLocale();
+  const [isDesktopXl, setIsDesktopXl] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [boxSize, setBoxSize] = useState({ w: 41, h: 600 });
 
@@ -95,8 +96,18 @@ export function ScrollRuler() {
   const headWrapRef = useRef<HTMLSpanElement | null>(null);
   const headSvgRef = useRef<SVGSVGElement | null>(null);
 
+  // Only mount Constellation nav & observers on xl (>=1280px) desktop viewports
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1280px)");
+    const sync = () => setIsDesktopXl(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
   // Track exact pixel dimensions of <nav> so 1 SVG unit === 1 CSS pixel (zero stretch distortion!)
   useEffect(() => {
+    if (!isDesktopXl) return;
     const navEl = navRef.current;
     if (!navEl) return;
 
@@ -116,7 +127,7 @@ export function ScrollRuler() {
     const ro = new ResizeObserver(measure);
     ro.observe(navEl);
     return () => ro.disconnect();
-  }, []);
+  }, [isDesktopXl]);
 
   const pixelPoints = DELPHINUS_NORM.map((p) => ({
     x: p.rx * boxSize.w,
@@ -125,6 +136,7 @@ export function ScrollRuler() {
   const constellationPath = buildSmoothConstellationPath(pixelPoints);
 
   useEffect(() => {
+    if (!isDesktopXl) return;
     const glowEl = glowPathRef.current;
     const coreEl = corePathRef.current;
     const headWrap = headWrapRef.current;
@@ -281,7 +293,9 @@ export function ScrollRuler() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", handleResize);
     };
-  }, [dict.ruler.chapters, boxSize.w, boxSize.h]);
+  }, [isDesktopXl, dict.ruler.chapters, boxSize.w, boxSize.h]);
+
+  if (!isDesktopXl) return null;
 
   const handleJump = (id: ChapterId) => {
     scrollToSection(id);

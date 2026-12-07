@@ -179,8 +179,11 @@ export function HeroDriftWall() {
           transformOrigin: "center center",
         }}
       >
-        {DRIFT_ROWS.map((row) => (
-          <div key={row.key} className="shrink-0 overflow-hidden">
+        {DRIFT_ROWS.map((row, rowIdx) => (
+          <div
+            key={row.key}
+            className={`shrink-0 overflow-hidden ${rowIdx >= 4 ? "hidden md:block" : ""}`}
+          >
             <div
               className={`flex w-max gap-3 sm:gap-3.5 ${
                 row.direction === "left"
@@ -202,8 +205,9 @@ export function HeroDriftWall() {
                         src={poster.src}
                         alt=""
                         fill
-                        sizes="(max-width: 640px) 250px, (max-width: 768px) 310px, 360px"
-                        loading="eager"
+                        quality={55}
+                        sizes="(max-width: 640px) 180px, (max-width: 768px) 310px, 360px"
+                        loading={rowIdx < 4 ? "eager" : "lazy"}
                         className="object-cover object-top"
                       />
                     </div>

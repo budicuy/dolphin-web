@@ -346,8 +346,13 @@ export function BentoFeatures() {
     return () => io.disconnect();
   }, []);
 
-  // 2) Chromatic Magnetic Star Frame for Features Grid + Roadmap Strip
+  // 2) Chromatic Magnetic Star Frame for Features Grid + Roadmap Strip (desktop hover only)
   useEffect(() => {
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    if (!finePointer) return;
+
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -441,11 +446,11 @@ export function BentoFeatures() {
                     aria-hidden="true"
                     className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-65 transition-opacity duration-300 group-hover:opacity-100 ${accent.topBar}`}
                   />
-                  {/* One-Way Diagonal Specular Sheen */}
+                  {/* One-Way Diagonal Specular Sheen (desktop hover only) */}
                   <span
                     data-feat-sheen
                     aria-hidden="true"
-                    className="pointer-events-none absolute z-[3]"
+                    className="hover-only-fx pointer-events-none absolute z-[3]"
                     style={{
                       top: "-20%",
                       bottom: "-20%",
@@ -497,11 +502,11 @@ export function BentoFeatures() {
             })}
           </div>
 
-          {/* Chromatic Adaptive Gliding Star Frame (Features) */}
+          {/* Chromatic Adaptive Gliding Star Frame (Features — desktop hover only) */}
           <div
             ref={featFrameRef}
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 z-20"
+            className="hover-only-fx pointer-events-none absolute top-0 left-0 z-20"
             style={{
               width: 0,
               height: 0,
@@ -561,7 +566,7 @@ export function BentoFeatures() {
                     <span
                       data-feat-sheen
                       aria-hidden="true"
-                      className="pointer-events-none absolute z-[3]"
+                      className="hover-only-fx pointer-events-none absolute z-[3]"
                       style={{
                         top: "-20%",
                         bottom: "-20%",
@@ -597,11 +602,11 @@ export function BentoFeatures() {
               })}
             </div>
 
-            {/* Chromatic Adaptive Gliding Star Frame (Roadmap) */}
+            {/* Chromatic Adaptive Gliding Star Frame (Roadmap — desktop hover only) */}
             <div
               ref={roadFrameRef}
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 z-20"
+              className="hover-only-fx pointer-events-none absolute top-0 left-0 z-20"
               style={{
                 width: 0,
                 height: 0,
