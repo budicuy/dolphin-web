@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "biome check",
-    "format": "biome format --write",
+    "lint": "tsc --noEmit && biome check --write --unsafe",
     "sync:posters": "node scripts/sync-hero-posters.mjs"
   },
   "dependencies": {

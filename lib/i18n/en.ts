@@ -287,9 +287,9 @@ export const en: SiteDictionary = {
         detail: "Auto 3-tier sync (NTSYNC, FSYNC, ESYNC)",
       },
       {
-        label: "ARCHITECTURE",
-        value: "Native Rust",
-        detail: "Zero steam-runtime · Wine-CachyOS · glibc 2.35+",
+        label: "RUNNER WRAPPER",
+        value: "Rust Runner",
+        detail: "Zero Python & steam-runtime · Wine-CachyOS · glibc 2.35+",
       },
     ],
     repoCta: "Inspect budicuy/dolphin-proton",

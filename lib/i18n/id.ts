@@ -288,9 +288,9 @@ export const id: SiteDictionary = {
         detail: "Deteksi otomatis 3 tingkat (NTSYNC, FSYNC, ESYNC)",
       },
       {
-        label: "ARSITEKTUR",
-        value: "Native Rust",
-        detail: "Tanpa steam-runtime · Wine-CachyOS · glibc 2.35+",
+        label: "WRAPPER RUNNER",
+        value: "Rust Runner",
+        detail: "Tanpa Python & steam-runtime · Wine-CachyOS · glibc 2.35+",
       },
     ],
     repoCta: "Periksa budicuy/dolphin-proton",
