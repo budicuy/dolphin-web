@@ -158,7 +158,7 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
         </div>
       </div>
 
-      {/* 01 Supporting Game — Full-Width 1280px Architectural Grid */}
+      {/* 01 Supported Games — Full-Width 1280px Architectural Grid */}
       <div
         id="games"
         className="section-star-zone section-fuchsia-wash scroll-mt-[49px] border-t border-line bg-bg-sunken"
@@ -173,7 +173,7 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
             meta={dict.games.chapterMeta}
           />
 
-          {/* 8 Catalog Wide Cards (Starlight Laser Scan + Gliding Magnetic Star Frame) */}
+          {/* 10 Catalog Wide Cards (Starlight Laser Scan + Gliding Magnetic Star Frame) */}
           <SupportingGamesGrid />
         </div>
       </div>

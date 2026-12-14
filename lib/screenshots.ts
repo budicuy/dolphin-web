@@ -94,6 +94,20 @@ export const CATALOG_GAMES: CatalogGameCard[] = [
     icon: "/images/catalog/icons/nte.webp",
     image: "/images/catalog/bg/nte.webp",
   },
+  {
+    id: "silver_palace",
+    title: "Silver Palace",
+    publisher: "Elementa Games",
+    icon: "/images/catalog/icons/silver_palace.webp",
+    image: "/images/catalog/bg/silver_palace.webp",
+  },
+  {
+    id: "aniimo",
+    title: "Aniimo",
+    publisher: "Pawprint Studio",
+    icon: "/images/catalog/icons/aniimo.webp",
+    image: "/images/catalog/bg/aniimo.webp",
+  },
 ];
 
 export const TOUR_SLIDES: TourSlide[] = [

@@ -210,7 +210,7 @@ export function SupportingGamesGrid() {
 
   return (
     <div ref={wrapRef} className="relative">
-      <div className="grid grid-cols-1 gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-px bg-line lg:grid-cols-5">
         {CATALOG_GAMES.map((game) => (
           <article
             key={game.id}
@@ -262,19 +262,19 @@ export function SupportingGamesGrid() {
             />
 
             {/* Bottom Bar: Official Icon + Title */}
-            <div className="absolute inset-x-0 bottom-0 z-10 flex items-center gap-3 p-3.5">
+            <div className="absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 p-2 sm:gap-3 sm:p-3.5">
               <Image
                 src={game.icon}
                 alt=""
                 width={40}
                 height={40}
-                className="h-9 w-9 shrink-0 rounded-md border border-white/15 bg-bg-sunken/80 object-cover shadow-md transition-transform duration-300 group-hover:scale-105"
+                className="h-7 w-7 shrink-0 rounded-md border border-white/15 bg-bg-sunken/80 object-cover shadow-md transition-transform duration-300 group-hover:scale-105 sm:h-9 sm:w-9"
               />
               <div className="min-w-0">
-                <h2 className="font-display truncate text-sm text-ink-strong sm:text-base">
+                <h2 className="font-display truncate text-xs text-ink-strong sm:text-base">
                   {game.title}
                 </h2>
-                <p className="font-mono text-[10px] tracking-[0.12em] text-muted uppercase">
+                <p className="font-mono truncate text-[9px] tracking-[0.12em] text-muted uppercase sm:text-[10px]">
                   {game.publisher}
                 </p>
               </div>

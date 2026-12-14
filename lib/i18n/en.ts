@@ -5,7 +5,7 @@ export const en: SiteDictionary = {
     overview: "Overview",
     interface: "Interface",
     engine: "Features",
-    games: "Supporting Game",
+    games: "Supported Games",
     proton: "Proton",
     install: "Install",
     github: "GitHub",
@@ -15,7 +15,7 @@ export const en: SiteDictionary = {
   ruler: {
     chapters: [
       { id: "hero", code: "00", label: "Overview" },
-      { id: "games", code: "01", label: "Supporting Game" },
+      { id: "games", code: "01", label: "Supported Games" },
       { id: "interface", code: "02", label: "Interface" },
       { id: "engine", code: "03", label: "Features" },
       { id: "proton", code: "04", label: "Proton" },
@@ -223,8 +223,8 @@ export const en: SiteDictionary = {
   },
   games: {
     chapterCode: "01",
-    chapterTitle: "SUPPORTING GAME",
-    chapterMeta: "8 OFFICIAL TITLES",
+    chapterTitle: "SUPPORTED GAMES",
+    chapterMeta: "10 OFFICIAL TITLES",
     title: "Four worlds. One click.",
     subtitle:
       "Pre-configured official CDN pipelines, isolated Proton prefixes, and controller defaults for four flagship titles.",

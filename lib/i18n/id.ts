@@ -5,7 +5,7 @@ export const id: SiteDictionary = {
     overview: "Ringkasan",
     interface: "Antarmuka",
     engine: "Fitur",
-    games: "Supporting Game",
+    games: "Supported Games",
     proton: "Proton",
     install: "Pasang",
     github: "GitHub",
@@ -15,7 +15,7 @@ export const id: SiteDictionary = {
   ruler: {
     chapters: [
       { id: "hero", code: "00", label: "Ringkasan" },
-      { id: "games", code: "01", label: "Supporting Game" },
+      { id: "games", code: "01", label: "Supported Games" },
       { id: "interface", code: "02", label: "Antarmuka" },
       { id: "engine", code: "03", label: "Fitur" },
       { id: "proton", code: "04", label: "Proton" },
@@ -224,8 +224,8 @@ export const id: SiteDictionary = {
   },
   games: {
     chapterCode: "01",
-    chapterTitle: "SUPPORTING GAME",
-    chapterMeta: "8 JUDUL RESMI",
+    chapterTitle: "SUPPORTED GAMES",
+    chapterMeta: "10 JUDUL RESMI",
     title: "Empat dunia. Satu klik.",
     subtitle:
       "Pipeline CDN resmi siap pakai, prefix Proton terisolasi, dan konfigurasi kontroler bawaan untuk empat judul utama.",
