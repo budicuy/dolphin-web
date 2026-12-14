@@ -1,7 +1,7 @@
 export type InstallChannel = "rolling" | "stable";
 
 export const DEFAULT_SITE_ORIGIN = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://dolphinlauncher.com"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://dolphinlauncher.vercel.app"
 ).replace(/\/+$/, "");
 
 export function buildInstallCommand(

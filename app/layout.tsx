@@ -37,23 +37,45 @@ const spaceMono = Space_Mono({
 const SITE_TITLE = "Dolphin Launcher | Native Linux Game Launcher";
 const SITE_DESCRIPTION =
   "A native Rust + GPUI Linux game launcher with dual Classic and Gamepad modes, built-in Dolphin Proton, per-game Wine & prefix tuning, and live delta patching.";
+const OG_IMAGE_PATH = "/images/og-hero-v1.jpg";
+
+function resolveSiteOrigin(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) {
+    return explicit.replace(/\/+$/, "");
+  }
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) {
+    return `https://${vercelProd.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  }
+  const vercelUrl = process.env.VERCEL_URL?.trim();
+  if (vercelUrl) {
+    return `https://${vercelUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  }
+  return "https://dolphinlauncher.vercel.app";
+}
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://dolphinlauncher.com",
-  ),
+  metadataBase: new URL(resolveSiteOrigin()),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: "Dolphin Launcher",
+    locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/images/screenshots/classic-desktop-v08.webp",
-        width: 1600,
-        height: 900,
-        alt: "Dolphin Launcher Classic Desktop Mode on Linux",
+        url: OG_IMAGE_PATH,
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Dolphin Launcher — Native Linux Game Launcher",
       },
     ],
   },
@@ -61,7 +83,14 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/images/screenshots/classic-desktop-v08.webp"],
+    images: [
+      {
+        url: OG_IMAGE_PATH,
+        width: 1200,
+        height: 630,
+        alt: "Dolphin Launcher — Native Linux Game Launcher",
+      },
+    ],
   },
 };
 
