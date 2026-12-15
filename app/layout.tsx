@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 import { StarCursor } from "@/components/ui/star-cursor";
+import { resolveSiteOrigin } from "@/lib/site-origin";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -39,29 +40,70 @@ const SITE_DESCRIPTION =
   "A native Rust + GPUI Linux game launcher with dual Classic and Gamepad modes, built-in Dolphin Proton, per-game Wine & prefix tuning, and live delta patching.";
 const OG_IMAGE_PATH = "/images/og-hero-v1.jpg";
 
-function resolveSiteOrigin(): string {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (explicit) {
-    return explicit.replace(/\/+$/, "");
-  }
-  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (vercelProd) {
-    return `https://${vercelProd.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
-  }
-  const vercelUrl = process.env.VERCEL_URL?.trim();
-  if (vercelUrl) {
-    return `https://${vercelUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
-  }
-  return "https://dolphinlauncher.vercel.app";
-}
+const SITE_ORIGIN = resolveSiteOrigin();
+const GOOGLE_VERIFICATION =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || undefined;
+
+const SOFTWARE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Dolphin Launcher",
+  applicationCategory: "GameApplication",
+  operatingSystem: "Linux",
+  url: `${SITE_ORIGIN}/`,
+  downloadUrl: "https://github.com/budicuy/dolphin-launcher/releases",
+  image: `${SITE_ORIGIN}${OG_IMAGE_PATH}`,
+  description: SITE_DESCRIPTION,
+  license: "https://opensource.org/licenses/MIT",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+  sameAs: [
+    "https://github.com/budicuy/dolphin-launcher",
+    "https://github.com/budicuy/dolphin-proton",
+  ],
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL(resolveSiteOrigin()),
+  metadataBase: new URL(SITE_ORIGIN),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  keywords: [
+    "Dolphin Launcher",
+    "Linux game launcher",
+    "Dolphin Proton",
+    "Rust GPUI",
+    "Genshin Impact Linux",
+    "Honkai Star Rail Linux",
+    "Zenless Zone Zero Linux",
+    "Wuthering Waves Linux",
+    "Arknights Endfield Linux",
+    "Neverness to Everness Linux",
+    "Silver Palace Linux",
+    "Aniimo Linux",
+  ],
+  authors: [{ name: "Dolphin Launcher Contributors" }],
+  creator: "Dolphin Launcher",
+  category: "technology",
   alternates: {
     canonical: "/",
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  ...(GOOGLE_VERIFICATION
+    ? { verification: { google: GOOGLE_VERIFICATION } }
+    : {}),
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -101,6 +143,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${outfit.variable} ${playfairDisplay.variable} ${dmSans.variable} ${spaceMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full bg-bg text-ink font-sans selection:bg-accent/35 selection:text-ink-strong flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(SOFTWARE_JSON_LD),
+          }}
+        />
         <AppProviders>{children}</AppProviders>
         <StarCursor />
       </body>
