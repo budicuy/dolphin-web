@@ -544,7 +544,7 @@ export function BentoFeatures() {
         {/* Upcoming Modules Strip — 2 Full-Width Coming Soon Cards */}
         <div className="border-y border-line bg-bg-sunken">
           <div className="flex items-center justify-between border-b border-line px-5 py-2.5">
-            <span className="hud-label text-faint">{bento.roadmapLabel}</span>
+            <span className="hud-label text-muted">{bento.roadmapLabel}</span>
             <span className="hud-label text-accent-magenta">
               {bento.comingSoonBadge}
             </span>

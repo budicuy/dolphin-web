@@ -6,34 +6,38 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
   images: {
-    qualities: [55, 75],
+    qualities: [55, 65, 75],
+    minimumCacheTTL: 31536000,
   },
   async headers() {
     return [
       {
-        source: "/images/catalog/:path*",
+        source: "/(.*)",
         headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           {
-            key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=86400",
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
           },
         ],
       },
       {
-        source: "/images/brand/:path*",
+        source: "/images/:path*",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=86400",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },
       {
-        source: "/images/og-hero-v1.jpg",
+        source: "/favicon(.*)",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=86400",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },

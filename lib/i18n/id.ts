@@ -32,7 +32,7 @@ export const id: SiteDictionary = {
       "Mainkan Genshin Impact, Honkai: Star Rail, Wuthering Waves, Zenless Zone Zero, dan lainnya di Linux. Dibangun native dengan Rust + GPUI serta Dolphin Proton—tanpa beban Electron.",
     primaryCta: "Salin Perintah Pasang",
     primaryCtaCopied: "Perintah Tersalin",
-    secondaryCta: "Repositori GitHub",
+    secondaryCta: "Star on GitHub",
     allInstallOptions: "Semua opsi pemasangan",
     frameTechBar: "GPUI 1600×900 · DLVID001 · WAYLAND & X11",
   },

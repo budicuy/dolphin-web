@@ -65,7 +65,7 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
             className="relative mx-auto flex w-full max-w-3xl flex-col items-center text-center"
           >
             {/* Live Mono Status Strip */}
-            <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 border border-line bg-bg/85 px-3 py-1.5 hud-label">
+            <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border border-line bg-bg/85 px-3 py-1 hud-label">
               <span
                 aria-hidden="true"
                 className="h-1.5 w-1.5 shrink-0 bg-accent-magenta"
@@ -74,7 +74,7 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
                 href={releases.launcherReleaseUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-ink-strong transition-colors hover:text-accent-ink"
+                className="inline-flex min-h-[32px] items-center px-1.5 text-ink-strong transition-colors hover:text-accent-ink"
               >
                 {`${
                   releases.hasStableRelease
@@ -89,7 +89,7 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
                 href={releases.protonReleaseUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted transition-colors hover:text-accent-ink"
+                className="inline-flex min-h-[32px] items-center px-1.5 text-muted transition-colors hover:text-accent-ink"
               >
                 {dict.hero.statusProtonPrefix} {releases.protonVersion}
               </a>

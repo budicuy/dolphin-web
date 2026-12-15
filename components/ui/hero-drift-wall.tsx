@@ -230,6 +230,7 @@ export function HeroDriftWall() {
                         quality={55}
                         sizes="(max-width: 640px) 180px, (max-width: 768px) 310px, 360px"
                         loading={rowIdx < 4 ? "eager" : "lazy"}
+                        fetchPriority={rowIdx === 0 ? "high" : undefined}
                         className="object-cover object-top"
                       />
                     </div>

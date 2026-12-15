@@ -224,7 +224,8 @@ export function SupportingGamesGrid() {
               src={game.image}
               alt={game.title}
               fill
-              sizes="(max-width: 640px) 360px, (max-width: 1024px) 50vw, 320px"
+              quality={65}
+              sizes="(max-width: 640px) 48vw, (max-width: 1024px) 48vw, 260px"
               className="object-cover object-top transition-[transform,filter] duration-700 ease-out group-hover:scale-[1.07] group-hover:brightness-[1.08]"
             />
 
