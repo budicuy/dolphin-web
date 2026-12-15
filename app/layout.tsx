@@ -39,7 +39,7 @@ const spaceMono = Space_Mono({
 const SITE_TITLE = "Dolphin Launcher — Linux Anime Game Launcher";
 const SITE_DESCRIPTION =
   "Native Rust + GPUI Linux game launcher with Dolphin Proton, Classic & Gamepad modes, and direct support for Genshin, HSR, WuWa, ZZZ, HI3 & more.";
-const OG_IMAGE_PATH = "/images/og-hero-v1.jpg";
+const OG_IMAGE_PATH = "/images/og-hero-v2.jpg";
 
 const SITE_ORIGIN = resolveSiteOrigin();
 const GOOGLE_VERIFICATION =
