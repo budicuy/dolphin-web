@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 import { StarCursor } from "@/components/ui/star-cursor";
+import { en } from "@/lib/i18n/en";
 import { resolveSiteOrigin } from "@/lib/site-origin";
 import "./globals.css";
 
@@ -35,51 +36,124 @@ const spaceMono = Space_Mono({
   weight: ["400", "700"],
 });
 
-const SITE_TITLE = "Dolphin Launcher | Native Linux Game Launcher";
+const SITE_TITLE = "Dolphin Launcher — Linux Anime Game Launcher";
 const SITE_DESCRIPTION =
-  "A native Rust + GPUI Linux game launcher with dual Classic and Gamepad modes, built-in Dolphin Proton, per-game Wine & prefix tuning, and live delta patching.";
+  "Native Rust + GPUI Linux game launcher with Dolphin Proton, Classic & Gamepad modes, and direct support for Genshin, HSR, WuWa, ZZZ, HI3 & more.";
 const OG_IMAGE_PATH = "/images/og-hero-v1.jpg";
 
 const SITE_ORIGIN = resolveSiteOrigin();
 const GOOGLE_VERIFICATION =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || undefined;
 
-const SOFTWARE_JSON_LD = {
+const STRUCTURED_DATA_GRAPH = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "Dolphin Launcher",
-  applicationCategory: "GameApplication",
-  operatingSystem: "Linux",
-  url: `${SITE_ORIGIN}/`,
-  downloadUrl: "https://github.com/budicuy/dolphin-launcher/releases",
-  image: `${SITE_ORIGIN}${OG_IMAGE_PATH}`,
-  description: SITE_DESCRIPTION,
-  license: "https://opensource.org/licenses/MIT",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-  },
-  sameAs: [
-    "https://github.com/budicuy/dolphin-launcher",
-    "https://github.com/budicuy/dolphin-proton",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_ORIGIN}/#website`,
+      name: "Dolphin Launcher",
+      alternateName: ["Dolphin Launcher Linux", "Dolphin Proton"],
+      url: `${SITE_ORIGIN}/`,
+      description: SITE_DESCRIPTION,
+      inLanguage: ["en", "id"],
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_ORIGIN}/#organization`,
+      name: "Dolphin Launcher",
+      url: `${SITE_ORIGIN}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_ORIGIN}/favicon-512x512.png`,
+        width: 512,
+        height: 512,
+      },
+      sameAs: [
+        "https://github.com/budicuy/dolphin-launcher",
+        "https://github.com/budicuy/dolphin-proton",
+      ],
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_ORIGIN}/#software`,
+      name: "Dolphin Launcher",
+      alternateName: "Dolphin Linux Game Launcher",
+      applicationCategory: "GameApplication",
+      operatingSystem: "Linux",
+      url: `${SITE_ORIGIN}/`,
+      downloadUrl: "https://github.com/budicuy/dolphin-launcher/releases",
+      image: `${SITE_ORIGIN}${OG_IMAGE_PATH}`,
+      screenshot: [
+        `${SITE_ORIGIN}/images/screenshots/classic-desktop-v08.webp`,
+        `${SITE_ORIGIN}/images/screenshots/gamepad-console-v08.webp`,
+      ],
+      description: SITE_DESCRIPTION,
+      license: "https://opensource.org/licenses/MIT",
+      author: {
+        "@id": `${SITE_ORIGIN}/#organization`,
+      },
+      featureList: [
+        "Native Rust + GPUI interface (no Electron or WebView)",
+        "Dual Classic Desktop and full-screen Gamepad Mode",
+        "Built-in Dolphin Proton x86-64-v3 Linux runtime",
+        "Per-game Wine prefix management and delta updates",
+        "Direct support for Genshin Impact, Honkai: Star Rail, Honkai Impact 3rd, Wuthering Waves, Zenless Zone Zero, Arknights: Endfield, Punishing: Gray Raven, Neverness to Everness, Silver Palace, and Aniimo",
+      ],
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      sameAs: [
+        "https://github.com/budicuy/dolphin-launcher",
+        "https://github.com/budicuy/dolphin-proton",
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_ORIGIN}/#faq`,
+      mainEntity: en.installFaq.faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    },
   ],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
+  applicationName: "Dolphin Launcher",
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon-192x192.png", type: "image/png", sizes: "192x192" },
+      { url: "/favicon-512x512.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   keywords: [
     "Dolphin Launcher",
+    "Dolphin Launcher Linux",
     "Linux game launcher",
+    "Linux anime game launcher",
     "Dolphin Proton",
     "Rust GPUI",
     "Genshin Impact Linux",
     "Honkai Star Rail Linux",
+    "Honkai Impact 3rd Linux",
     "Zenless Zone Zero Linux",
     "Wuthering Waves Linux",
     "Arknights Endfield Linux",
+    "Punishing Gray Raven Linux",
     "Neverness to Everness Linux",
     "Silver Palace Linux",
     "Aniimo Linux",
@@ -146,7 +220,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(SOFTWARE_JSON_LD),
+            __html: JSON.stringify(STRUCTURED_DATA_GRAPH),
           }}
         />
         <AppProviders>{children}</AppProviders>

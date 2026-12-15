@@ -102,6 +102,7 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
 
             {/* Concise Declarative H1 */}
             <h1 className="font-display mx-auto mt-4 max-w-4xl text-3xl leading-[1.08] text-ink-strong sm:text-4xl md:text-5xl">
+              <span className="sr-only">Dolphin Launcher — </span>
               {dict.hero.title}
             </h1>
 

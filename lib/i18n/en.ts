@@ -27,9 +27,9 @@ export const en: SiteDictionary = {
     statusStable: "Dolphin Launcher",
     statusProtonPrefix: "Dolphin Proton",
     statusRuntime: "Rust + GPUI",
-    title: "Native Linux Game Launcher.",
+    title: "Linux Anime Game Launcher.",
     subtitle:
-      "Built natively for Linux in Rust and GPUI without browser runtime overhead. Download games, isolate Proton prefixes, and update the launcher in-app from one workspace.",
+      "Play Genshin Impact, Honkai: Star Rail, Wuthering Waves, Zenless Zone Zero, and more on Linux. Built natively in Rust + GPUI with Dolphin Proton—zero Electron overhead.",
     primaryCta: "Copy Install Command",
     primaryCtaCopied: "Command Copied",
     secondaryCta: "GitHub Repository",
