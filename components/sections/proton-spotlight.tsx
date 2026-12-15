@@ -290,7 +290,10 @@ export function ProtonSpotlight() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    if (reduced) {
+    const alreadyInView =
+      wrap.getBoundingClientRect().top < window.innerHeight * 0.95;
+
+    if (reduced || alreadyInView) {
       for (const card of cards) card.style.opacity = "1";
       return;
     }
@@ -459,7 +462,7 @@ export function ProtonSpotlight() {
 
           <motion.div
             variants={blurRevealVariant}
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={viewportOnce}
             className="relative z-10"

@@ -55,7 +55,10 @@ export function SupportingGamesGrid() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    if (reduced) {
+    const alreadyInView =
+      wrap.getBoundingClientRect().top < window.innerHeight * 0.95;
+
+    if (reduced || alreadyInView) {
       for (const card of cards) {
         card.style.opacity = "1";
       }

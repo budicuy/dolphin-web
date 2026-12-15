@@ -60,7 +60,7 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
         <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col items-center justify-center px-6 pt-8 pb-20 text-center md:px-10 md:pt-10 md:pb-28">
           <motion.div
             variants={blurRevealVariant}
-            initial="hidden"
+            initial={false}
             animate="visible"
             className="relative mx-auto flex w-full max-w-3xl flex-col items-center text-center"
           >

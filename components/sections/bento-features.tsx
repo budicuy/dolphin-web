@@ -299,7 +299,10 @@ export function BentoFeatures() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    if (reduced) {
+    const alreadyInView =
+      featWrap.getBoundingClientRect().top < window.innerHeight * 0.95;
+
+    if (reduced || alreadyInView) {
       for (const card of cards) card.style.opacity = "1";
       return;
     }
@@ -402,7 +405,7 @@ export function BentoFeatures() {
         {/* Section Header */}
         <motion.div
           variants={blurRevealVariant}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={viewportOnce}
           className="px-6 py-12 md:px-10 md:py-16"

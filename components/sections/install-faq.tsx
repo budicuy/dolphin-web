@@ -70,8 +70,11 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
       wrap.querySelectorAll<HTMLElement>("[data-spec-card]"),
     );
 
+    const alreadyInView =
+      wrap.getBoundingClientRect().top < window.innerHeight * 0.95;
+
     let observer: IntersectionObserver | null = null;
-    if (!reducedMotion && cards.length > 0) {
+    if (!reducedMotion && !alreadyInView && cards.length > 0) {
       for (const card of cards) {
         card.style.opacity = "0";
       }
@@ -241,7 +244,7 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
 
         <motion.div
           variants={blurRevealVariant}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={viewportOnce}
           className="px-6 py-12 md:px-10 md:py-16"
