@@ -108,6 +108,34 @@ export const CATALOG_GAMES: CatalogGameCard[] = [
     icon: "/images/catalog/icons/aniimo.webp",
     image: "/images/catalog/bg/aniimo.webp",
   },
+  {
+    id: "petit_planet",
+    title: "Petit Planet",
+    publisher: "HoYoverse",
+    icon: "/images/catalog/icons/petit_planet.webp",
+    image: "/images/catalog/bg/petit_planet.webp",
+  },
+  {
+    id: "arknights",
+    title: "Arknights",
+    publisher: "Yostar",
+    icon: "/images/catalog/icons/arknights.webp",
+    image: "/images/catalog/bg/arknights.webp",
+  },
+  {
+    id: "stella_sora",
+    title: "Stella Sora",
+    publisher: "Yostar",
+    icon: "/images/catalog/icons/stella_sora.webp",
+    image: "/images/catalog/bg/stella_sora.webp",
+  },
+  {
+    id: "gfl2",
+    title: "Girls' Frontline 2: Exilium",
+    publisher: "Sunborn",
+    icon: "/images/catalog/icons/gfl2.webp",
+    image: "/images/catalog/bg/gfl2.webp",
+  },
 ];
 
 export const TOUR_SLIDES: TourSlide[] = [

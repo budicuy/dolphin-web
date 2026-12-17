@@ -12,6 +12,7 @@ export type ChapterId =
   | "interface"
   | "engine"
   | "proton"
+  | "hud"
   | "install";
 
 export interface RulerChapterCopy {
@@ -54,6 +55,13 @@ export interface ProtonMetricCopy {
   detail: string;
 }
 
+export interface HudPreviewCopy {
+  id: string;
+  tabLabel: string;
+  title: string;
+  caption: string;
+}
+
 export interface InstallStepCopy {
   step: string;
   title: string;
@@ -85,6 +93,7 @@ export interface SiteDictionary {
     engine: string;
     games: string;
     proton: string;
+    hud: string;
     install: string;
     github: string;
     openMenu: string;
@@ -92,6 +101,7 @@ export interface SiteDictionary {
   };
   ruler: {
     chapters: [
+      RulerChapterCopy,
       RulerChapterCopy,
       RulerChapterCopy,
       RulerChapterCopy,
@@ -174,6 +184,27 @@ export interface SiteDictionary {
     titleAccent: string;
     description: string;
     metrics: [
+      ProtonMetricCopy,
+      ProtonMetricCopy,
+      ProtonMetricCopy,
+      ProtonMetricCopy,
+    ];
+    repoCta: string;
+  };
+  hudSpotlight: {
+    chapterCode: string;
+    chapterTitle: string;
+    chapterMeta: string;
+    eyebrowPrefix: string;
+    titleLead: string;
+    titleAccent: string;
+    description: string;
+    shortcutMenu: string;
+    shortcutToggle: string;
+    standaloneLabel: string;
+    previews: [HudPreviewCopy, HudPreviewCopy];
+    metrics: [
+      ProtonMetricCopy,
       ProtonMetricCopy,
       ProtonMetricCopy,
       ProtonMetricCopy,

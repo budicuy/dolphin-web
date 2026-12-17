@@ -7,6 +7,7 @@ export const en: SiteDictionary = {
     engine: "Features",
     games: "Supported Games",
     proton: "Proton",
+    hud: "HUD",
     install: "Install",
     github: "GitHub",
     openMenu: "Open navigation menu",
@@ -19,7 +20,8 @@ export const en: SiteDictionary = {
       { id: "interface", code: "02", label: "Interface" },
       { id: "engine", code: "03", label: "Features" },
       { id: "proton", code: "04", label: "Proton" },
-      { id: "install", code: "05", label: "Install" },
+      { id: "hud", code: "05", label: "Dolphin HUD" },
+      { id: "install", code: "06", label: "Install" },
     ],
   },
   hero: {
@@ -29,7 +31,7 @@ export const en: SiteDictionary = {
     statusRuntime: "Rust + GPUI",
     title: "Linux Anime Game Launcher.",
     subtitle:
-      "Play Genshin Impact, Honkai: Star Rail, Wuthering Waves, Zenless Zone Zero, and more on Linux. Built natively in Rust + GPUI with Dolphin Proton—zero Electron overhead.",
+      "Download and play anime games like Genshin Impact, Honkai: Star Rail, Wuthering Waves, Zenless Zone Zero, and more directly through Dolphin Launcher without their official launchers. Built natively in Rust to support all Linux distributions. Just 1 terminal command and hit Play!",
     primaryCta: "Copy Install Command",
     primaryCtaCopied: "Command Copied",
     secondaryCta: "Star on GitHub",
@@ -43,20 +45,19 @@ export const en: SiteDictionary = {
     copy: "COPY",
     copied: "COPIED",
     rollingHint:
-      "Tracks the latest beta release with in-app updates and SHA-256 atomic binary swaps.",
-    stableHint:
-      "Tracks tagged stable releases for fixed setups across supported Linux distributions.",
+      "Follows the latest beta releases with in-app updates and SHA-256 verification.",
+    stableHint: "Follows tagged stable releases if you prefer fewer updates.",
     disabledHint:
-      "The first stable release is still being prepared. Switch to Beta to install today.",
+      "The first stable release isn't out yet. Use Beta to install now.",
   },
   tour: {
     chapterCode: "02",
     chapterTitle: "INTERFACE",
     chapterMeta: "CLASSIC MODE + GAMEPAD MODE",
-    titleLead: "Two modes.",
-    titleAccent: "One launcher.",
+    titleLead: "Classic desktop",
+    titleAccent: "or gamepad.",
     subtitle:
-      "Switch freely between a desktop interface for mouse and keyboard, or a full-screen layout built for controllers.",
+      "Use the desktop layout with a mouse and keyboard, or switch to full-screen Gamepad Mode on a controller.",
     classicMode: "Classic Mode",
     gamepadMode: "Gamepad / Controller Mode",
     zoomButton: "Expand 1600×900",
@@ -67,47 +68,47 @@ export const en: SiteDictionary = {
     slides: {
       "classic-home": {
         tabLabel: "Home Stage",
-        title: "Full-bleed key art and instant game switching",
+        title: "Full-window artwork and quick game switching",
         description:
-          "GPUI renders the active title at full window scale. Switch installed or catalog titles from the left rail, open the full Library, or manage downloads and settings from the top-right HUD.",
+          "Switch installed or catalog games from the left sidebar, open the full Library, or check downloads and settings from the top-right bar.",
         pins: [
           {
             title: "Left Game & Library Rail",
             description:
-              "Open the full Library grid or switch between installed catalog titles, local PC games, and uninstalled catalog entries in one click.",
+              "Open the Library grid or switch between installed catalog games, local PC games, and uninstalled catalog entries.",
           },
           {
             title: "Shared Global HUD",
             description:
-              "Access Downloads, Global Settings, Notifications, GitHub, and the live clock from one consistent top-right overlay bar.",
+              "Access Downloads, Global Settings, Notifications, GitHub, and the live clock from the top-right bar.",
           },
           {
             title: "Launch & Per-Game Controls",
             description:
-              "Launch the game, check official CDN updates, or open per-game Proton, shader, and appearance settings.",
+              "Start the game, check official CDN updates, or adjust per-game Proton, shader, and appearance settings.",
           },
         ],
       },
       "gamepad-home": {
         tabLabel: "Console Home",
-        title: "Wide-card carousel and full controller HUD",
+        title: "Wide-card carousel and full controller navigation",
         description:
-          "Switch to full-screen Gamepad Mode for SteamOS, Bazzite, or living-room TVs with 2D controller navigation, Neon Dolphin focus rings, and instant Library Overlay access.",
+          "Full-screen Gamepad Mode for SteamOS, Bazzite, or a TV, with D-pad and stick navigation, clear focus rings, and quick access to the Library Overlay.",
         pins: [
           {
             title: "Top-Right Shared Global HUD",
             description:
-              "Shows download progress, settings update badges, notifications, GitHub link, and the live clock across both modes.",
+              "Shows download progress, update badges, notifications, GitHub link, and the clock in both modes.",
           },
           {
             title: "Wide-Card Game Carousel",
             description:
-              "Browse installed and catalog titles along the bottom wide-card strip with D-pad, analog stick, or arrow keys.",
+              "Browse installed and catalog games along the bottom card strip with a D-pad, analog stick, or arrow keys.",
           },
           {
             title: "Contextual Guide Bar & Library",
             description:
-              "Displays live gamepad or keyboard prompts including instant Library Overlay access via Select/Back or L.",
+              "Shows live gamepad or keyboard prompts, including quick Library Overlay access via Select/Back or L.",
           },
         ],
       },
@@ -121,9 +122,9 @@ export const en: SiteDictionary = {
     titleAccent: "native",
     titleTail: ".",
     subtitle:
-      "Fast, lightweight, and engineered specifically for Linux gaming without browser bloat.",
+      "Written in Rust for Linux, with no bundled browser running in the background.",
     comingSoonBadge: "COMING SOON",
-    roadmapLabel: "UPCOMING MODULES",
+    roadmapLabel: "ECOSYSTEM MODULES",
     items: [
       {
         code: "01",
@@ -153,19 +154,19 @@ export const en: SiteDictionary = {
         code: "05",
         tag: "NATIVE",
         title: "No WebView",
-        description: "Zero Electron, zero Chromium, zero browser engine.",
+        description: "No Electron, Chromium, or embedded web engine.",
       },
       {
         code: "06",
         tag: "ZED GPUI",
         title: "GPU Accelerated",
-        description: "Native GPU interface powered by GPUI from Zed.",
+        description: "GPU-rendered interface built with Zed's GPUI.",
       },
       {
         code: "07",
         tag: "30MB+",
         title: "Native Rust",
-        description: "Lean compiled Rust binary at 30MB+ with low RAM.",
+        description: "Single compiled Rust binary (~30MB+) with low RAM usage.",
       },
       {
         code: "08",
@@ -177,19 +178,20 @@ export const en: SiteDictionary = {
         code: "09",
         tag: "SMOOTH",
         title: "Smooth UI",
-        description: "Fluid animations and crisp focus across every screen.",
+        description:
+          "Smooth animations and clear focus indicators on every screen.",
       },
       {
         code: "10",
         tag: "SPEED",
         title: "Instant Startup",
-        description: "Opens in milliseconds with zero browser cold boot.",
+        description: "Starts in milliseconds with no browser warm-up.",
       },
       {
         code: "11",
         tag: "LINUX",
         title: "Support All Distro",
-        description: "Runs natively across major Linux distributions.",
+        description: "Works across rolling and LTS Linux distributions.",
         wide: true,
         pills: [
           "Arch Linux",
@@ -205,18 +207,18 @@ export const en: SiteDictionary = {
     roadmap: [
       {
         code: "10",
-        tag: "COMPOSITOR",
-        title: "Dolphin Gamescope",
-        description:
-          "Integrated micro-compositor pipeline for clean scaling, HDR, and frame-pacing control per game.",
-        comingSoon: true,
-      },
-      {
-        code: "11",
         tag: "TELEMETRY",
         title: "Dolphin HUD FPS Overlay",
         description:
-          "Native lightweight in-game FPS, frametime, and GPU/CPU telemetry overlay built for Dolphin Launcher.",
+          "In-game FPS, frametime, and GPU/CPU overlay with a live on-screen configuration menu.",
+        comingSoon: false,
+      },
+      {
+        code: "11",
+        tag: "COMPOSITOR",
+        title: "Dolphin Gamescope",
+        description:
+          "Per-game Gamescope integration for scaling, HDR, and frame pacing.",
         comingSoon: true,
       },
     ],
@@ -224,10 +226,10 @@ export const en: SiteDictionary = {
   games: {
     chapterCode: "01",
     chapterTitle: "SUPPORTED GAMES",
-    chapterMeta: "10 OFFICIAL TITLES",
-    title: "Four worlds. One click.",
+    chapterMeta: "14 OFFICIAL TITLES",
+    title: "14 games ready to install.",
     subtitle:
-      "Pre-configured official CDN pipelines, isolated Proton prefixes, and controller defaults for four flagship titles.",
+      "Official CDN downloads, shared Proton prefixes, and controller defaults for 14 PC titles.",
     importCard: {
       code: "IMPORT",
       title: "Already have game files on disk?",
@@ -269,7 +271,7 @@ export const en: SiteDictionary = {
     titleLead: "Compatibility layer,",
     titleAccent: "tuned for Linux.",
     description:
-      "A pure native Rust Proton runner built without steam-runtime, pressure-vessel, or umu-launcher. Compiled with Clang ThinLTO for x86-64-v3, bundling Wine-CachyOS, DXVK, and VKD3D-Proton in a compact sub-70MB package.",
+      "A Rust Proton runner that works without steam-runtime, pressure-vessel, or umu-launcher. Compiled with Clang ThinLTO for x86-64-v3, it packs Wine-CachyOS, DXVK, and VKD3D-Proton into a package under 70MB.",
     metrics: [
       {
         label: "GRAPHICS STACK",
@@ -289,17 +291,74 @@ export const en: SiteDictionary = {
       {
         label: "RUNNER WRAPPER",
         value: "Rust Runner",
-        detail: "Zero Python & steam-runtime · Wine-CachyOS · glibc 2.35+",
+        detail: "No Python or steam-runtime · Wine-CachyOS · glibc 2.35+",
       },
     ],
-    repoCta: "Inspect budicuy/dolphin-proton",
+    repoCta: "View budicuy/dolphin-proton",
+  },
+  hudSpotlight: {
+    chapterCode: "05",
+    chapterTitle: "DOLPHIN HUD",
+    chapterMeta: "C++26 · VULKAN & OPENGL · 31 SENSORS",
+    eyebrowPrefix: "LINUX PERFORMANCE OVERLAY",
+    titleLead: "In-game overlay,",
+    titleAccent: "configured on screen.",
+    description:
+      "A Linux performance overlay written in C++26 and Dear ImGui. Install it with one click in Dolphin Launcher, toggle it per game, and adjust settings on screen without editing config files.",
+    shortcutMenu: "Open Menu",
+    shortcutToggle: "Show / Hide",
+    standaloneLabel: "STANDALONE",
+    previews: [
+      {
+        id: "overlay",
+        tabLabel: "Performance Overlay",
+        title: "Performance Overlay",
+        caption:
+          "Live FPS, frametime graph, GPU/CPU load, temperatures, and VRAM usage.",
+      },
+      {
+        id: "menu",
+        tabLabel: "In-Game Menu",
+        title: "In-Game Configurator",
+        caption:
+          "Press Insert in-game to change layout, fonts, colors, position, and active sensors.",
+      },
+    ],
+    metrics: [
+      {
+        label: "CORE ENGINE",
+        value: "C++26 · ImGui",
+        detail: "ThinLTO native binary · Vulkan 1.3 & OpenGL",
+      },
+      {
+        label: "TELEMETRY",
+        value: "31 Sensors",
+        detail: "FPS, frametime, GPU/CPU temp, VRAM & RAPL power",
+      },
+      {
+        label: "CONFIGURATOR",
+        value: "In-Game GUI",
+        detail: "Press Insert to customize live · Alt+Insert to toggle",
+      },
+      {
+        label: "INTEGRATION",
+        value: "Built-in",
+        detail: "1-click install, update & per-game toggle in Dolphin Launcher",
+      },
+      {
+        label: "PACKAGE SIZE",
+        value: "~1 MB",
+        detail: "Compressed .tar.gz release archive",
+      },
+    ],
+    repoCta: "View budicuy/dolphin-hud",
   },
   installFaq: {
-    chapterCode: "05",
+    chapterCode: "06",
     chapterTitle: "INSTALL",
     chapterMeta: "LINUX · GLIBC 2.35+",
-    titleLead: "One line.",
-    titleAccent: "Every distro.",
+    titleLead: "One command,",
+    titleAccent: "any distro.",
     subtitle:
       "Install into your user directory without root access. Your system packages stay untouched.",
     requirements: {
@@ -385,7 +444,7 @@ export const en: SiteDictionary = {
         step: "03",
         title: "Import or download and play",
         description:
-          "Select one of the four titles, import an existing folder or pull from official CDNs, and press Play.",
+          "Pick a game from the catalog, import an existing folder or download from official CDNs, and press Play.",
       },
     ],
     uninstall: {
@@ -419,23 +478,23 @@ export const en: SiteDictionary = {
     faqs: [
       {
         q: "Does Dolphin Launcher use Electron or WebView?",
-        a: "No. Dolphin Launcher is built natively in Rust using GPUI, the GPU-accelerated UI framework from Zed. It starts almost instantly, stays lightweight in RAM, and avoids browser engine overhead.",
+        a: "No. Dolphin Launcher is written in Rust using Zed's GPUI framework. It starts fast and uses much less RAM than an Electron or WebView app.",
       },
       {
         q: "What is the difference between Beta and Stable channels?",
-        a: "Beta tracks the latest releases as new features and fixes land. Stable tracks locked releases for users who prefer fewer updates. Both channels verify downloads with SHA-256 before swapping the binary.",
+        a: "Beta gets new features and fixes as soon as they ship. Stable updates less often once a release is locked in. Both check SHA-256 hashes before replacing the binary.",
       },
       {
         q: "Can I import existing games or add local Windows games?",
-        a: "Yes. You can import an existing catalog game folder without re-downloading, or use Add Local Game in Library to register any Windows executable on disk with artwork search from Steam Store and SteamGridDB.",
+        a: "Yes. You can import an existing catalog game folder without re-downloading, or use Add Local Game in Library to add any Windows executable with artwork search from Steam Store and SteamGridDB.",
       },
       {
         q: "Will uninstalling Dolphin Launcher delete my games or prefixes?",
-        a: "No. Both dolphin-launcher --uninstall and install.sh --uninstall only remove the launcher binary and desktop entry, leaving your games/ and prefixes/ directories untouched.",
+        a: "No. Both dolphin-launcher --uninstall and install.sh --uninstall only remove the launcher binary and desktop entry. Your games/ and prefixes/ folders are not touched.",
       },
       {
         q: "Does Dolphin Launcher support controllers and Gamepad Mode?",
-        a: "Yes. You can switch to full-screen Gamepad Mode and control the entire launcher with a controller, including the game carousel, game detail tabs, Library Overlay, downloads, notifications, and settings, complete with live on-screen button prompts.",
+        a: "Yes. Full-screen Gamepad Mode lets you run the entire launcher with a controller: game carousel, detail tabs, Library Overlay, downloads, notifications, and settings, with on-screen button prompts.",
       },
     ],
   },

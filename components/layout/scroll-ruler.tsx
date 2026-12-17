@@ -12,13 +12,14 @@ const NAV_OFFSET = 49;
 const STAR_PATH =
   "M16 1 C17.1 12.1 19.9 14.9 31 16 C19.9 17.1 17.1 19.9 16 31 C14.9 19.9 12.1 17.1 1 16 C12.1 14.9 14.9 12.1 16 1 Z";
 
-// Normalized [0..1] Delphinus coordinates for 6 chapters (00..05)
+// Normalized [0..1] Delphinus coordinates for 7 chapters (00..06)
 const DELPHINUS_NORM = [
   { rx: 0.5, ry: 0.025 },
-  { rx: 0.72, ry: 0.215 },
-  { rx: 0.3, ry: 0.405 },
-  { rx: 0.72, ry: 0.595 },
-  { rx: 0.3, ry: 0.785 },
+  { rx: 0.72, ry: 0.183 },
+  { rx: 0.3, ry: 0.341 },
+  { rx: 0.72, ry: 0.5 },
+  { rx: 0.3, ry: 0.658 },
+  { rx: 0.72, ry: 0.816 },
   { rx: 0.54, ry: 0.975 },
 ] as const;
 

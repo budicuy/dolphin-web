@@ -211,80 +211,100 @@ export function SupportingGamesGrid() {
     };
   }, []);
 
+  const topGames = CATALOG_GAMES.slice(0, 10);
+  const bottomGames = CATALOG_GAMES.slice(10);
+
+  const renderCard = (game: (typeof CATALOG_GAMES)[number], sizes: string) => (
+    <article
+      key={game.id}
+      data-game-card={game.id}
+      className="group relative aspect-[16/9] overflow-hidden rounded-none bg-bg"
+    >
+      <Image
+        src={game.image}
+        alt={game.title}
+        fill
+        quality={65}
+        sizes={sizes}
+        className="object-cover object-top transition-[transform,filter] duration-700 ease-out group-hover:scale-[1.07] group-hover:brightness-[1.08]"
+      />
+
+      {/* Laser Scan Bar (Exact Opsi 3 Intro) */}
+      <span
+        data-scan-laser
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 z-15 h-[2px]"
+        style={{
+          top: 0,
+          opacity: 0,
+          background:
+            "linear-gradient(90deg, transparent, #f33ce9, #ffffff, #f33ce9, transparent)",
+          boxShadow: "0 0 14px #f33ce9",
+        }}
+      />
+
+      {/* Diagonal Specular Sheen (Exact Opsi 3 One-Way Sweep on Hover — desktop only) */}
+      <span
+        data-scan-sheen
+        aria-hidden="true"
+        className="hover-only-fx pointer-events-none absolute z-[8]"
+        style={{
+          top: "-20%",
+          bottom: "-20%",
+          left: "-60%",
+          width: "42%",
+          transform: "skewX(-20deg)",
+          background:
+            "linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.22), rgba(243, 60, 233, 0.18), transparent)",
+        }}
+      />
+
+      {/* Bottom Readability Gradient */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07050c]/95 via-[#07050c]/35 to-transparent"
+      />
+
+      {/* Bottom Bar: Official Icon + Title */}
+      <div className="absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 p-2 sm:gap-3 sm:p-3.5">
+        <Image
+          src={game.icon}
+          alt=""
+          width={40}
+          height={40}
+          className="h-7 w-7 shrink-0 rounded-md border border-white/15 bg-bg-sunken/80 object-cover shadow-md transition-transform duration-300 group-hover:scale-105 sm:h-9 sm:w-9"
+        />
+        <div className="min-w-0">
+          <h2 className="font-display truncate text-xs text-ink-strong sm:text-base">
+            {game.title}
+          </h2>
+          <p className="font-mono truncate text-[9px] tracking-[0.12em] text-muted uppercase sm:text-[10px]">
+            {game.publisher}
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+
   return (
     <div ref={wrapRef} className="relative">
-      <div className="grid grid-cols-2 gap-px bg-line lg:grid-cols-5">
-        {CATALOG_GAMES.map((game) => (
-          <article
-            key={game.id}
-            data-game-card={game.id}
-            className="group relative aspect-[16/9] overflow-hidden rounded-none bg-bg"
-          >
-            <Image
-              src={game.image}
-              alt={game.title}
-              fill
-              quality={65}
-              sizes="(max-width: 640px) 48vw, (max-width: 1024px) 48vw, 260px"
-              className="object-cover object-top transition-[transform,filter] duration-700 ease-out group-hover:scale-[1.07] group-hover:brightness-[1.08]"
-            />
-
-            {/* Laser Scan Bar (Exact Opsi 3 Intro) */}
-            <span
-              data-scan-laser
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 z-15 h-[2px]"
-              style={{
-                top: 0,
-                opacity: 0,
-                background:
-                  "linear-gradient(90deg, transparent, #f33ce9, #ffffff, #f33ce9, transparent)",
-                boxShadow: "0 0 14px #f33ce9",
-              }}
-            />
-
-            {/* Diagonal Specular Sheen (Exact Opsi 3 One-Way Sweep on Hover — desktop only) */}
-            <span
-              data-scan-sheen
-              aria-hidden="true"
-              className="hover-only-fx pointer-events-none absolute z-[8]"
-              style={{
-                top: "-20%",
-                bottom: "-20%",
-                left: "-60%",
-                width: "42%",
-                transform: "skewX(-20deg)",
-                background:
-                  "linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.22), rgba(243, 60, 233, 0.18), transparent)",
-              }}
-            />
-
-            {/* Bottom Readability Gradient */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07050c]/95 via-[#07050c]/35 to-transparent"
-            />
-
-            {/* Bottom Bar: Official Icon + Title */}
-            <div className="absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 p-2 sm:gap-3 sm:p-3.5">
-              <Image
-                src={game.icon}
-                alt=""
-                width={40}
-                height={40}
-                className="h-7 w-7 shrink-0 rounded-md border border-white/15 bg-bg-sunken/80 object-cover shadow-md transition-transform duration-300 group-hover:scale-105 sm:h-9 sm:w-9"
-              />
-              <div className="min-w-0">
-                <h2 className="font-display truncate text-xs text-ink-strong sm:text-base">
-                  {game.title}
-                </h2>
-                <p className="font-mono truncate text-[9px] tracking-[0.12em] text-muted uppercase sm:text-[10px]">
-                  {game.publisher}
-                </p>
-              </div>
-            </div>
-          </article>
-        ))}
+      <div className="flex flex-col gap-px bg-line">
+        <div className="grid grid-cols-2 gap-px bg-line lg:grid-cols-5">
+          {topGames.map((game) =>
+            renderCard(
+              game,
+              "(max-width: 640px) 48vw, (max-width: 1024px) 48vw, 260px",
+            ),
+          )}
+        </div>
+        <div className="grid grid-cols-2 gap-px bg-line lg:grid-cols-4">
+          {bottomGames.map((game) =>
+            renderCard(
+              game,
+              "(max-width: 640px) 48vw, (max-width: 1024px) 48vw, 320px",
+            ),
+          )}
+        </div>
       </div>
 
       {/* Gliding Magnetic Highlight Frame — 100% Exact Opsi 3 Colors, Border, Glow & Curve (desktop hover only) */}

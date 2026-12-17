@@ -49,6 +49,7 @@ export function Navbar() {
     { id: "interface", label: dict.nav.interface },
     { id: "engine", label: dict.nav.engine },
     { id: "proton", label: dict.nav.proton },
+    { id: "hud", label: dict.nav.hud },
   ] as const;
 
   const handleNavigate = (id: string) => {

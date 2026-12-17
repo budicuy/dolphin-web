@@ -168,18 +168,18 @@ const DISTRO_PILL_COLORS = [
 
 const ROADMAP_STYLES = [
   {
-    icon: TelevisionSimple,
-    iconBox: "border-cyan-400/35 bg-cyan-500/15 text-cyan-300",
-    tag: "text-cyan-300",
-    glow: "from-cyan-500/10 via-transparent to-transparent",
-    hex: "#22d3ee",
-  },
-  {
     icon: Gauge,
     iconBox: "border-emerald-400/35 bg-emerald-500/15 text-emerald-300",
     tag: "text-emerald-300",
     glow: "from-emerald-500/10 via-transparent to-transparent",
     hex: "#34d399",
+  },
+  {
+    icon: TelevisionSimple,
+    iconBox: "border-cyan-400/35 bg-cyan-500/15 text-cyan-300",
+    tag: "text-cyan-300",
+    glow: "from-cyan-500/10 via-transparent to-transparent",
+    hex: "#22d3ee",
   },
 ] as const;
 
@@ -541,13 +541,10 @@ export function BentoFeatures() {
           </div>
         </div>
 
-        {/* Upcoming Modules Strip — 2 Full-Width Coming Soon Cards */}
+        {/* Ecosystem Modules Strip — Dolphin HUD (left, live) & Dolphin Gamescope (right, coming soon) */}
         <div className="border-y border-line bg-bg-sunken">
           <div className="flex items-center justify-between border-b border-line px-5 py-2.5">
             <span className="hud-label text-muted">{bento.roadmapLabel}</span>
-            <span className="hud-label text-accent-magenta">
-              {bento.comingSoonBadge}
-            </span>
           </div>
 
           <div ref={roadWrapRef} className="relative">
@@ -589,9 +586,11 @@ export function BentoFeatures() {
                         <span className={`hud-label ${style.tag}`}>
                           {item.tag}
                         </span>
-                        <span className="border border-accent-magenta/40 bg-accent-magenta/10 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-accent-magenta uppercase">
-                          {bento.comingSoonBadge}
-                        </span>
+                        {item.comingSoon && (
+                          <span className="border border-accent-magenta/40 bg-accent-magenta/10 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-accent-magenta uppercase">
+                            {bento.comingSoonBadge}
+                          </span>
+                        )}
                       </div>
                       <h3 className="font-display mt-1.5 text-base text-ink-strong sm:text-lg">
                         {item.title}

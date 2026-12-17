@@ -7,6 +7,7 @@ export const id: SiteDictionary = {
     engine: "Fitur",
     games: "Supported Games",
     proton: "Proton",
+    hud: "HUD",
     install: "Pasang",
     github: "GitHub",
     openMenu: "Buka menu navigasi",
@@ -19,7 +20,8 @@ export const id: SiteDictionary = {
       { id: "interface", code: "02", label: "Antarmuka" },
       { id: "engine", code: "03", label: "Fitur" },
       { id: "proton", code: "04", label: "Proton" },
-      { id: "install", code: "05", label: "Pasang" },
+      { id: "hud", code: "05", label: "Dolphin HUD" },
+      { id: "install", code: "06", label: "Pasang" },
     ],
   },
   hero: {
@@ -29,7 +31,7 @@ export const id: SiteDictionary = {
     statusRuntime: "Rust + GPUI",
     title: "Linux Anime Game Launcher.",
     subtitle:
-      "Mainkan Genshin Impact, Honkai: Star Rail, Wuthering Waves, Zenless Zone Zero, dan lainnya di Linux. Dibangun native dengan Rust + GPUI serta Dolphin Proton—tanpa beban Electron.",
+      "Unduh dan Mainkan Game Anime Genshin Impact, Honkai: Star Rail, Wuthering Waves, Zenless Zone Zero, serta Game Anime lainnya langsung lewat Dolphin Launcher tanpa launcher resminya. Dolphin Launcher dibangun secara native dengan Rust untuk support semua distro Linux. Cukup 1 perintah terminal dan langsung Play!",
     primaryCta: "Salin Perintah Pasang",
     primaryCtaCopied: "Perintah Tersalin",
     secondaryCta: "Star on GitHub",
@@ -43,20 +45,20 @@ export const id: SiteDictionary = {
     copy: "SALIN",
     copied: "TERSALIN",
     rollingHint:
-      "Mengikuti rilis beta terbaru dengan pembaruan di dalam aplikasi dan pertukaran biner atomik SHA-256.",
+      "Mengikuti rilis beta terbaru dengan update langsung di aplikasi dan cek SHA-256.",
     stableHint:
-      "Mengikuti rilis stabil bertag untuk pemasangan tetap di berbagai distro Linux.",
+      "Mengikuti rilis stabil kalau kamu ingin update yang lebih jarang.",
     disabledHint:
-      "Rilis stabil pertama masih disiapkan. Pilih Beta untuk memasang sekarang.",
+      "Rilis stabil pertama belum tersedia. Pakai Beta untuk memasang sekarang.",
   },
   tour: {
     chapterCode: "02",
     chapterTitle: "ANTARMUKA",
     chapterMeta: "CLASSIC MODE + GAMEPAD MODE",
-    titleLead: "Dua mode.",
-    titleAccent: "Satu launcher.",
+    titleLead: "Mode desktop",
+    titleAccent: "atau gamepad.",
     subtitle:
-      "Beralih dengan mudah antara tampilan desktop untuk mouse dan keyboard, atau tampilan layar penuh yang dirancang untuk kontroler.",
+      "Pakai tampilan desktop untuk mouse dan keyboard, atau pindah ke Gamepad Mode layar penuh untuk kontroler.",
     classicMode: "Classic Mode",
     gamepadMode: "Gamepad / Controller Mode",
     zoomButton: "Perbesar 1600×900",
@@ -67,37 +69,37 @@ export const id: SiteDictionary = {
     slides: {
       "classic-home": {
         tabLabel: "Layar Utama",
-        title: "Artwork penuh dengan perpindahan game instan",
+        title: "Artwork layar penuh dan pindah game cepat",
         description:
-          "GPUI merender game aktif dalam skala penuh. Berpindah antar game katalog atau lokal lewat rail kiri, buka halaman Library penuh, atau kelola unduhan dan pengaturan dari HUD kanan atas.",
+          "Pindah antar game terpasang atau katalog lewat sidebar kiri, buka halaman Library, atau atur unduhan dan pengaturan dari bilah kanan atas.",
         pins: [
           {
-            title: "Rail Game & Library Kiri",
+            title: "Sidebar Game & Library",
             description:
-              "Buka grid Library penuh atau berpindah antar game katalog terpasang, game lokal PC, dan katalog belum terpasang dalam satu klik.",
+              "Buka daftar Library atau pindah antara game katalog terpasang, game PC lokal, dan game yang belum dipasang.",
           },
           {
             title: "Shared Global HUD",
             description:
-              "Akses Downloads, Pengaturan Global, Notifikasi, GitHub, dan jam langsung dari bilah kanan atas yang seragam.",
+              "Akses unduhan, pengaturan global, notifikasi, GitHub, dan jam langsung dari bilah kanan atas.",
           },
           {
-            title: "Kontrol Luncur & Pengaturan Game",
+            title: "Kontrol Main & Pengaturan Game",
             description:
-              "Jalankan game, periksa pembaruan CDN resmi, atau buka pengaturan Proton, shader, dan tampilan tiap game.",
+              "Jalankan game, cek update CDN resmi, atau ubah pengaturan Proton, shader, dan tampilan tiap game.",
           },
         ],
       },
       "gamepad-home": {
         tabLabel: "Beranda Konsol",
-        title: "Karosel wide-card dan HUD kontroler penuh",
+        title: "Karosel wide-card dan navigasi kontroler penuh",
         description:
-          "Beralih ke mode Gamepad layar penuh untuk SteamOS, Bazzite, atau TV ruang keluarga dengan navigasi kontroler 2D, focus ring Neon Dolphin, dan akses Library Overlay instan.",
+          "Gamepad Mode layar penuh untuk SteamOS, Bazzite, atau TV, dengan navigasi D-pad dan stik analog, focus ring yang jelas, serta akses cepat ke Library Overlay.",
         pins: [
           {
             title: "Shared Global HUD Kanan Atas",
             description:
-              "Menampilkan progres unduhan, lencana pembaruan pengaturan, notifikasi, tautan GitHub, dan jam di kedua mode.",
+              "Menampilkan progres unduhan, badge update, notifikasi, tautan GitHub, dan jam di kedua mode.",
           },
           {
             title: "Karosel Game Wide-Card",
@@ -107,7 +109,7 @@ export const id: SiteDictionary = {
           {
             title: "Guide Bar Kontekstual & Library",
             description:
-              "Menampilkan panduan tombol gamepad atau keyboard termasuk akses cepat Library Overlay lewat Select/Back atau L.",
+              "Menampilkan panduan tombol gamepad atau keyboard, termasuk akses cepat Library Overlay lewat Select/Back atau L.",
           },
         ],
       },
@@ -121,9 +123,9 @@ export const id: SiteDictionary = {
     titleAccent: "native",
     titleTail: ".",
     subtitle:
-      "Cepat, ringan, dan dirancang khusus untuk gaming Linux tanpa beban engine browser.",
+      "Dibuat dengan Rust untuk Linux, tanpa browser yang berjalan di latar belakang.",
     comingSoonBadge: "COMING SOON",
-    roadmapLabel: "FITUR MENDATANG",
+    roadmapLabel: "MODUL EKOSISTEM",
     items: [
       {
         code: "01",
@@ -153,19 +155,19 @@ export const id: SiteDictionary = {
         code: "05",
         tag: "NATIVE",
         title: "Tanpa WebView",
-        description: "Tanpa Electron, Chromium, atau engine browser.",
+        description: "Tidak memakai Electron, Chromium, atau WebView.",
       },
       {
         code: "06",
         tag: "ZED GPUI",
         title: "Akselerasi GPU",
-        description: "Dibangun native dengan framework GPUI dari Zed.",
+        description: "Antarmuka dirender di GPU memakai GPUI dari Zed.",
       },
       {
         code: "07",
         tag: "30MB+",
         title: "Native Rust",
-        description: "Biner Rust ringan berukuran 30MB+ dengan RAM hemat.",
+        description: "Satu biner Rust (~30MB+) dengan pemakaian RAM rendah.",
       },
       {
         code: "08",
@@ -177,20 +179,20 @@ export const id: SiteDictionary = {
         code: "09",
         tag: "HALUS",
         title: "UI Smooth",
-        description: "Animasi halus dan transisi responsif.",
+        description:
+          "Animasi halus dengan indikator fokus yang jelas di tiap layar.",
       },
       {
         code: "10",
         tag: "CEPAT",
         title: "Instant Startup",
-        description:
-          "Terbuka dalam hitungan milidetik tanpa cold-boot browser.",
+        description: "Terbuka dalam hitungan milidetik tanpa menunggu browser.",
       },
       {
         code: "11",
         tag: "LINUX",
         title: "Support All Distro",
-        description: "Berjalan native di berbagai distro Linux populer.",
+        description: "Jalan di berbagai distro Linux, baik rolling maupun LTS.",
         wide: true,
         pills: [
           "Arch Linux",
@@ -206,18 +208,18 @@ export const id: SiteDictionary = {
     roadmap: [
       {
         code: "10",
-        tag: "COMPOSITOR",
-        title: "Dolphin Gamescope",
-        description:
-          "Integrasi micro-compositor bawaan untuk scaling layar, HDR, dan kontrol frame-pacing per game.",
-        comingSoon: true,
-      },
-      {
-        code: "11",
         tag: "OVERLAY",
         title: "Dolphin HUD FPS Overlay",
         description:
-          "Overlay FPS, frametime, dan telemetri GPU/CPU ringan native khusus untuk Dolphin Launcher.",
+          "Overlay FPS, frametime, dan sensor GPU/CPU dengan menu pengaturan langsung di dalam game.",
+        comingSoon: false,
+      },
+      {
+        code: "11",
+        tag: "COMPOSITOR",
+        title: "Dolphin Gamescope",
+        description:
+          "Integrasi Gamescope per game untuk scaling layar, HDR, dan frame pacing.",
         comingSoon: true,
       },
     ],
@@ -225,10 +227,10 @@ export const id: SiteDictionary = {
   games: {
     chapterCode: "01",
     chapterTitle: "SUPPORTED GAMES",
-    chapterMeta: "10 JUDUL RESMI",
-    title: "Empat dunia. Satu klik.",
+    chapterMeta: "14 JUDUL RESMI",
+    title: "14 game siap dipasang.",
     subtitle:
-      "Pipeline CDN resmi siap pakai, prefix Proton terisolasi, dan konfigurasi kontroler bawaan untuk empat judul utama.",
+      "Unduhan langsung dari CDN resmi, shared Proton prefix, dan dukungan kontroler untuk 14 judul PC.",
     importCard: {
       code: "IMPOR",
       title: "Sudah punya file game di disk?",
@@ -268,9 +270,9 @@ export const id: SiteDictionary = {
     chapterMeta: "RUNTIME DOLPHIN PROTON",
     eyebrowPrefix: "RUNTIME KUSTOM",
     titleLead: "Lapisan kompatibilitas,",
-    titleAccent: "diracik untuk Linux.",
+    titleAccent: "khusus untuk Linux.",
     description:
-      "Runner Proton native berbasis Rust tanpa steam-runtime, pressure-vessel, atau umu-launcher. Dikompilasi dengan Clang ThinLTO untuk x86-64-v3, memadukan Wine-CachyOS, DXVK, dan VKD3D-Proton dalam paket ringkas di bawah 70MB.",
+      "Runner Proton berbasis Rust tanpa steam-runtime, pressure-vessel, atau umu-launcher. Dikompilasi dengan Clang ThinLTO untuk x86-64-v3, berisi Wine-CachyOS, DXVK, dan VKD3D-Proton dalam paket di bawah 70MB.",
     metrics: [
       {
         label: "GRAPHICS STACK",
@@ -293,16 +295,73 @@ export const id: SiteDictionary = {
         detail: "Tanpa Python & steam-runtime · Wine-CachyOS · glibc 2.35+",
       },
     ],
-    repoCta: "Periksa budicuy/dolphin-proton",
+    repoCta: "Buka budicuy/dolphin-proton",
+  },
+  hudSpotlight: {
+    chapterCode: "05",
+    chapterTitle: "DOLPHIN HUD",
+    chapterMeta: "C++26 · VULKAN & OPENGL · 31 SENSOR",
+    eyebrowPrefix: "OVERLAY PERFORMA LINUX",
+    titleLead: "Overlay in-game,",
+    titleAccent: "atur langsung di layar.",
+    description:
+      "Overlay performa Linux yang dibuat dengan C++26 dan Dear ImGui. Pasang dalam satu klik dari Dolphin Launcher, aktifkan per game, dan ubah tampilannya langsung di layar tanpa edit file config.",
+    shortcutMenu: "Buka Menu",
+    shortcutToggle: "Tampil / Sembunyi",
+    standaloneLabel: "STANDALONE",
+    previews: [
+      {
+        id: "overlay",
+        tabLabel: "Performance Overlay",
+        title: "Performance Overlay",
+        caption:
+          "FPS, grafik frametime, beban GPU/CPU, suhu, dan pemakaian VRAM.",
+      },
+      {
+        id: "menu",
+        tabLabel: "Menu In-Game",
+        title: "Menu Pengaturan In-Game",
+        caption:
+          "Tekan Insert di dalam game untuk ubah layout, font, warna, posisi, dan sensor.",
+      },
+    ],
+    metrics: [
+      {
+        label: "ENGINE INTI",
+        value: "C++26 · ImGui",
+        detail: "Biner native ThinLTO · Vulkan 1.3 & OpenGL",
+      },
+      {
+        label: "TELEMETRI",
+        value: "31 Sensor",
+        detail: "FPS, frametime, suhu GPU/CPU, VRAM & daya RAPL",
+      },
+      {
+        label: "KONFIGURATOR",
+        value: "GUI In-Game",
+        detail: "Tekan Insert untuk ubah live · Alt+Insert toggle",
+      },
+      {
+        label: "INTEGRASI",
+        value: "Built-in",
+        detail: "Install, update & toggle per-game 1-klik di Dolphin Launcher",
+      },
+      {
+        label: "UKURAN PAKET",
+        value: "~1 MB",
+        detail: "Arsip rilis .tar.gz terkompresi",
+      },
+    ],
+    repoCta: "Buka budicuy/dolphin-hud",
   },
   installFaq: {
-    chapterCode: "05",
+    chapterCode: "06",
     chapterTitle: "INSTALASI",
     chapterMeta: "LINUX · GLIBC 2.35+",
-    titleLead: "Satu baris.",
-    titleAccent: "Semua distro.",
+    titleLead: "Satu perintah,",
+    titleAccent: "distro apa saja.",
     subtitle:
-      "Dipasang ke direktori pengguna tanpa akses root. Paket sistem Anda tetap utuh.",
+      "Terpasang di folder home tanpa butuh root. Paket sistem tetap aman.",
     requirements: {
       title: "Persyaratan Sistem & Dolphin Proton",
       recommendedLabel: "REKOMENDASI SISTEM",
@@ -386,18 +445,18 @@ export const id: SiteDictionary = {
         step: "03",
         title: "Impor atau unduh lalu main",
         description:
-          "Pilih salah satu dari empat judul, impor folder eksisting atau unduh dari CDN resmi, lalu tekan Main.",
+          "Pilih game dari katalog, impor folder yang sudah ada atau unduh dari CDN resmi, lalu tekan Play.",
       },
     ],
     uninstall: {
-      label: "HAPUS INSTALASI BERSIH",
-      title: "Hapus biner, simpan semua game Anda",
+      label: "UNINSTALL AMAN",
+      title: "Hapus launcher, game tetap aman",
       description:
-        "Menghapus instalasi hanya membuang biner launcher, entri desktop, dan ikon. Direktori game dan prefix Wine tetap aman di disk.",
+        "Uninstall hanya menghapus biner launcher, shortcut desktop, dan ikon. Folder game dan prefix Wine tidak ikut terhapus.",
       command: "dolphin-launcher --uninstall",
       copy: "SALIN",
       copied: "TERSALIN",
-      note: "Menjaga ~/Games dan ~/.local/share/dolphin-launcher/prefixes secara bawaan.",
+      note: "Folder ~/Games dan ~/.local/share/dolphin-launcher/prefixes tetap dibiarkan utuh.",
     },
     matrix: {
       title: "Matriks Distro & Kompositor",
@@ -420,23 +479,23 @@ export const id: SiteDictionary = {
     faqs: [
       {
         q: "Apakah Dolphin Launcher memakai Electron atau WebView?",
-        a: "Tidak. Dolphin Launcher dibangun native menggunakan Rust dan GPUI, framework antarmuka berakselerasi GPU dari Zed. Aplikasinya terbuka sangat cepat, ringan di RAM, dan bebas dari beban engine browser.",
+        a: "Tidak. Dolphin Launcher ditulis dengan Rust dan GPUI dari Zed. Bukanya cepat dan pemakaian RAM jauh lebih hemat dibanding aplikasi Electron atau WebView.",
       },
       {
         q: "Apa bedanya kanal Beta dan Stable?",
-        a: "Beta mengikuti rilis terbaru begitu fitur dan perbaikan masuk. Stable mengikuti rilis stabil bagi pengguna yang menginginkan pembaruan lebih jarang. Keduanya memverifikasi unduhan dengan SHA-256 sebelum menukar biner.",
+        a: "Kanal Beta langsung mendapat fitur dan perbaikan terbaru. Kanal Stable cocok kalau kamu lebih suka update yang jarang. Keduanya mengecek hash SHA-256 sebelum mengganti biner.",
       },
       {
         q: "Bisakah saya mengimpor game yang sudah ada atau menambah game lokal?",
-        a: "Bisa. Anda dapat mengimpor folder game katalog yang sudah ada tanpa mengunduh ulang, atau memakai fitur Add Local Game di Library untuk menambahkan game Windows apa pun dari disk lengkap dengan pencarian artwork dari Steam Store dan SteamGridDB.",
+        a: "Bisa. Kamu bisa mengimpor folder game katalog yang sudah ada tanpa mengunduh ulang, atau pakai Add Local Game di Library untuk menambahkan game Windows apa pun lengkap dengan pencarian artwork dari Steam Store dan SteamGridDB.",
       },
       {
         q: "Apakah menghapus Dolphin Launcher ikut menghapus game atau prefix saya?",
-        a: "Tidak. Baik dolphin-launcher --uninstall maupun install.sh --uninstall hanya menghapus biner launcher dan entri desktop, sehingga direktori games/ dan prefixes/ tetap utuh.",
+        a: "Tidak. Perintah dolphin-launcher --uninstall maupun install.sh --uninstall hanya menghapus biner launcher dan shortcut desktop. Folder games/ dan prefixes/ tidak disentuh.",
       },
       {
         q: "Apakah Dolphin Launcher mendukung kontroler dan Gamepad Mode?",
-        a: "Ya. Anda bisa beralih ke Gamepad Mode layar penuh dan mengendalikan seluruh launcher memakai kontroler, mulai dari karosel game, detail game, Library Overlay, unduhan, notifikasi, hingga pengaturan, lengkap dengan panduan tombol di layar.",
+        a: "Ya. Di Gamepad Mode layar penuh, seluruh launcher bisa dikendalikan dengan kontroler, termasuk daftar game, tab detail, Library Overlay, unduhan, notifikasi, dan pengaturan, lengkap dengan panduan tombol di layar.",
       },
     ],
   },

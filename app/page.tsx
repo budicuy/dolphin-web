@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { ScrollRuler } from "@/components/layout/scroll-ruler";
 import { BentoFeatures } from "@/components/sections/bento-features";
 import { HeroSection } from "@/components/sections/hero-section";
+import { HudSpotlight } from "@/components/sections/hud-spotlight";
 import { InstallFaq } from "@/components/sections/install-faq";
 import { ProtonSpotlight } from "@/components/sections/proton-spotlight";
 import { ScreenshotTour } from "@/components/sections/screenshot-tour";
@@ -34,6 +35,7 @@ export default function Home() {
           <ScreenshotTour />
           <BentoFeatures />
           <ProtonSpotlight />
+          <HudSpotlight />
           <Suspense
             fallback={<InstallFaq releases={DEFAULT_RELEASE_SUMMARY} />}
           >

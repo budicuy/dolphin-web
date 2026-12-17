@@ -107,7 +107,7 @@ export function HeroSection({ releases }: { releases: ReleaseSummary }) {
             </h1>
 
             {/* 1 Concrete Sentence */}
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
               {dict.hero.subtitle}
             </p>
 

@@ -38,7 +38,7 @@ const spaceMono = Space_Mono({
 
 const SITE_TITLE = "Dolphin Launcher — Linux Anime Game Launcher";
 const SITE_DESCRIPTION =
-  "Native Rust + GPUI Linux game launcher with Dolphin Proton, Classic & Gamepad modes, and direct support for Genshin, HSR, WuWa, ZZZ, HI3 & more.";
+  "Linux game launcher written in Rust + GPUI with Dolphin Proton, Dolphin HUD, Classic & Gamepad modes, and support for 14 PC titles.";
 const OG_IMAGE_PATH = "/images/og-hero-v2.jpg";
 
 const SITE_ORIGIN = resolveSiteOrigin();
@@ -96,8 +96,9 @@ const STRUCTURED_DATA_GRAPH = {
         "Native Rust + GPUI interface (no Electron or WebView)",
         "Dual Classic Desktop and full-screen Gamepad Mode",
         "Built-in Dolphin Proton x86-64-v3 Linux runtime",
+        "Built-in Dolphin HUD performance overlay (Vulkan & OpenGL)",
         "Per-game Wine prefix management and delta updates",
-        "Direct support for Genshin Impact, Honkai: Star Rail, Honkai Impact 3rd, Wuthering Waves, Zenless Zone Zero, Arknights: Endfield, Punishing: Gray Raven, Neverness to Everness, Silver Palace, and Aniimo",
+        "Direct support for Genshin Impact, Honkai: Star Rail, Honkai Impact 3rd, Wuthering Waves, Zenless Zone Zero, Arknights: Endfield, Punishing: Gray Raven, Neverness to Everness, Silver Palace, Aniimo, Petit Planet, Arknights, Stella Sora, and Girls' Frontline 2: Exilium",
       ],
       offers: {
         "@type": "Offer",
@@ -157,6 +158,10 @@ export const metadata: Metadata = {
     "Neverness to Everness Linux",
     "Silver Palace Linux",
     "Aniimo Linux",
+    "Petit Planet Linux",
+    "Arknights Linux",
+    "Stella Sora Linux",
+    "Girls Frontline 2 Exilium Linux",
   ],
   authors: [{ name: "Dolphin Launcher Contributors" }],
   creator: "Dolphin Launcher",
