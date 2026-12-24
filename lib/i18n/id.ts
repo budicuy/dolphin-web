@@ -205,9 +205,9 @@ export const id: SiteDictionary = {
       },
       {
         code: "08",
-        tag: "STORAGE",
-        title: "Shared Prefix",
-        description: "Prefix bersama hemat penyimpanan dengan symlink overlay.",
+        tag: "I18N",
+        title: "Multi-Language",
+        description: "Antarmuka tersedia dalam berbagai bahasa.",
       },
       {
         code: "09",
@@ -562,8 +562,9 @@ export const id: SiteDictionary = {
     specsTitle: "SPESIFIKASI",
     launcherRepo: "budicuy/dolphin-launcher",
     protonRepo: "budicuy/dolphin-proton",
+    hudRepo: "budicuy/dolphin-hud",
     releasesLink: "Rilis GitHub",
-    specs: ["Rust + GPUI", "Dolphin Proton"],
+    specs: ["Rust + GPUI", "Dolphin Proton", "Dolphin HUD"],
     copyright: "© 2026 Kontributor Dolphin Launcher.",
     license: "Lisensi MIT",
   },

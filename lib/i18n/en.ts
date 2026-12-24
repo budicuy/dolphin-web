@@ -204,9 +204,9 @@ export const en: SiteDictionary = {
       },
       {
         code: "08",
-        tag: "STORAGE",
-        title: "Shared Prefix",
-        description: "Shared Wine prefix overlays to save SSD space.",
+        tag: "I18N",
+        title: "Multi-Language",
+        description: "Interface translated into multiple languages.",
       },
       {
         code: "09",
@@ -561,8 +561,9 @@ export const en: SiteDictionary = {
     specsTitle: "SPECIFICATIONS",
     launcherRepo: "budicuy/dolphin-launcher",
     protonRepo: "budicuy/dolphin-proton",
+    hudRepo: "budicuy/dolphin-hud",
     releasesLink: "GitHub Releases",
-    specs: ["Rust + GPUI", "Dolphin Proton"],
+    specs: ["Rust + GPUI", "Dolphin Proton", "Dolphin HUD"],
     copyright: "© 2026 Dolphin Launcher Contributors.",
     license: "MIT License",
   },

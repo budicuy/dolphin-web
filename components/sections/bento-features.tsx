@@ -5,7 +5,6 @@ import {
   FolderPlus,
   GameController,
   Gauge,
-  HardDrives,
   Lightning,
   LinuxLogo,
   Monitor,
@@ -14,6 +13,7 @@ import {
   RocketLaunch,
   Sparkle,
   TelevisionSimple,
+  Translate,
 } from "@phosphor-icons/react";
 import { motion } from "motion/react";
 import { useEffect, useRef } from "react";
@@ -115,7 +115,7 @@ const FEATURE_STYLES: ReadonlyArray<{
     },
   },
   {
-    icon: HardDrives,
+    icon: Translate,
     accent: {
       tag: "text-emerald-400",
       iconBox: "border-emerald-400/35 bg-emerald-500/15 text-emerald-300",

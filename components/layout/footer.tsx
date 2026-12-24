@@ -86,6 +86,17 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href="https://github.com/budicuy/dolphin-hud"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-muted transition-colors hover:text-ink-strong"
+                >
+                  <GithubLogo size={15} weight="fill" aria-hidden="true" />
+                  <span>{dict.footer.hudRepo}</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://github.com/budicuy/dolphin-launcher/releases"
                   target="_blank"
                   rel="noopener noreferrer"

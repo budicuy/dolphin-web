@@ -288,6 +288,7 @@ export interface SiteDictionary {
     specsTitle: string;
     launcherRepo: string;
     protonRepo: string;
+    hudRepo: string;
     releasesLink: string;
     specs: string[];
     copyright: string;
