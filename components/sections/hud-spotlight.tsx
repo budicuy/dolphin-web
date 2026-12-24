@@ -139,7 +139,7 @@ export function HudSpotlight() {
   return (
     <section
       id="hud"
-      className="relative scroll-mt-[49px] px-4 sm:px-6 md:px-10"
+      className="section-star-zone relative scroll-mt-[49px] border-t border-line"
     >
       <div className="relative mx-auto max-w-[1280px] border-x border-line">
         <CornerStar position="tl" />
