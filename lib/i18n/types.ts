@@ -2,7 +2,17 @@ export type Locale = "en" | "id";
 
 export type TourMode = "classic" | "gamepad";
 
-export type TourSlideId = "classic-home" | "gamepad-home";
+export type TourSlideId =
+  | "classic-home"
+  | "gamepad-home"
+  | "installation"
+  | "download-progress"
+  | "library"
+  | "add-local-game"
+  | "game-details"
+  | "downloads-queue"
+  | "settings-general"
+  | "settings-about";
 
 export type GameId = "genshin" | "hsr" | "wuwa" | "zzz";
 
@@ -28,9 +38,11 @@ export interface TourPinCopy {
 
 export interface TourSlideCopy {
   tabLabel: string;
+  titleLead: string;
+  titleAccent: string;
   title: string;
   description: string;
-  pins: [TourPinCopy, TourPinCopy, TourPinCopy];
+  pins?: [TourPinCopy, TourPinCopy, TourPinCopy];
 }
 
 export interface FeatureItemCopy {
@@ -249,6 +261,25 @@ export interface SiteDictionary {
     };
     faqTitle: string;
     faqs: [FaqItemCopy, FaqItemCopy, FaqItemCopy, FaqItemCopy, FaqItemCopy];
+  };
+  changelog: {
+    chapterCode: string;
+    chapterTitle: string;
+    chapterMeta: string;
+    titleLead: string;
+    titleAccent: string;
+    subtitle: string;
+    githubCta: string;
+    latestBadge: string;
+    betaBadge: string;
+    loadMore: string;
+    loading: string;
+    loadedLabel: string;
+    allLoaded: string;
+    emptyState: string;
+    errorState: string;
+    openReleaseAria: string;
+    footerNavLabel: string;
   };
   footer: {
     tagline: string;

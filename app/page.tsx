@@ -3,13 +3,19 @@ import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { ScrollRuler } from "@/components/layout/scroll-ruler";
 import { BentoFeatures } from "@/components/sections/bento-features";
+import { ChangelogSection } from "@/components/sections/changelog-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { HudSpotlight } from "@/components/sections/hud-spotlight";
 import { InstallFaq } from "@/components/sections/install-faq";
 import { ProtonSpotlight } from "@/components/sections/proton-spotlight";
 import { ScreenshotTour } from "@/components/sections/screenshot-tour";
 import { LogoWarpController } from "@/components/ui/logo-warp-controller";
-import { DEFAULT_RELEASE_SUMMARY, getLiveReleaseSummary } from "@/lib/releases";
+import {
+  DEFAULT_CHANGELOG_PAGE,
+  DEFAULT_RELEASE_SUMMARY,
+  getLiveChangelogPage,
+  getLiveReleaseSummary,
+} from "@/lib/releases";
 
 async function LiveHero() {
   const releases = await getLiveReleaseSummary();
@@ -17,8 +23,16 @@ async function LiveHero() {
 }
 
 async function LiveInstallFaq() {
-  const releases = await getLiveReleaseSummary();
-  return <InstallFaq releases={releases} />;
+  const [releases, initialPage] = await Promise.all([
+    getLiveReleaseSummary(),
+    getLiveChangelogPage(1),
+  ]);
+  return (
+    <InstallFaq
+      releases={releases}
+      changelogSlot={<ChangelogSection initialPage={initialPage} embedded />}
+    />
+  );
 }
 
 export default function Home() {
@@ -37,7 +51,17 @@ export default function Home() {
           <ProtonSpotlight />
           <HudSpotlight />
           <Suspense
-            fallback={<InstallFaq releases={DEFAULT_RELEASE_SUMMARY} />}
+            fallback={
+              <InstallFaq
+                releases={DEFAULT_RELEASE_SUMMARY}
+                changelogSlot={
+                  <ChangelogSection
+                    initialPage={DEFAULT_CHANGELOG_PAGE}
+                    embedded
+                  />
+                }
+              />
+            }
           >
             <LiveInstallFaq />
           </Suspense>

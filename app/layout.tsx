@@ -36,7 +36,7 @@ const spaceMono = Space_Mono({
   weight: ["400", "700"],
 });
 
-const SITE_TITLE = "Dolphin Launcher — Linux Anime Game Launcher";
+const SITE_TITLE = "Dolphin Launcher — Native Linux Game Launcher";
 const SITE_DESCRIPTION =
   "Linux game launcher written in Rust + GPUI with Dolphin Proton, Dolphin HUD, Classic & Gamepad modes, and support for 14 PC titles.";
 const OG_IMAGE_PATH = "/images/og-hero-v2.jpg";
@@ -219,7 +219,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${playfairDisplay.variable} ${dmSans.variable} ${spaceMono.variable} dark h-full antialiased`}
+      className={`${outfit.variable} ${playfairDisplay.variable} ${dmSans.variable} ${spaceMono.variable} dark min-h-full antialiased`}
     >
       <body className="min-h-full bg-bg text-ink font-sans selection:bg-accent/35 selection:text-ink-strong flex flex-col">
         <script

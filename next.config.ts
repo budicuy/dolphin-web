@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
     qualities: [55, 65, 75],
-    minimumCacheTTL: 31536000,
+    minimumCacheTTL: 18000,
   },
   async headers() {
     return [
@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=18000",
           },
         ],
       },
@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=18000",
           },
         ],
       },

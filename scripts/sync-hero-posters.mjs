@@ -133,19 +133,6 @@ async function main() {
     source: "Gryphline Official CDN",
   });
 
-  // 4. Steam Store Official CDN (God of War, RE2, RE4, RE Requiem, RDR2)
-  const steamGames = [
-    ["god-of-war", 1593500, "God of War"],
-    ["re2", 883710, "Resident Evil 2"],
-    ["re4", 2050650, "Resident Evil 4"],
-    ["re-requiem", 3764200, "Resident Evil Requiem"],
-    ["rdr2", 1174180, "Red Dead Redemption 2"],
-  ];
-  for (const [id, appid, title] of steamGames) {
-    const url = await getSteamBackgroundUrl(appid);
-    sources.push({ id, title, url, source: `Steam App ${appid}` });
-  }
-
   for (const item of sources) {
     await downloadAndConvertWebp(item.id, item.url);
     console.log(`OK  ${item.id.padEnd(12)} <- ${item.source} (${item.title})`);

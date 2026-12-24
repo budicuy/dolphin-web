@@ -2,7 +2,7 @@
 
 import { Check, Copy, Plus } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useId, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useLocale } from "@/components/providers/app-providers";
 import { ChapterBar } from "@/components/ui/chapter-bar";
 import { CornerStar } from "@/components/ui/corner-star";
@@ -37,7 +37,13 @@ function getRelativeBox(el: HTMLElement, ancestor: HTMLElement) {
   };
 }
 
-export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
+export function InstallFaq({
+  releases,
+  changelogSlot,
+}: {
+  releases: ReleaseSummary;
+  changelogSlot?: ReactNode;
+}) {
   const { dict } = useLocale();
   const faqIdPrefix = useId();
   const [copiedUninstall, setCopiedUninstall] = useState(false);
@@ -414,6 +420,8 @@ export function InstallFaq({ releases }: { releases: ReleaseSummary }) {
             </div>
           </div>
         </div>
+
+        {changelogSlot}
 
         {/* 5 Hairline Accessible FAQs with Option 1 Active Left Light Bar */}
         <div className="border-b border-line px-6 py-8 md:px-10">

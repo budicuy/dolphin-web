@@ -12,72 +12,72 @@ interface WallPoster {
 const POSTERS: Record<string, WallPoster> = {
   genshin: {
     id: "genshin",
-    src: "/images/catalog/bg/genshin.webp",
+    src: "/images/catalog/bg/genshin-v2.webp",
     title: "Genshin Impact",
   },
   hsr: {
     id: "hsr",
-    src: "/images/catalog/bg/hsr.webp",
+    src: "/images/catalog/bg/hsr-v2.webp",
     title: "Honkai: Star Rail",
   },
   zzz: {
     id: "zzz",
-    src: "/images/catalog/bg/zzz.webp",
+    src: "/images/catalog/bg/zzz-v2.webp",
     title: "Zenless Zone Zero",
   },
   wuwa: {
     id: "wuwa",
-    src: "/images/catalog/bg/wuwa.webp",
+    src: "/images/catalog/bg/wuwa-v2.webp",
     title: "Wuthering Waves",
   },
   hi3: {
     id: "hi3",
-    src: "/images/catalog/bg/hi3.webp",
+    src: "/images/catalog/bg/hi3-v2.webp",
     title: "Honkai Impact 3rd",
   },
   pgr: {
     id: "pgr",
-    src: "/images/catalog/bg/pgr.webp",
+    src: "/images/catalog/bg/pgr-v2.webp",
     title: "Punishing: Gray Raven",
   },
   endfield: {
     id: "endfield",
-    src: "/images/catalog/bg/endfield.webp",
+    src: "/images/catalog/bg/endfield-v2.webp",
     title: "Arknights: Endfield",
   },
   nte: {
     id: "nte",
-    src: "/images/catalog/bg/nte.webp",
+    src: "/images/catalog/bg/nte-v2.webp",
     title: "Neverness to Everness",
   },
   silver_palace: {
     id: "silver_palace",
-    src: "/images/catalog/bg/silver_palace.webp",
+    src: "/images/catalog/bg/silver_palace-v2.webp",
     title: "Silver Palace",
   },
   aniimo: {
     id: "aniimo",
-    src: "/images/catalog/bg/aniimo.webp",
+    src: "/images/catalog/bg/aniimo-v2.webp",
     title: "Aniimo",
   },
   petit_planet: {
     id: "petit_planet",
-    src: "/images/catalog/bg/petit_planet.webp",
+    src: "/images/catalog/bg/petit_planet-v2.webp",
     title: "Petit Planet",
   },
   arknights: {
     id: "arknights",
-    src: "/images/catalog/bg/arknights.webp",
+    src: "/images/catalog/bg/arknights-v2.webp",
     title: "Arknights",
   },
   stella_sora: {
     id: "stella_sora",
-    src: "/images/catalog/bg/stella_sora.webp",
+    src: "/images/catalog/bg/stella_sora-v2.webp",
     title: "Stella Sora",
   },
   gfl2: {
     id: "gfl2",
-    src: "/images/catalog/bg/gfl2.webp",
+    src: "/images/catalog/bg/gfl2-v2.webp",
     title: "Girls' Frontline 2: Exilium",
   },
 };

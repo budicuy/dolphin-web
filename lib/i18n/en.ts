@@ -29,7 +29,7 @@ export const en: SiteDictionary = {
     statusStable: "Dolphin Launcher",
     statusProtonPrefix: "Dolphin Proton",
     statusRuntime: "Rust + GPUI",
-    title: "Linux Anime Game Launcher.",
+    title: "Native Linux Game Launcher",
     subtitle:
       "Download and play anime games like Genshin Impact, Honkai: Star Rail, Wuthering Waves, Zenless Zone Zero, and more directly through Dolphin Launcher without their official launchers. Built natively in Rust to support all Linux distributions. Just 1 terminal command and hit Play!",
     primaryCta: "Copy Install Command",
@@ -60,57 +60,91 @@ export const en: SiteDictionary = {
       "Use the desktop layout with a mouse and keyboard, or switch to full-screen Gamepad Mode on a controller.",
     classicMode: "Classic Mode",
     gamepadMode: "Gamepad / Controller Mode",
-    zoomButton: "Expand 1600×900",
+    zoomButton: "Expand 1920×1080",
     closeLightbox: "Close preview",
     prevSlide: "Previous screen",
     nextSlide: "Next screen",
     slideLabel: "Screen",
     slides: {
       "classic-home": {
-        tabLabel: "Home Stage",
-        title: "Full-window artwork and quick game switching",
+        tabLabel: "Classic",
+        titleLead: "Home",
+        titleAccent: "· Classic Mode",
+        title: "Home · Classic Mode",
         description:
-          "Switch installed or catalog games from the left sidebar, open the full Library, or check downloads and settings from the top-right bar.",
-        pins: [
-          {
-            title: "Left Game & Library Rail",
-            description:
-              "Open the Library grid or switch between installed catalog games, local PC games, and uninstalled catalog entries.",
-          },
-          {
-            title: "Shared Global HUD",
-            description:
-              "Access Downloads, Global Settings, Notifications, GitHub, and the live clock from the top-right bar.",
-          },
-          {
-            title: "Launch & Per-Game Controls",
-            description:
-              "Start the game, check official CDN updates, or adjust per-game Proton, shader, and appearance settings.",
-          },
-        ],
+          "Full-window artwork with quick left-sidebar game switching, top-right shared global HUD, and inline Play controls.",
       },
       "gamepad-home": {
-        tabLabel: "Console Home",
-        title: "Wide-card carousel and full controller navigation",
+        tabLabel: "Gamepad",
+        titleLead: "Home",
+        titleAccent: "· Gamepad Mode",
+        title: "Home · Gamepad Mode",
         description:
-          "Full-screen Gamepad Mode for SteamOS, Bazzite, or a TV, with D-pad and stick navigation, clear focus rings, and quick access to the Library Overlay.",
-        pins: [
-          {
-            title: "Top-Right Shared Global HUD",
-            description:
-              "Shows download progress, update badges, notifications, GitHub link, and the clock in both modes.",
-          },
-          {
-            title: "Wide-Card Game Carousel",
-            description:
-              "Browse installed and catalog games along the bottom card strip with a D-pad, analog stick, or arrow keys.",
-          },
-          {
-            title: "Contextual Guide Bar & Library",
-            description:
-              "Shows live gamepad or keyboard prompts, including quick Library Overlay access via Select/Back or L.",
-          },
-        ],
+          "Full-screen Gamepad Mode for SteamOS, Bazzite, or a TV, featuring a wide-card carousel and live controller button prompts.",
+      },
+      installation: {
+        tabLabel: "Install",
+        titleLead: "Installation",
+        titleAccent: "Menu",
+        title: "Installation Menu",
+        description:
+          "Pick the target install folder, prefix & shader location, optional audio packs, or import an existing game folder.",
+      },
+      "download-progress": {
+        tabLabel: "Download",
+        titleLead: "Download",
+        titleAccent: "Progress",
+        title: "Download Progress",
+        description:
+          "Live CDN download progress showing percentage, speed, transferred size, and inline Pause/Resume controls.",
+      },
+      library: {
+        tabLabel: "Library",
+        titleLead: "Library",
+        titleAccent: "",
+        title: "Library",
+        description:
+          "Search games, filter by All, Installed, Local, or Catalog, toggle grid/list view, and launch local setup with + Add Local Game.",
+      },
+      "add-local-game": {
+        tabLabel: "Local",
+        titleLead: "Add Local",
+        titleAccent: "Game",
+        title: "Add Local Game",
+        description:
+          "Guided setup for isolated local Windows games with umu-run bridge, SteamRT, Proton build selection, and optional add-ons.",
+      },
+      "game-details": {
+        tabLabel: "Details",
+        titleLead: "Game",
+        titleAccent: "Details",
+        title: "Game Details",
+        description:
+          "Dedicated Overview, Launch, Compatibility, Shader, Manage, Appearance, and Uninstall tabs alongside official links and audio packs.",
+      },
+      "downloads-queue": {
+        tabLabel: "Queue",
+        titleLead: "Downloads",
+        titleAccent: "& Queue",
+        title: "Downloads & Queue",
+        description:
+          "Real-time network and disk throughput graph, Active/Queued/Paused/Done counters, ETA, Up Next reordering, and Pause/Cancel controls.",
+      },
+      "settings-general": {
+        tabLabel: "Settings",
+        titleLead: "Settings",
+        titleAccent: "· General & UI",
+        title: "Settings · General & UI",
+        description:
+          "Switch Classic/Gamepad Mode, change language live, adjust UI Scale and Font Size, and toggle sound effects or startup video.",
+      },
+      "settings-about": {
+        tabLabel: "About",
+        titleLead: "Settings",
+        titleAccent: "· About & Support",
+        title: "Settings · About & Support",
+        description:
+          "Project version, GitHub bug report & game request shortcuts, one-click Copy System Info, and Game Session Logs access.",
       },
     },
   },
@@ -497,6 +531,27 @@ export const en: SiteDictionary = {
         a: "Yes. Full-screen Gamepad Mode lets you run the entire launcher with a controller: game carousel, detail tabs, Library Overlay, downloads, notifications, and settings, with on-screen button prompts.",
       },
     ],
+  },
+  changelog: {
+    chapterCode: "07",
+    chapterTitle: "CHANGELOG",
+    chapterMeta: "DOLPHIN LAUNCHER · GITHUB RELEASES",
+    titleLead: "Release",
+    titleAccent: "Changelog",
+    subtitle:
+      "Live release notes directly from GitHub. The latest version opens automatically, and older releases load on demand.",
+    githubCta: "GitHub Releases",
+    latestBadge: "Latest",
+    betaBadge: "Beta",
+    loadMore: "Load 5 more releases",
+    loading: "Loading…",
+    loadedLabel: "releases loaded",
+    allLoaded: "All published releases loaded",
+    emptyState:
+      "Unable to load release notes right now. You can view every release directly on GitHub.",
+    errorState: "Failed to load more releases. Please try again.",
+    openReleaseAria: "Open release on GitHub",
+    footerNavLabel: "Changelog",
   },
   footer: {
     tagline:

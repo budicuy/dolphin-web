@@ -1,4 +1,20 @@
 import { cacheLife } from "next/cache";
+import {
+  CHANGELOG_PAGE_SIZE,
+  type ChangelogEntry,
+  type ChangelogPage,
+  clampChangelogPage,
+  hasNextPageLink,
+  normalizeChangelogEntries,
+} from "@/lib/changelog-utils";
+
+export type { ChangelogEntry, ChangelogPage };
+
+export const DEFAULT_CHANGELOG_PAGE: ChangelogPage = {
+  entries: [],
+  page: 1,
+  hasMore: false,
+};
 
 export interface ReleaseSummary {
   launcherRolling: string;
@@ -116,5 +132,49 @@ export async function getLiveReleaseSummary(): Promise<ReleaseSummary> {
     };
   } catch {
     return DEFAULT_RELEASE_SUMMARY;
+  }
+}
+
+export async function getLiveChangelogPage(
+  page = 1,
+  perPage = CHANGELOG_PAGE_SIZE,
+): Promise<ChangelogPage> {
+  "use cache";
+  cacheLife({
+    stale: 1800,
+    revalidate: 1800,
+    expire: 1800,
+  });
+
+  const safePage = clampChangelogPage(page);
+  const safePerPage = CHANGELOG_PAGE_SIZE;
+  void perPage;
+
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/budicuy/dolphin-launcher/releases?page=${safePage}&per_page=${safePerPage}`,
+      {
+        headers: GITHUB_HEADERS,
+        signal: AbortSignal.timeout(3500),
+      },
+    );
+
+    if (!res.ok) {
+      return { entries: [], page: safePage, hasMore: false };
+    }
+
+    const raw = (await res.json()) as unknown;
+    const entries = normalizeChangelogEntries(raw);
+    const linkHasNext = hasNextPageLink(res.headers.get("link"));
+    const hasMore =
+      linkHasNext ?? (Array.isArray(raw) && raw.length === safePerPage);
+
+    return {
+      entries,
+      page: safePage,
+      hasMore,
+    };
+  } catch {
+    return { entries: [], page: safePage, hasMore: false };
   }
 }

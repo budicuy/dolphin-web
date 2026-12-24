@@ -29,7 +29,7 @@ export const id: SiteDictionary = {
     statusStable: "Dolphin Launcher",
     statusProtonPrefix: "Dolphin Proton",
     statusRuntime: "Rust + GPUI",
-    title: "Linux Anime Game Launcher.",
+    title: "Native Linux Game Launcher",
     subtitle:
       "Unduh dan Mainkan Game Anime Genshin Impact, Honkai: Star Rail, Wuthering Waves, Zenless Zone Zero, serta Game Anime lainnya langsung lewat Dolphin Launcher tanpa launcher resminya. Dolphin Launcher dibangun secara native dengan Rust untuk support semua distro Linux. Cukup 1 perintah terminal dan langsung Play!",
     primaryCta: "Salin Perintah Pasang",
@@ -61,57 +61,91 @@ export const id: SiteDictionary = {
       "Pakai tampilan desktop untuk mouse dan keyboard, atau pindah ke Gamepad Mode layar penuh untuk kontroler.",
     classicMode: "Classic Mode",
     gamepadMode: "Gamepad / Controller Mode",
-    zoomButton: "Perbesar 1600×900",
+    zoomButton: "Perbesar 1920×1080",
     closeLightbox: "Tutup pratinjau",
     prevSlide: "Layar sebelumnya",
     nextSlide: "Layar berikutnya",
     slideLabel: "Layar",
     slides: {
       "classic-home": {
-        tabLabel: "Layar Utama",
-        title: "Artwork layar penuh dan pindah game cepat",
+        tabLabel: "Classic",
+        titleLead: "Home",
+        titleAccent: "· Classic Mode",
+        title: "Home · Classic Mode",
         description:
-          "Pindah antar game terpasang atau katalog lewat sidebar kiri, buka halaman Library, atau atur unduhan dan pengaturan dari bilah kanan atas.",
-        pins: [
-          {
-            title: "Sidebar Game & Library",
-            description:
-              "Buka daftar Library atau pindah antara game katalog terpasang, game PC lokal, dan game yang belum dipasang.",
-          },
-          {
-            title: "Shared Global HUD",
-            description:
-              "Akses unduhan, pengaturan global, notifikasi, GitHub, dan jam langsung dari bilah kanan atas.",
-          },
-          {
-            title: "Kontrol Main & Pengaturan Game",
-            description:
-              "Jalankan game, cek update CDN resmi, atau ubah pengaturan Proton, shader, dan tampilan tiap game.",
-          },
-        ],
+          "Artwork layar penuh dengan sidebar kiri untuk pindah game cepat, bilah HUD global kanan atas, dan kontrol Play langsung.",
       },
       "gamepad-home": {
-        tabLabel: "Beranda Konsol",
-        title: "Karosel wide-card dan navigasi kontroler penuh",
+        tabLabel: "Gamepad",
+        titleLead: "Home",
+        titleAccent: "· Gamepad Mode",
+        title: "Home · Gamepad Mode",
         description:
-          "Gamepad Mode layar penuh untuk SteamOS, Bazzite, atau TV, dengan navigasi D-pad dan stik analog, focus ring yang jelas, serta akses cepat ke Library Overlay.",
-        pins: [
-          {
-            title: "Shared Global HUD Kanan Atas",
-            description:
-              "Menampilkan progres unduhan, badge update, notifikasi, tautan GitHub, dan jam di kedua mode.",
-          },
-          {
-            title: "Karosel Game Wide-Card",
-            description:
-              "Geser daftar game terpasang dan katalog di baris kartu bawah memakai D-pad, stik analog, atau tombol panah.",
-          },
-          {
-            title: "Guide Bar Kontekstual & Library",
-            description:
-              "Menampilkan panduan tombol gamepad atau keyboard, termasuk akses cepat Library Overlay lewat Select/Back atau L.",
-          },
-        ],
+          "Gamepad Mode layar penuh untuk SteamOS, Bazzite, atau TV, lengkap dengan karosel wide-card dan panduan tombol kontroler.",
+      },
+      installation: {
+        tabLabel: "Install",
+        titleLead: "Installation",
+        titleAccent: "Menu",
+        title: "Installation Menu",
+        description:
+          "Atur folder instalasi, lokasi prefix & shader, paket audio opsional, atau impor folder game yang sudah ada.",
+      },
+      "download-progress": {
+        tabLabel: "Download",
+        titleLead: "Download",
+        titleAccent: "Progress",
+        title: "Download Progress",
+        description:
+          "Progres unduhan CDN resmi secara langsung dengan persentase, kecepatan, ukuran terunduh, dan tombol Pause/Resume.",
+      },
+      library: {
+        tabLabel: "Library",
+        titleLead: "Library",
+        titleAccent: "",
+        title: "Library",
+        description:
+          "Cari game, filter All / Installed / Local / Catalog, ubah tampilan grid/list, dan tambah game lokal lewat + Add Local Game.",
+      },
+      "add-local-game": {
+        tabLabel: "Local",
+        titleLead: "Add Local",
+        titleAccent: "Game",
+        title: "Add Local Game",
+        description:
+          "Setup terpandu untuk game Windows lokal terisolasi dengan bridge umu-run, SteamRT, pilihan build Proton, dan add-on opsional.",
+      },
+      "game-details": {
+        tabLabel: "Details",
+        titleLead: "Game",
+        titleAccent: "Details",
+        title: "Game Details",
+        description:
+          "Tab lengkap Overview, Launch, Compatibility, Shader, Manage, Appearance, dan Uninstall beserta info bahasa dan tautan resmi.",
+      },
+      "downloads-queue": {
+        tabLabel: "Queue",
+        titleLead: "Downloads",
+        titleAccent: "& Queue",
+        title: "Downloads & Queue",
+        description:
+          "Grafik throughput jaringan & disk real-time, hitungan Active/Queued/Paused/Done, ETA, antrean Up Next, dan kontrol Pause/Cancel.",
+      },
+      "settings-general": {
+        tabLabel: "Settings",
+        titleLead: "Settings",
+        titleAccent: "· General & UI",
+        title: "Settings · General & UI",
+        description:
+          "Pindah Classic/Gamepad Mode, ganti bahasa langsung, atur UI Scale & Font Size, serta aktifkan efek suara atau startup video.",
+      },
+      "settings-about": {
+        tabLabel: "About",
+        titleLead: "Settings",
+        titleAccent: "· About & Support",
+        title: "Settings · About & Support",
+        description:
+          "Info versi aplikasi, pintasan Bug Report & Game Request ke GitHub, Copy System Info sekali klik, dan akses Game Session Logs.",
       },
     },
   },
@@ -498,6 +532,27 @@ export const id: SiteDictionary = {
         a: "Ya. Di Gamepad Mode layar penuh, seluruh launcher bisa dikendalikan dengan kontroler, termasuk daftar game, tab detail, Library Overlay, unduhan, notifikasi, dan pengaturan, lengkap dengan panduan tombol di layar.",
       },
     ],
+  },
+  changelog: {
+    chapterCode: "07",
+    chapterTitle: "CHANGELOG",
+    chapterMeta: "DOLPHIN LAUNCHER · RILIS GITHUB",
+    titleLead: "Release",
+    titleAccent: "Changelog",
+    subtitle:
+      "Catatan pembaruan langsung dari GitHub. Versi terbaru terbuka otomatis, dan rilis lebih lama bisa dimuat kapan saja.",
+    githubCta: "Rilis GitHub",
+    latestBadge: "Terbaru",
+    betaBadge: "Beta",
+    loadMore: "Muat 5 rilis lainnya",
+    loading: "Memuat…",
+    loadedLabel: "rilis dimuat",
+    allLoaded: "Semua rilis sudah ditampilkan",
+    emptyState:
+      "Catatan rilis belum bisa dimuat saat ini. Kamu bisa lihat semua rilis langsung di GitHub.",
+    errorState: "Gagal memuat rilis berikutnya. Silakan coba lagi.",
+    openReleaseAria: "Buka rilis di GitHub",
+    footerNavLabel: "Changelog",
   },
   footer: {
     tagline:

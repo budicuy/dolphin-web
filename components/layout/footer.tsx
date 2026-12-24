@@ -16,6 +16,7 @@ export function Footer() {
     { id: "engine", label: dict.nav.engine },
     { id: "proton", label: dict.nav.proton },
     { id: "install", label: dict.nav.install },
+    { id: "changelog", label: dict.changelog.footerNavLabel },
   ] as const;
 
   return (

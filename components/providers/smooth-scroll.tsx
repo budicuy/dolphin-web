@@ -140,6 +140,13 @@ export function SmoothScrollProvider({
       }
     };
 
+    const handleResize = () => {
+      lenisInstance?.resize();
+    };
+
+    const bodyObserver = new ResizeObserver(handleResize);
+    bodyObserver.observe(document.body);
+
     startLenis();
     handleVisibilityChange();
 
@@ -152,6 +159,7 @@ export function SmoothScrollProvider({
     mediaQuery.addEventListener("change", handlePreferenceChange);
 
     return () => {
+      bodyObserver.disconnect();
       document.documentElement.classList.remove("dolphin-tab-hidden");
       window.removeEventListener("wheel", handleWakeInput);
       window.removeEventListener("touchstart", handleWakeInput);
