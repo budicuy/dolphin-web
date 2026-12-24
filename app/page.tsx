@@ -39,7 +39,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <div className="flex flex-1 flex-col xl:pr-[42px]">
+      <div className="flex flex-1 flex-col pt-[49px] xl:pr-[42px]">
         <main className="flex-1">
           <Suspense
             fallback={<HeroSection releases={DEFAULT_RELEASE_SUMMARY} />}

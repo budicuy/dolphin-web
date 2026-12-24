@@ -58,7 +58,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 h-[49px] w-full border-b border-line bg-bg/95 backdrop-blur-sm xl:pr-[42px]">
+    <header className="fixed top-0 inset-x-0 z-50 h-[49px] w-full border-b border-line bg-bg/95 backdrop-blur-sm xl:pr-[42px]">
       <div className="mx-auto flex h-full max-w-[1280px] items-stretch justify-between border-x border-line">
         <button
           type="button"

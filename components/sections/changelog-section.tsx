@@ -288,7 +288,7 @@ export function ChangelogSection({
                                   return (
                                     <li
                                       key={itemKey}
-                                      className="relative pl-4 text-sm leading-relaxed text-muted"
+                                      className="relative break-words pl-4 text-sm leading-relaxed text-muted"
                                     >
                                       <span
                                         aria-hidden="true"
